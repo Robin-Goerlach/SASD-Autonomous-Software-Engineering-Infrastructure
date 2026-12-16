@@ -31,3 +31,6 @@ Dauerhaftigkeit, Fehlerbegrenzung, minimale Rechte, Wartbarkeit, Audit-Integrit�
 ## Traceability und Abnahme
 Jeder Implementierungsvorschlag referenziert SYS-/ST-IDs, Komponente, Policy und Prüfnachweis. Fehlgeschlagene, übersprungene oder nicht schlüssige Pflichtprüfungen blockieren Abnahme. Nur einschlägige Anforderungen prüfen; Ausschlüsse und Eigentümerentscheidungen dokumentieren. Keine Konformitätsbehauptung vor Review und Verifikation.
 
+
+## Konkretisierung Stufe 1
+SYS-Anforderungen umfassen das Gesamtsystem. Das [Lastenheft Stufe 1](STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) definiert den vorgeschlagenen Erstlieferumfang. Ein eigenes Pflichtenheft Stufe 1 ordnet jeder S1-Anforderung technologieunabhängiges Verhalten und Test zu. SYS-08 verlangt zunächst nur fähigkeitsbezogenen echten Codex plus Mock; anbieterübergreifende Übergabe später. SYS-12 verlangt fokussierte Wiederverwendungsnachweise vor begrenzter Implementierungsentscheidung, kein erschöpfendes Audit. Prioritätskonflikte im Eigentümerreview klären.

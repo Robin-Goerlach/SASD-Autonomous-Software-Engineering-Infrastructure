@@ -22,3 +22,6 @@ For each SYS requirement record candidate/version, observed evidence, pass/parti
 
 See [system requirements](../requirements/SYSTEM-REQUIREMENTS.md) and [evaluation method](../evaluation/EVALUATION-METHODOLOGY.md).
 
+
+## Stage 1 decision boundary
+The owner confirmed a two-stage delivery. Prioritize real Codex, local durable queue, quota pause/resume, safe restart and protected independent testing. Compare C01/C03/C02/C16 first; a limited build/reuse decision may proceed when these relevant gaps are documented. Multi-agent handover, broad workflow capability and platform expansion are Stage 2 research. See [Stage 1 requirements](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md).

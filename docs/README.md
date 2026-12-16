@@ -10,6 +10,7 @@ Phase 0 working baseline. Start with the [main README](../README.md), [project s
 | strategy | [Engineering philosophy](strategy/ENGINEERING-PHILOSOPHY.md) |
 | requirements | [Stakeholder requirements](requirements/STAKEHOLDER-REQUIREMENTS.md) |
 | requirements | [System requirements](requirements/SYSTEM-REQUIREMENTS.md) |
+| requirements | [Stage 1 stakeholder requirements](requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md) |
 | architecture | [System architecture](architecture/SYSTEM-ARCHITECTURE.md) |
 | architecture | [Component boundaries](architecture/COMPONENT-BOUNDARIES.md) |
 | architecture | [Platform strategy](architecture/PLATFORM-STRATEGY.md) |
@@ -20,6 +21,7 @@ Phase 0 working baseline. Start with the [main README](../README.md), [project s
 | verification | [Verification strategy](verification/VERIFICATION-STRATEGY.md) |
 | verification | [Acceptance criteria](verification/ACCEPTANCE-CRITERIA.md) |
 | research | [State of the art](research/STATE-OF-THE-ART.md) |
+| research | [Comparable repositories dossier](research/COMPARABLE-REPOSITORIES.md) |
 | research | [Gap analysis](research/GAP-ANALYSIS.md) |
 | evaluation | [Evaluation methodology](evaluation/EVALUATION-METHODOLOGY.md) |
 | evaluation | [Test catalog](evaluation/TEST-CATALOG.md) |

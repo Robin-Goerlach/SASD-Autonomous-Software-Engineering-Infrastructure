@@ -26,3 +26,6 @@ COMPLETED, FAILED und CANCELLED sind terminal. Wiedereröffnung braucht neuen Jo
 ## Invarianten
 Ein aktiver Ausführungsversuch je Job außer expliziten parallelen Teiljobs. Nur unabhängig verifizierter identifizierter Kandidat mit erforderlicher Freigabe erreicht COMPLETED. Fehlende Befugnisse oder unklare gefährliche Nebenwirkungen blockieren. Neustart gleicht Workeridentität und Artefaktzustand ab. Retry erzeugt neuen Versuch und verbraucht Budget. Detaillierte Ereignis-/Zustandsübergänge und Parallelitätstests vor Code ratifizieren.
 
+
+## Quota-Zustand Stufe 1
+Stufe 1 verlangt sichtbares WAITING_FOR_QUOTA (expliziter Zustand oder typisierter PAUSED-Grund). Bei unterstütztem Erschöpfungssignal Ursache, Checkpoint und bekannten Zulässigkeitszeitpunkt/Quelle oder UNKNOWN speichern; betroffene Arbeit nicht starten. Fortsetzung nur nach unterstütztem Zulässigkeitsnachweis oder explizit autorisierter Bedieneraktion mit Policy-/Budget-/Revisionsprüfung und Abgleich. QUEUED ist Darstellungsgruppe von CREATED/WAITING/READY, keine Autorisierungsumgehung. Siehe S1-06–S1-10 im [Lastenheft Stufe 1](../../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md).

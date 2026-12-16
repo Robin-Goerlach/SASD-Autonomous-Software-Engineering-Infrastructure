@@ -26,3 +26,6 @@ All IDs below are proposed baseline requirements. M = mandatory for the first ap
 ## Acceptance and change control
 For each requirement specify the applicable phase, owner, verification method, and objective evidence before approval. Conflicts and tradeoffs go to owner review. Requirement changes create a new baseline; never silently change acceptance criteria of an active job. See [system requirements](SYSTEM-REQUIREMENTS.md).
 
+
+## Delivery staging
+The confirmed [Stage 1 Lastenheft](STAGE-1-STAKEHOLDER-REQUIREMENTS.md) refines these long-term needs into a practical local Codex pilot. Its S1 requirements and acceptance gates govern proposed first-delivery scope; the broader baseline remains for Stage 2. Individual requirements are drafts.

@@ -36,3 +36,6 @@ For each candidate record canonical URL, checked date, commit/tag, license and o
 
 Use [methodology](../evaluation/EVALUATION-METHODOLOGY.md), [gap analysis](GAP-ANALYSIS.md) and [decision register](../decisions/README.md).
 
+
+## Detailed profiles and Stage 1 focus
+See [comparable repositories](COMPARABLE-REPOSITORIES.md). Prioritize C01, C03, C02 and C16 for the first bounded decision, then C04/C10 if necessary; other leads are targeted or Stage 2 research. All remain E1 or unverified until pinned source inspection and tests.

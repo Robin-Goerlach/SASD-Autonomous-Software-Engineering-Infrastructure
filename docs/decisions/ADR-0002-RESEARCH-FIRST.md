@@ -18,3 +18,6 @@ Phase 0 documents needs, pins candidate revisions, tests comparable workflows, r
 ## Consequences
 No production code or dependency is authorized by the initial documentation. A mock-based evaluation harness may be proposed separately. Phase 0 may conclude that no custom manager is required. Revisit when evidence or priorities materially change.
 
+
+## Clarification 2026-12-16
+The confirmed [two-stage strategy](ADR-0003-TWO-STAGE-STRATEGY.md) limits the first gate to focused research for Stage 1. Broader comparison may continue later. The mock is an intermediate milestone; real Codex use is the target. Build/reuse decision remains pending.

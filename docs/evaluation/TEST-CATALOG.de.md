@@ -30,3 +30,6 @@ Jedes Szenario ist ein vorgeschlagener Test, kein Ergebnis. [Evaluierungsmethodi
 
 Je Kandidat PASS/PARTIAL/FAIL/UNKNOWN/NOT_APPLICABLE und Nachweisstufe E0–E4 erfassen. Keine Tests ausgeführt. Erst nach Freigabe zu ausführbaren Skripten ausbauen; destruktive Fehlereinbringung von Produktion fernhalten.
 
+
+## Anwendung Stufe 1
+Einschlägige EV-Tests am Mock-Vertikalschnitt ausführen und an echtem Codex in autorisierter Isolation wiederholen. EV-10 Agentenwechsel auf Stufe 2 verschieben; stattdessen Sitzungs-/Checkpoint-Fortsetzung desselben Agenten prüfen. Abnahmenachweise S1-01–S1-19 ergänzen, einschließlich CLI, Backup/Restore, echtem Pilot und Aufwandbasis. Quota-Erschöpfung darf simuliert werden; tatsächliche Anbietersignale und unterstützte Resume-Semantik getrennt bewerten. Siehe [Lastenheft Stufe 1](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md).

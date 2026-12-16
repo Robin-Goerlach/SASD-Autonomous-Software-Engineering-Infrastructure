@@ -7,8 +7,10 @@
 ## Scope and priorities
 - Phase 0 is research, evaluation and specification. Do not start production implementation, install services, add runtime dependencies or introduce executable automation without explicit owner authorization.
 - Preserve the original project mission, Linux-first scope, independent verification, human governance and research-first decision process.
-- Treat SDM (SASD Development Manager) as the current proposed working name; SDS refers to SASD Development Standard except in historical references.
+- Treat SDM (SASD Development Manager) as the confirmed component name; SDS refers to SASD Development Standard except in historical references.
 - Apply the applicable SASD Development Standard and RDS only where explicitly adopted; do not claim compliance without evidence.
+
+- The owner confirmed a two-stage strategy on 2026-12-16: Stage 1 is a small genuinely usable Linux SDM with real Codex, a persistent queue, quota handling, recovery, CLI and independent testing. The mock agent is an intermediate milestone, not Stage 1 acceptance. Stage 2 expands ASEI based on practical experience. Focused reuse research precedes a bounded owner implementation decision; an exhaustive audit of every candidate is not required. Security, human control and independent verification remain prerequisites for operational use. [Stage 1 requirements](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md).
 
 ## Changes
 Read README, PROJECT-STATUS, ROADMAP, relevant requirements and decisions before modifying them. Work within the authorized scope. Do not create releases, tags, change repository settings, alter licenses, merge third-party code or expand permissions without explicit approval. Avoid unrelated edits and destructive Git operations. Preserve owner changes. Never report a commit or test as successful unless observed.

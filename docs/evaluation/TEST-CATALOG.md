@@ -30,3 +30,6 @@ Each scenario is a proposed test, not a result. Use [evaluation methodology](EVA
 
 For each candidate record PASS/PARTIAL/FAIL/UNKNOWN/NOT_APPLICABLE plus evidence level E0–E4. No tests have been executed. Expand into executable scripts only after authorization; keep destructive fault injection away from production.
 
+
+## Stage 1 application
+Execute relevant EV tests for the mock vertical slice and repeat applicable tests with real Codex in authorized containment. EV-10 cross-agent handover is deferred to Stage 2; verify same-agent session/checkpoint continuation instead. Supplement with the acceptance evidence in S1-01–S1-19, including CLI, backup/restore, authentic real pilot and effort baseline. Quota exhaustion may be simulated; actual provider signal and supported resume behavior must be assessed separately. See [Stage 1 Lastenheft](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md).

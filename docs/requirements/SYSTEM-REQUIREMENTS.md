@@ -31,3 +31,6 @@ Durability, fault containment, least privilege, maintainability, audit integrity
 ## Traceability and acceptance
 Every implementation proposal references SYS and ST IDs, responsible component, policy and test evidence. A failed, skipped or inconclusive mandatory test blocks acceptance. Verify only applicable requirements; document exclusions and owner decisions. No claim of conformance until reviewed and verified.
 
+
+## Stage 1 refinement
+These SYS requirements cover the complete system. The [Stage 1 Lastenheft](STAGE-1-STAKEHOLDER-REQUIREMENTS.md) defines the first proposed delivery scope. A dedicated Stage 1 system specification shall map each S1 requirement to implementation-neutral system behavior and a test. For SYS-08, only capability-aware real Codex plus mock are required initially; cross-provider handover is deferred. SYS-12 requires focused reuse evidence before the bounded implementation decision, not an exhaustive audit. Priority conflicts are resolved by owner review.

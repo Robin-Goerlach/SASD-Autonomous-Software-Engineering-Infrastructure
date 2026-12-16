@@ -4,7 +4,7 @@
 
 > Phase 0 working draft · 2026-12-16 · No implementation or test result claimed.
 
-SDM is the proposed operational coordination component of ASEI, formerly Development Supervisor. It manages authorized engineering jobs; it is not the project owner, an unconstrained planner or the independent acceptance authority. Implementation is conditional on Phase 0.
+SDM is the operational coordination component of ASEI. It manages authorized engineering jobs; it is not the project owner, an unconstrained planner or the independent acceptance authority. Implementation is conditional on Phase 0.
 
 ## Responsibilities
 Job intake and durable state, scheduling and dependencies, adapter selection, process supervision, quota/budget/resource limits, checkpoints, recovery, bounded retry, escalation, artifact collection and verification coordination. A mock adapter is the first planned experimental integration.
@@ -18,5 +18,8 @@ Job intake and durable state, scheduling and dependencies, adapter selection, pr
 - [Checkpoint and recovery](CHECKPOINT-RECOVERY.md): portable manifests and reconciliation.
 - [Resource management](RESOURCE-MANAGEMENT.md): separate quota, rate and budget rules.
 
-No CLI or running service exists. The acronym SDM is a working proposal recorded in [ADR-0001](../../decisions/ADR-0001-SDM-NAME.md).
+No CLI or running service exists. The name SDM is confirmed in [ADR-0001](../../decisions/ADR-0001-SDM-NAME.md).
 
+
+## Stage 1 scope
+Real Codex is the required first agent. The mock is a test milestone only. Use a single local Linux host and sequential jobs; see the [Stage 1 Lastenheft](../../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md). The component specification set covers the long-term design; do not implement Stage 2 functions ahead of the practical pilot.

@@ -67,6 +67,10 @@ ASEI is not intended to train its own language model, replace every existing dev
 
 The project is deliberately **research-first**: existing solutions may satisfy individual requirements or even provide the foundation of the infrastructure. Developing everything from scratch is not a project objective.
 
+> **ASEI shall multiply our engineering capacity rather than become its largest consumer.**
+
+The owner confirmed a two-stage strategy on 2026-12-16: Stage 1 is a small genuinely usable Linux SDM with real Codex, a persistent queue, quota handling, recovery, CLI and independent testing. The mock agent is an intermediate milestone, not Stage 1 acceptance. Stage 2 expands ASEI based on practical experience. Focused reuse research precedes a bounded owner implementation decision; an exhaustive audit of every candidate is not required. Security, human control and independent verification remain prerequisites for operational use. [Stage 1 requirements](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md).
+
 ## 3. Engineering principles
 
 The following principles constitute the initial strategic foundation. They will be refined into versioned specifications as the project matures.
@@ -164,7 +168,7 @@ The control plane and evidence store must not be writable by ordinary developmen
 
 ## 6. Development Manager
 
-The operational component is now referred to by the proposed working name **SASD Development Manager (SDM)**. It was originally called SASD Development Supervisor (SDS); SDS is already used for the existing SASD Development Standard. Process supervision remains a core SDM responsibility. The naming proposal and continuity of responsibilities are recorded in [ADR-0001](docs/decisions/ADR-0001-SDM-NAME.md); owner confirmation is pending. See the [SDM component overview](docs/components/sdm/README.md).
+The confirmed name is **SASD Development Manager (SDM)**. Process supervision remains a core responsibility. See [SDM overview](docs/components/sdm/README.md) and [ADR-0001](docs/decisions/ADR-0001-SDM-NAME.md).
 
 Its mission is to organize the reliable execution of authorized development jobs and coordinate their progression towards independently verifiable results.
 
@@ -377,6 +381,8 @@ This list is a set of investigation targets, not a validated dependency list, en
 
 The research process should compare direct adoption, configuration, upstream contribution, integration, selective reuse, forking and new implementation. The decision must account for functional fit, maintainability, security, operating cost, licensing, portability and long-term dependency risk. Any claimed differentiation must be supported by evidence rather than marketing descriptions.
 
+See the detailed [comparable repositories dossier](docs/research/COMPARABLE-REPOSITORIES.md).
+
 ## 16. Evaluation and acceptance
 
 Candidate systems should be evaluated using a common small test repository, identical job objectives, controlled fault injection and documented environmental conditions.
@@ -404,23 +410,17 @@ The Phase 0 outcome is a documented gap analysis and a reasoned build-versus-reu
 
 ## 17. Roadmap and first practical milestone
 
-The roadmap is a proposed sequence of research and engineering milestones, not a release schedule or commitment to implement every feature.
+The confirmed two-stage roadmap is described in [ROADMAP.md](ROADMAP.md).
 
-| Stage | Intended outcome |
-| --- | --- |
-| Phase 0 — Research and evaluation | Project charter, comparative analysis, test methodology, gap analysis and reuse decision. |
-| Phase 1 — Supervisor foundation | Minimal persistent job lifecycle, mock adapter, CLI and basic independent checks. |
-| Phase 2 — Resilience and controlled execution | Checkpoints, recovery, bounded retries, permission boundaries and local resource controls. |
-| Phase 3 — Real agent integration | Supported adapter, capability discovery and provider-aware interruption handling. |
-| Phase 4 — Verification and governance | Expanded independent acceptance, evidence protection and human approvals. |
-| Phase 5 — Controlled autonomous workflows | Dependency-aware orchestration, limited correction loops and multiple eligible agents. |
-| Phase 6 — Ecosystem and platform expansion | Integrations and additional deployment targets justified by measured demand. |
+| Stage | Milestone | Outcome |
+| --- | --- | --- |
+| 1 | A — Focused research | Select smallest suitable solution and interface; targeted gap analysis |
+| 1 | B — Mock vertical slice | Persistent job, CLI, safe execution, recovery and independent check |
+| 1 | C — Real Codex | Structured events, quota pause/resume and verified containment |
+| 1 | D — Practical pilot | Real SASD job, test report, human review and measured effort |
+| 2 | Demand-driven expansion | Further agents, workflows, platforms and integrations |
 
-If Phase 0 supports building or integrating a supervisor, the first demonstrable milestone should be a Linux-based, L2 supervised execution workflow using a deterministic mock agent.
-
-It should be possible to create a job, persist it, execute a bounded process, observe its status, collect its artifacts, cancel it safely, detect interruption, reconcile state after restart and independently validate an identified result. The milestone should include tests demonstrating failed verification, rejected illegal transitions and bounded recovery.
-
-Real AI integration must follow appropriate isolation and resource controls. A UI, distributed infrastructure and autonomous release publication are not prerequisites for the initial milestone.
+Mock is not Stage 1 acceptance. No GUI, cluster, complex workflow graph or automatic release is required. See [Stage 1 requirements](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md).
 
 ## 18. Documentation and project governance
 

@@ -22,3 +22,6 @@ Je SYS-Anforderung Kandidat/Version, Nachweis, bestanden/teilweise/fehlgeschlage
 
 Siehe [Systemanforderungen](../requirements/SYSTEM-REQUIREMENTS.de.md) und [Evaluierungsmethodik](../evaluation/EVALUATION-METHODOLOGY.de.md).
 
+
+## Entscheidungsgrenze Stufe 1
+Eigentümer bestätigte Zweistufenlieferung. Echter Codex, lokale persistente Queue, Quota-Pause/Resume, sicherer Neustart und geschützte unabhängige Tests priorisieren. C01/C03/C02/C16 zuerst vergleichen; begrenzte Build/Reuse-Entscheidung bei dokumentierten einschlägigen Lücken. Multi-Agenten-Übergabe, breite Workflowfähigkeit und Plattformausbau sind Forschung Stufe 2. Siehe [Lastenheft Stufe 1](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md).

@@ -10,6 +10,7 @@ Arbeitsgrundlage Phase 0. Beginne mit [README](../README.de.md), [Projektstatus]
 | strategy | [Entwicklungsphilosophie](strategy/ENGINEERING-PHILOSOPHY.de.md) |
 | requirements | [Lastenheft](requirements/STAKEHOLDER-REQUIREMENTS.de.md) |
 | requirements | [Pflichtenheft](requirements/SYSTEM-REQUIREMENTS.de.md) |
+| requirements | [Lastenheft Stufe 1](requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) |
 | architecture | [Systemarchitektur](architecture/SYSTEM-ARCHITECTURE.de.md) |
 | architecture | [Komponentengrenzen](architecture/COMPONENT-BOUNDARIES.de.md) |
 | architecture | [Plattformstrategie](architecture/PLATFORM-STRATEGY.de.md) |
@@ -20,6 +21,7 @@ Arbeitsgrundlage Phase 0. Beginne mit [README](../README.de.md), [Projektstatus]
 | verification | [Verifikationsstrategie](verification/VERIFICATION-STRATEGY.de.md) |
 | verification | [Abnahmekriterien](verification/ACCEPTANCE-CRITERIA.de.md) |
 | research | [Stand der Technik](research/STATE-OF-THE-ART.de.md) |
+| research | [Vergleichsprojekt-Dossier](research/COMPARABLE-REPOSITORIES.de.md) |
 | research | [Lückenanalyse](research/GAP-ANALYSIS.de.md) |
 | evaluation | [Evaluierungsmethodik](evaluation/EVALUATION-METHODOLOGY.de.md) |
 | evaluation | [Testkatalog](evaluation/TEST-CATALOG.de.md) |

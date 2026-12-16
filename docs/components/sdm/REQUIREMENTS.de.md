@@ -22,3 +22,6 @@
 ## Nichtziele
 Keine beliebige Shell als öffentliche Schnittstelle, autonome Rechteausweitung, automatische Merges/Releases, Produktion in Phase 0 oder zwingend verteilte Infrastruktur. Pro Anforderung Testzuordnung der übergeordneten Systemanforderung verwenden; genaue Abnahme hängt von gewählter Implementierung ab.
 
+
+## Erstlieferumfang
+Das [Lastenheft Stufe 1](../../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) konkretisiert die langfristige Komponentenbasis. SDM-08 verlangt zunächst nur echten Codex plus deterministischen Mock, nicht mehrere echte Anbieter. SDM-05 enthält Quota-Warten und konservative Fortsetzung bei unbekannter Zulässigkeit. Pilot benötigt unabhängige Prüfungen und menschliches Review. Spätere Funktionen nur bei ausdrücklicher Freigabe vorziehen.

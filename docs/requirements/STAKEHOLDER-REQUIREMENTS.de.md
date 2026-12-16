@@ -26,3 +26,6 @@ Alle folgenden IDs sind vorgeschlagene Basisanforderungen. M = zwingend für die
 ## Abnahme und Änderungssteuerung
 Vor Freigabe pro Anforderung Phase, Verantwortlichen, Prüfmethode und objektive Nachweise definieren. Konflikte und Abwägungen zum Eigentümerreview. Änderungen erzeugen neue Baseline; Abnahmekriterien eines aktiven Jobs niemals stillschweigend ändern. Siehe [Pflichtenheft](SYSTEM-REQUIREMENTS.de.md).
 
+
+## Lieferstufen
+Das [Lastenheft Stufe 1](STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) konkretisiert den langfristigen Bedarf zu einem praktischen lokalen Codex-Pilot. S1-Anforderungen und Abnahmetore bestimmen den vorgeschlagenen Erstlieferumfang; breitere Basis bleibt für Stufe 2. Einzelanforderungen sind Entwürfe.

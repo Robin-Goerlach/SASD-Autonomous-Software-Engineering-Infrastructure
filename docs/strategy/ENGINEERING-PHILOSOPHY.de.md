@@ -19,6 +19,10 @@
 | P09 | Ethik: projektspezifische Grenzen anwenden, offene Konflikte prüfen. | Technische Machbarkeit als Freigabe verstehen. |
 | P10 | Evolution: vorhandene Fähigkeiten nutzen, Komplexität erst bei gemessenem Bedarf. | Cluster vor nachgewiesenem lokalem Job bauen. |
 
+## Strategischer Kapazitätsgrundsatz (bestätigt)
+
+**ASEI soll unsere Entwicklungskapazität vervielfachen, nicht selbst zu ihrem größten Verbraucher werden.** Nutzen gegen Entwicklungs-, Betriebs- und Wartungsaufwand abwägen. Nicht notwendige Funktionen auf Stufe 2 verschieben; Sicherheit, unabhängige Verifikation und menschliche Kontrolle bleiben Mindestbedingungen.
+
 ## Anwendung
 Prinzipien als Reviewfragen zu Anforderungen, ADRs und Testplänen verwenden. Konflikte (etwa Kontinuität gegen widerrufene Autorisierung) zugunsten Sicherheit und expliziter Befugnisse auflösen, nicht zugunsten unterbrechungsfreien Betriebs. Konkurrierende Ziele, Alternativen und Nachweise erfassen. Keine Sprache, Datenbank oder Anbieter vorschreiben.
 

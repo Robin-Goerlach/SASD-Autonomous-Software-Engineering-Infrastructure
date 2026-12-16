@@ -19,6 +19,10 @@
 | P09 | Ethics: apply project-specific constraints and review unresolved conflicts. | Treat technical feasibility as approval. |
 | P10 | Evolution: use existing capabilities, add complexity only for measured need. | Build a cluster before proving a local job. |
 
+## Strategic capacity principle (confirmed)
+
+**ASEI shall multiply our engineering capacity rather than become its largest consumer.** Compare benefit with development, operation and maintenance burden. Defer unnecessary features to Stage 2; safety, independent verification and human governance remain minimum conditions.
+
 ## Application
 Use these principles as review questions on requirements, ADRs and evaluation plans. A conflict (e.g. continuity versus revoked authorization) is resolved in favor of safety and explicit authority, not uninterrupted operation. Record the competing objectives, alternatives and evidence. The principles do not prescribe a language, database or vendor.
 

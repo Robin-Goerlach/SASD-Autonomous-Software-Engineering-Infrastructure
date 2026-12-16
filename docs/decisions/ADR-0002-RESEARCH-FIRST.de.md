@@ -18,3 +18,6 @@ Phase 0 dokumentiert Bedarf, fixiert Kandidatenrevisionen, testet vergleichbare 
 ## Folgen
 Initialdokumentation autorisiert weder Produktionscode noch Abhängigkeiten. Mock-basierter Evaluierungsrahmen kann separat vorgeschlagen werden. Phase 0 kann ergeben, dass kein eigener Manager nötig ist. Bei wesentlicher Evidenz- oder Prioritätsänderung erneut prüfen.
 
+
+## Klarstellung 16.12.2026
+Die bestätigte [Zweistufenstrategie](ADR-0003-TWO-STAGE-STRATEGY.de.md) beschränkt das erste Tor auf fokussierte Forschung für Stufe 1. Breiterer Vergleich kann später erfolgen. Mock ist Zwischenmeilenstein; echter Codex ist Ziel. Build/Reuse-Entscheidung bleibt offen.

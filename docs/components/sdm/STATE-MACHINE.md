@@ -26,3 +26,6 @@ COMPLETED, FAILED and CANCELLED are terminal. Reopening requires a new job or ex
 ## Invariants
 One active execution attempt per job unless explicit parallel subjobs exist. Only an independently verified identified candidate with required approval reaches COMPLETED. Missing authority or unknown dangerous side effects block. Restart reconciles actual worker identity and artifact state. Retry creates a new attempt and consumes the applicable budget. Detailed event/state transitions and concurrency tests must be ratified before code.
 
+
+## Stage 1 quota state
+Stage 1 requires visible WAITING_FOR_QUOTA (explicit state or typed PAUSED reason). On a supported quota-exhaustion signal, persist cause, checkpoint and known eligibility time/source or UNKNOWN; do not dispatch affected work. Resume only after supported eligibility evidence or explicit authorized operator action, with policy/budget/job revision revalidation and reconciliation. QUEUED is a presentation grouping of CREATED/WAITING/READY, not a bypass of authorization. See S1-06–S1-10 in the [Stage 1 requirements](../../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md).

@@ -15,3 +15,6 @@ Windows und macOS einschließlich ausgewählter älterer Versionen bleiben Archi
 ## Entscheidungskriterien
 Python/Go/andere Implementierungen, SQLite oder dauerhafte Workflow Engines, systemd/cgroups und VM-/Containerisolation anhand gemessenem Bedarf, Recovery-Semantik, Durchsetzbarkeit und Wartbarkeit vergleichen. Phase 0 schreibt keine Sprache oder Isolationstechnologie vor. Cluster und GUI erst bei nachgewiesenem Bedarf.
 
+
+## Umfang Stufe 1
+Ein lokaler Linux-Kontrollhost und echter Codex, standardmäßig ein aktiver Job, CLI und dokumentierter Dienstbetrieb. Mock allein keine Lieferung. systemd-Dienst und SQLite-Queue sind Entwurfsansätze; fokussiert Alternativen prüfen. Kein Remote-Worker, plattformübergreifende Laufzeit oder verteilter Speicher für ersten Pilot erforderlich.

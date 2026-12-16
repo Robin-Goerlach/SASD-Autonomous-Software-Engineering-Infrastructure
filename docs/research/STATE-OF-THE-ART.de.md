@@ -36,3 +36,6 @@ Je Kandidat kanonische URL, Prüfdatum, Commit/Tag, Lizenzpflichten, Architektur
 
 Siehe [Methodik](../evaluation/EVALUATION-METHODOLOGY.de.md), [Lückenanalyse](GAP-ANALYSIS.de.md) und [Entscheidungsregister](../decisions/README.de.md).
 
+
+## Einzeldarstellungen und Fokus Stufe 1
+Siehe [Vergleichsprojekte](COMPARABLE-REPOSITORIES.de.md). C01, C03, C02 und C16 für erste begrenzte Entscheidung priorisieren, C04/C10 bei Bedarf; übrige Kandidaten gezielt oder in Stufe 2 untersuchen. Bis revisionsgebundener Quellprüfung und Tests E1 oder unbestätigt.

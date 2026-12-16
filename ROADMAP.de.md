@@ -2,18 +2,18 @@
 
 [English](ROADMAP.md)
 
-Status: vorgeschlagene Meilensteine, keine Release-Termine oder Versionsnummern.
+Bestätigte Zweistufenstrategie · 16.12.2026. Meilensteine, keine Release-Termine.
 
-| Phase | Ergebnis | Abschlusskriterium |
+> ASEI soll unsere Entwicklungskapazität vervielfachen, nicht selbst zu ihrem größten Verbraucher werden.
+
+Der Eigentümer bestätigte am 16.12.2026 die Zweistufenstrategie: Stufe 1 ist ein kleiner tatsächlich nutzbarer Linux-SDM mit echtem Codex, persistenter Queue, Quota-Behandlung, Recovery, CLI und unabhängigen Tests. Mock-Agent ist Zwischenmeilenstein, keine Stufe-1-Abnahme. Stufe 2 erweitert ASEI aus praktischen Erfahrungen. Fokussierte Wiederverwendungsforschung geht einer begrenzten Eigentümerentscheidung zur Implementierung voraus; kein vollständiges Audit aller Kandidaten erforderlich. Sicherheit, menschliche Kontrolle und unabhängige Verifikation bleiben Betriebsvoraussetzungen.
+
+| Stufe | Meilenstein | Abschlusskriterium |
 | --- | --- | --- |
-| 0 Forschung | Charter, Anforderungen, Kandidatenliste, reproduzierbare Evaluierung, Lückenanalyse | Eigentümer genehmigt Wiederverwendungs-/Entwicklungsentscheidung und nächsten Umfang |
-| 1 SDM-Grundlage | Minimaler persistenter Lebenszyklus, Mock-Adapter, CLI, unabhängige Ergebnisprüfung | Normal-, Abbruch- und ungültige Übergangstests bestanden |
-| 2 Resilienz | Checkpoints, Abgleich, Fehlerklassen, begrenzte Wiederholungen, Isolation und lokale Limits | Absturz-/Neustart- und negative Sicherheitstests bestanden |
-| 3 Agentenintegration | Unterstützter realer Adapter und kontingentbewusste Unterbrechungen | Autorisierter Sandbox-Lauf mit dokumentierten Anbieterlimits |
-| 4 Verifikation/Governance | Geschützte Kriterien, Nachweise, Freigaben und Audit | Falsche Fertigmeldung abgelehnt, erforderliche Freigabe erzwungen |
-| 5 Autonome Workflows | Abhängigkeiten, begrenzte Korrekturen, Agentenübergabe | L3-Delegation unabhängig validiert |
-| 6 Erweiterung | Begründete Integrationen, Remote-Worker, Plattformadapter | Bedarf, Bedrohungsmodell und Abnahme etabliert |
+| 1 | A – Fokussierte Phase 0 | Lastenheft, priorisierte Kandidaten/Codex-Schnittstelle, gezielte Lückenanalyse, begrenzte Build/Reuse-Entscheidung durch Eigentümer |
+| 1 | B – Mock-Vertikalschnitt | Persistenter Lebenszyklus, CLI, kontrollierte Ausführung, Recovery und unabhängige Labortests |
+| 1 | C – Echter Codex | Unterstützter Adapter, strukturierte Ereignisse, Quota-Pause/Resume, geprüfte Isolation und Limits |
+| 1 | D – Praxispilot | Realer risikoarmer SASD-Job, unabhängige Prüfung, menschliches Review, Betriebsdoku, Nutzenmessung und Eigentümerabnahme |
+| 2 | Ausbau | Weitere Agenten, portable Übergabe, komplexe Workflows, erweiterte Governance, Integrationen und Plattformen bei belegtem Bedarf |
 
-Teilschritte Phase 0: 0.1 Dokumentation; 0.2 Charter; 0.3 Prinzipien; 0.4 Stand der Technik; 0.5 Kandidatenprüfung; 0.6 Testprotokoll; 0.7 praktische Evaluierung; 0.8 Lückenanalyse; 0.9 Entscheidung. Planungsnummern, keine Softwareversionen.
-
-GUI, Kubernetes, Hochverfügbarkeit, Windows-/macOS-Implementierungen, selbstmodifizierende Kontrollschicht, unbegrenzte Planung und automatische Releases nicht vor dem ersten nachgewiesenen Workflow priorisieren. Unabhängige Prüfung und Sicherheit beginnen mit der ersten ausführbaren Arbeit, nicht erst in Ausbauphasen. Prioritäten an jedem Entscheidungstor prüfen.
+Phase 0 bereitet Stufe 1 vor, keine separate langwierige Produktstufe. GUI, Kubernetes, HA, Windows/macOS, Selbstmodifikation und automatische Releases zurückstellen. Stufe 2 aus gemessener Erfahrung konkretisieren. Siehe [Lastenheft Stufe 1](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) und [Vergleichsdossier](docs/research/COMPARABLE-REPOSITORIES.de.md).

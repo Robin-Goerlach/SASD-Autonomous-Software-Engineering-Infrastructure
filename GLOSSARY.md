@@ -5,7 +5,7 @@
 | Term | Meaning in ASEI |
 | --- | --- |
 | ASEI | SASD Autonomous Software Engineering Infrastructure, entire system |
-| SDM | SASD Development Manager, proposed operational component name |
+| SDM | SASD Development Manager, confirmed operational component name |
 | SDS | SASD Development Standard; historically Development Supervisor in early ASEI discussions |
 | RDS | SASD Rapid Development Standard |
 | Job | Versioned authorized unit of engineering work |
@@ -28,3 +28,5 @@
 | Reconciliation | Compare recorded and observed state, including external side effects |
 | L2 | Supervised execution; first practical autonomy target |
 | Phase 0 | Research and evaluation preceding a build-versus-reuse decision |
+| Stage 1 | Practical Linux SDM with real Codex; mock intermediate only |
+| Stage 2 | Experience-driven expansion |

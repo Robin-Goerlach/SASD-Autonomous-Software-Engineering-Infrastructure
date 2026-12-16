@@ -17,7 +17,10 @@
 | AC-05 | False success and test tampering rejected | EV-11, EV-12 |
 | AC-06 | External process limits and isolation validated before real-agent use | EV-13, EV-14, EV-18 |
 | AC-07 | Exact revision, policy and evidence reconstructible | EV-17 |
-| AC-08 | Real-agent quota/handover evaluated before claims | EV-07–10, applicable later |
+| AC-08 | Real Codex quota/recovery evaluated for Stage 1; multi-agent handover deferred | EV-07–09; EV-10 Stage 2 |
 
 All applicable criteria require an identified revision, environment, independent reviewer/check and documented result. A partially satisfied milestone is not an accepted release. Owner decides scope changes and signs off after evidence review. No criteria are currently passed by ASEI.
 
+
+## Stage 1 delivery gate
+The mock criteria above are intermediate. Stage 1 also requires the real Codex pilot, bounded operation, documented recovery and operator review specified by S1-01–S1-19 in the [Stage 1 requirements](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md). No Stage 1 acceptance solely on mock results. Test unsupported quota signals conservatively; never fabricate availability. Scope changes require owner decision; mandatory security evidence cannot be waived for speed.

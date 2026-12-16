@@ -22,3 +22,6 @@
 ## Non-goals
 No arbitrary shell as public interface, autonomous privilege escalation, automatic merge/release, production operation during Phase 0 or mandatory distributed infrastructure. For each requirement use its parent system test mapping; detailed acceptance depends on the selected implementation.
 
+
+## First delivery scope
+The [Stage 1 requirements](../../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md) specialize this long-term component baseline. SDM-08 initially requires real Codex plus deterministic mock only, not multiple real providers. SDM-05 includes quota waiting and conservative restart when eligibility is unknown. The pilot requires independent checks and human review. Keep later functionality out of Stage 1 unless explicitly approved.

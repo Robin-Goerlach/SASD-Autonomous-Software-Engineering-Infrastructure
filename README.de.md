@@ -62,6 +62,10 @@ ASEI soll kein eigenes Sprachmodell trainieren, nicht jedes bestehende Entwicklu
 
 Das Projekt verfolgt einen **Research-first-Ansatz**: Bestehende Lösungen können einzelne Anforderungen erfüllen oder die Infrastrukturgrundlage bilden. Eine vollständige Neuentwicklung ist kein Selbstzweck.
 
+> **ASEI soll unsere Entwicklungskapazität vervielfachen, nicht selbst zu ihrem größten Verbraucher werden.**
+
+Der Eigentümer bestätigte am 16.12.2026 die Zweistufenstrategie: Stufe 1 ist ein kleiner tatsächlich nutzbarer Linux-SDM mit echtem Codex, persistenter Queue, Quota-Behandlung, Recovery, CLI und unabhängigen Tests. Mock-Agent ist Zwischenmeilenstein, keine Stufe-1-Abnahme. Stufe 2 erweitert ASEI aus praktischen Erfahrungen. Fokussierte Wiederverwendungsforschung geht einer begrenzten Eigentümerentscheidung zur Implementierung voraus; kein vollständiges Audit aller Kandidaten erforderlich. Sicherheit, menschliche Kontrolle und unabhängige Verifikation bleiben Betriebsvoraussetzungen. [Lastenheft Stufe 1](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md).
+
 ## 3. Entwicklungsprinzipien
 
 Die folgenden Prinzipien bilden die anfängliche strategische Grundlage und werden später in versionierten Spezifikationen konkretisiert.
@@ -154,7 +158,7 @@ Eine kleine modularisierte Anwendung kann zunächst genügen. Verteilung, Remote
 
 ## 6. Development Manager
 
-Der vorgeschlagene Arbeitsname lautet **SASD Development Manager (SDM)**. Ursprünglich hieß die Komponente SASD Development Supervisor (SDS); SDS wird bereits für den SASD Development Standard verwendet. Prozessüberwachung bleibt eine Kernaufgabe. Der Namensvorschlag ist in [ADR-0001](docs/decisions/ADR-0001-SDM-NAME.de.md) dokumentiert; die Bestätigung durch den Projektverantwortlichen steht aus. Siehe [SDM-Komponentenübersicht](docs/components/sdm/README.de.md).
+Die bestätigte Bezeichnung lautet **SASD Development Manager (SDM)**. Prozessüberwachung bleibt Kernaufgabe. Siehe [SDM-Übersicht](docs/components/sdm/README.de.md) und [ADR-0001](docs/decisions/ADR-0001-SDM-NAME.de.md).
 
 SDM soll die zuverlässige Ausführung autorisierter Aufträge und deren Weiterführung bis zu unabhängig überprüfbaren Ergebnissen organisieren.
 
@@ -344,6 +348,8 @@ Dies sind Untersuchungskandidaten, keine validierte Abhängigkeitsliste, Empfehl
 
 Verglichen werden direkte Übernahme, Konfiguration, Upstream-Beiträge, Integration, selektive Wiederverwendung, Fork und Neuentwicklung. Funktionspassung, Wartbarkeit, Sicherheit, Betriebskosten, Lizenzen, Portabilität und Abhängigkeitsrisiken sind zu berücksichtigen. Differenzierungsbehauptungen benötigen Nachweise statt Marketingtexte.
 
+Siehe das ausführliche [Vergleichsprojekt-Dossier](docs/research/COMPARABLE-REPOSITORIES.de.md).
+
 ## 16. Evaluierung und Abnahme
 
 Kandidaten sollen mit einem gemeinsamen kleinen Testrepository, identischen Auftragszielen, kontrollierter Fehlereinbringung und dokumentierter Umgebung untersucht werden.
@@ -369,23 +375,17 @@ Phase 0 endet mit dokumentierter Lückenanalyse und begründeter Build-versus-Re
 
 ## 17. Roadmap und erster praktischer Meilenstein
 
-Die Roadmap ist eine vorgeschlagene Meilensteinfolge, kein Release-Zeitplan oder Versprechen sämtlicher Funktionen.
+Die bestätigte Zweistufenroadmap steht in [ROADMAP.de.md](ROADMAP.de.md).
 
-| Phase | Ergebnis |
-| --- | --- |
-| 0 – Forschung und Evaluierung | Projektauftrag, Vergleich, Testmethodik, Lückenanalyse, Wiederverwendungsentscheidung. |
-| 1 – Manager-Grundlage | Minimaler persistenter Lebenszyklus, Mock-Adapter, CLI und unabhängige Basisprüfungen. |
-| 2 – Resilienz und kontrollierte Ausführung | Checkpoints, Recovery, begrenzte Wiederholungen, Rechte- und Ressourcenlimits. |
-| 3 – Echter Agent | Unterstützter Adapter, Fähigkeitserkennung und anbieterbezogene Unterbrechungen. |
-| 4 – Verifikation und Governance | Erweiterte unabhängige Abnahme, Nachweisschutz und Freigaben. |
-| 5 – Kontrolliert autonome Workflows | Abhängigkeiten, begrenzte Korrekturschleifen und mehrere geeignete Agenten. |
-| 6 – Ökosystem und Plattformen | Durch gemessenen Bedarf begründete Integrationen und Plattformen. |
+| Stufe | Meilenstein | Ergebnis |
+| --- | --- | --- |
+| 1 | A – Fokussierte Forschung | Kleinste passende Lösung und Schnittstelle; gezielte Lückenanalyse |
+| 1 | B – Mock-Vertikalschnitt | Persistenter Job, CLI, sichere Ausführung, Recovery und unabhängige Prüfung |
+| 1 | C – Echter Codex | Strukturierte Ereignisse, Quota-Pause/Resume und geprüfte Isolation |
+| 1 | D – Praxispilot | Realer SASD-Job, Prüfbericht, menschliches Review und Aufwandmessung |
+| 2 | Bedarfsorientierter Ausbau | Weitere Agenten, Workflows, Plattformen und Integrationen |
 
-Falls Phase 0 die Entwicklung oder Integration eines Managers begründet, soll der erste demonstrierbare Meilenstein ein Linux-basierter L2-Ablauf mit deterministischem Mock-Agenten sein.
-
-Aufträge lassen sich dann anlegen, persistent speichern, begrenzt ausführen, beobachten, Artefakte erfassen, sicher abbrechen, Unterbrechungen erkennen, nach Neustart abgleichen und identifizierte Ergebnisse unabhängig validieren. Tests sollen fehlgeschlagene Verifikation, abgelehnte illegale Übergänge und begrenzte Recovery demonstrieren.
-
-Echte KI-Integration folgt angemessenen Isolations- und Ressourcenkontrollen. UI, verteilte Infrastruktur und autonome Release-Veröffentlichung sind keine Voraussetzungen.
+Mock ist keine Stufe-1-Abnahme. Kein GUI, Cluster, komplexer Workflowgraph oder automatische Veröffentlichung erforderlich. Siehe [Lastenheft Stufe 1](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md).
 
 ## 18. Dokumentation und Projektsteuerung
 
