@@ -1,0 +1,24 @@
+# SDM requirements
+
+[Deutsch](REQUIREMENTS.de.md)
+
+> Phase 0 working draft · 2026-12-16 · No implementation or test result claimed.
+
+| ID | Parent | Proposed requirement |
+| --- | --- | --- |
+| SDM-01 | SYS-01 | Validate and persist immutable job specification before launch. |
+| SDM-02 | SYS-02 | Schedule only eligible authorized jobs; enforce dependency and concurrency constraints. |
+| SDM-03 | SYS-03 | Track unique attempt and observable worker identity; reconcile after restart. |
+| SDM-04 | SYS-04 | Create verified complete checkpoint record; preserve last valid record on failure. |
+| SDM-05 | SYS-05 | Classify provider/local failures and enforce bounded retries and resource budgets. |
+| SDM-06 | SYS-06, SYS-15 | Request independent verification tied to exact artifact; do not self-accept. |
+| SDM-07 | SYS-07 | Persist auditable transitions with actor, reason, revision and evidence. |
+| SDM-08 | SYS-08 | Use capability-aware adapter; handover only after compatibility and authorization. |
+| SDM-09 | SYS-09 | Request isolated workspace and enforce policy outside agent. |
+| SDM-10 | SYS-10 | Inspect, pause, cancel, escalate and revalidate authorization. |
+| SDM-11 | SYS-11 | Observe runtime, local resource use and supported quotas; mark unknown. |
+| SDM-12 | SYS-14 | Export structured status and evidence without duplicating project knowledge. |
+
+## Non-goals
+No arbitrary shell as public interface, autonomous privilege escalation, automatic merge/release, production operation during Phase 0 or mandatory distributed infrastructure. For each requirement use its parent system test mapping; detailed acceptance depends on the selected implementation.
+

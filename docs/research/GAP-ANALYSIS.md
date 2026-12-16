@@ -1,0 +1,24 @@
+# Gap analysis and build-versus-reuse
+
+[Deutsch](GAP-ANALYSIS.de.md)
+
+> Phase 0 working draft · 2026-12-16 · No implementation or test result claimed.
+
+## Current conclusion
+No unique ASEI capability has been established by reproducible evaluation. A full rewrite is not justified yet. The initial hypothesis is that existing components can be combined with a thin SDM control layer, but direct adoption may prove preferable.
+
+| Hypothesis | Required evidence | Status |
+| --- | --- | --- |
+| Quota-aware pause/resume differs from API retry | Provider-supported signals and repeatable exhaustion/recovery test | Open |
+| Portable cross-agent continuation preserves progress | Same job transferred with artifact and context; independent acceptance | Open |
+| Technical Negative Trust exceeds prompt-based controls | Boundary and revocation tests on pinned candidate versions | Open |
+| End-to-end requirement evidence is insufficient elsewhere | Traceability reconstruction and protected criteria tests | Open |
+| Lightweight local SDM reduces overhead | Measured setup, RAM/CPU/storage/operator effort | Open |
+
+## Decision rubric
+Compare adopt as-is, configure, upstream contribution, integrate, fork and build. Mandatory security, authorization and evidence requirements cannot be averaged away by attractive features. Compare cost of closing each demonstrated gap with operational and maintenance burden. A missing measurement is unknown, not zero coverage.
+
+For each SYS requirement record candidate/version, observed evidence, pass/partial/fail/unknown, gap severity, feasible mitigation, estimated effort with uncertainty, licensing and decision owner. If a candidate satisfies all mandatory criteria proportionately, prefer reuse. Approve only a bounded build scope for remaining gaps; no automatic approval of a full platform.
+
+See [system requirements](../requirements/SYSTEM-REQUIREMENTS.md) and [evaluation method](../evaluation/EVALUATION-METHODOLOGY.md).
+

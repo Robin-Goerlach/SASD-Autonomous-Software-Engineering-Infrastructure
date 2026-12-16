@@ -18,7 +18,7 @@
 - [3. Engineering principles](#3-engineering-principles)
 - [4. Human governance and autonomy](#4-human-governance-and-autonomy)
 - [5. Conceptual architecture](#5-conceptual-architecture)
-- [6. Development Supervisor](#6-development-supervisor)
+- [6. Development Manager](#6-development-manager)
 - [7. Development jobs and lifecycle](#7-development-jobs-and-lifecycle)
 - [8. Persistence, checkpoints and recovery](#8-persistence-checkpoints-and-recovery)
 - [9. Agent integration and portability](#9-agent-integration-and-portability)
@@ -33,6 +33,8 @@
 - [18. Documentation and project governance](#18-documentation-and-project-governance)
 - [19. Getting involved](#19-getting-involved)
 - [20. License](#20-license)
+
+**Documentation:** [Deutsch](README.de.md) · [Project status](PROJECT-STATUS.md) · [Roadmap](ROADMAP.md) · [Glossary](GLOSSARY.md) · [Project charter](docs/strategy/PROJECT-CHARTER.md) · [Documentation index](docs/README.md)
 
 ## 1. Motivation
 
@@ -112,7 +114,7 @@ Humans must retain the ability to inspect state, stop execution, revoke authoriz
 
 ## 5. Conceptual architecture
 
-ASEI denotes the complete engineering infrastructure. The Development Supervisor is a central operational component within it, not a synonym for the entire project.
+ASEI denotes the complete engineering infrastructure. The Development Manager is a central operational component within it, not a synonym for the entire project.
 
 The following diagram is a logical responsibility model. It does not prescribe a distributed deployment or require each box to become a separate application.
 
@@ -120,7 +122,7 @@ The following diagram is a logical responsibility model. It does not prescribe a
 flowchart TD
     H["Human Governance"]
     R["Requirements and Development Planning"]
-    S["Development Supervisor"]
+    S["Development Manager"]
     P["Policy and Authorization"]
     A["Agent Adapter Interface"]
     E["Controlled Execution Environment"]
@@ -147,7 +149,7 @@ flowchart TD
 | --- | --- |
 | Human Governance | Defines authority, approvals and escalation boundaries. |
 | Requirements Interface and Development Planner | Converts approved project information into bounded work packages without silently redefining requirements. |
-| Development Supervisor | Coordinates execution, job state, interruptions, resources and verification requests. |
+| Development Manager | Coordinates execution, job state, interruptions, resources and verification requests. |
 | Agent Adapter Interface | Normalizes provider capabilities, execution events and results. |
 | Execution Layer | Supplies controlled workspaces, process isolation and platform-specific controls. |
 | Independent Verification | Evaluates identified candidate artifacts against protected acceptance criteria. |
@@ -160,9 +162,9 @@ A small modular application may be sufficient for the first implementation. Dist
 
 The control plane and evidence store must not be writable by ordinary development agents. The verification environment must be protected independently of the workspace in which the candidate was produced.
 
-## 6. Development Supervisor
+## 6. Development Manager
 
-The initial operational component was introduced under the working name **SASD Development Supervisor (SDS)**. Because SDS is also used for the existing SASD Development Standard, the component's final abbreviation remains an open naming decision. This README uses **Development Supervisor** where clarity matters.
+The operational component is now referred to by the proposed working name **SASD Development Manager (SDM)**. It was originally called SASD Development Supervisor (SDS); SDS is already used for the existing SASD Development Standard. Process supervision remains a core SDM responsibility. The naming proposal and continuity of responsibilities are recorded in [ADR-0001](docs/decisions/ADR-0001-SDM-NAME.md); owner confirmation is pending. See the [SDM component overview](docs/components/sdm/README.md).
 
 Its mission is to organize the reliable execution of authorized development jobs and coordinate their progression towards independently verifiable results.
 
@@ -422,7 +424,7 @@ Real AI integration must follow appropriate isolation and resource controls. A U
 
 ## 18. Documentation and project governance
 
-English is the intended primary language of ASEI project documentation, with complete German companion documents using the `.de.md` convention. The German companion README and the additional specifications are planned, not present in the initial documentation commit.
+English is the intended primary language of ASEI project documentation, with complete German companion documents using the `.de.md` convention. The German companion README and initial draft specifications are available through the [documentation index](docs/README.md). They are research baselines, not evidence of implementation or owner ratification.
 
 Planned documentation areas include strategy and project charter, requirements, architectural decisions, threat model and security, human governance, agent interfaces, supervisor state machine, checkpoint and recovery model, verification strategy, evaluation results and roadmap.
 
@@ -430,7 +432,7 @@ Important decisions should record their context, alternatives, rationale, eviden
 
 The repository initially serves as the public home of the research and its documented engineering decisions. Detailed private chat archives, provider credentials, sensitive operational data and personal project records do not belong in public source control.
 
-Changes should be proportionate, reviewable and traceable. An eventual AGENTS.md will establish repository-specific rules for automated contributors. This README does not grant agents permission to perform autonomous implementation, release publication or security-sensitive actions.
+Changes should be proportionate, reviewable and traceable. [AGENTS.md](AGENTS.md) establishes repository-specific rules for automated contributors. This README does not grant agents permission to perform autonomous implementation, release publication or security-sensitive actions.
 
 ## 19. Getting involved
 
