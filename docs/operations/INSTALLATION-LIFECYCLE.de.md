@@ -24,3 +24,6 @@ Quiesce oder konsistente SQLite-unterstützte Backupmethode (kein blindes Kopier
 5. Erst nach Abnahme alte Installation normal entfernen oder separat genehmigten Purge. Nachweise/Backups entsprechend Policy erhalten; Unversehrtheit gemeinsamer Projektdaten prüfen.
 
 Mögliche Adminbefehle (nicht implementiert): install/configure/status/update/rollback/backup/restore/migrate export/import/verify/uninstall --dry-run/uninstall/purge --dry-run/purge. Native Paketierung, Skripte oder Ansible können Anforderungen erfüllen. Nicht alle Befehle in erster Iteration verlangen. Siehe [Lastenheft Stufe 1](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) und [Testkatalog](../evaluation/TEST-CATALOG.de.md).
+
+## Implementierte Vorschau (17.12.2026)
+Private Installation/Entfernung ohne Root für reine Verwaltung implementiert und entwicklergetestet. Siehe [Vorschauinstallation](PREVIEW-INSTALLATION.de.md). Systemweites Layout und betriebliche Lebenszyklusabnahme bleiben offen.

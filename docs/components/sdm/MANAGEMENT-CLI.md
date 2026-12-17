@@ -16,7 +16,7 @@ db="$state_dir/state.sqlite"
 python3 -m asei.sdm.cli --database "$db" init
 ```
 
-The database path must be absolute and canonical (no symlinks), with an owner-only parent directory and regular owner-only file, no hard links. Select trusted ancestors; the CLI does not isolate same-UID processes or verify ACLs, mounts or host containment. Existing development databases may be migrated by init; read commands neither initialize nor migrate. No installed sdm executable yet.
+The database path must be absolute and canonical (no symlinks), with an owner-only parent directory and regular owner-only file, no hard links. Select trusted ancestors; the CLI does not isolate same-UID processes or verify ACLs, mounts or host containment. Existing development databases may be migrated by init; read commands neither initialize nor migrate. For an installed sdm launcher, see [preview installation](../../operations/PREVIEW-INSTALLATION.md).
 
 Create a synthetic job.json file with exactly these seven nonempty string fields (the example is not an approval or a verified Git revision):
 
@@ -54,4 +54,4 @@ Run as a non-root user from the checkout root:
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-See [increment evidence](FIRST-INCREMENT.md) for verified scope and test results. No install/uninstall command, service, operational dispatcher, real Codex adapter or external containment is available in this preview. No production use.
+See [increment evidence](FIRST-INCREMENT.md) for verified scope and test results. A private install/remove procedure is documented separately; no service, operational dispatcher, real Codex adapter or external containment is available in this preview. No production use.

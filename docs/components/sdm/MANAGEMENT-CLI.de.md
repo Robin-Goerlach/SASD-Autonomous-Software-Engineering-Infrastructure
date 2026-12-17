@@ -16,7 +16,7 @@ db="$state_dir/state.sqlite"
 python3 -m asei.sdm.cli --database "$db" init
 ```
 
-Der Datenbankpfad muss absolut und kanonisch sein (keine Symlinks), mit privatem Elternverzeichnis und regulärer privater Datei im Eigentum des Bedieners, ohne Hardlinks. Vertrauenswürdige Vorfahrenverzeichnisse wählen; die CLI isoliert keine Prozesse gleicher UID und prüft keine ACLs, Mounts oder Host-Isolation. Bestehende Entwicklungsdatenbanken können durch init migriert werden; Leseoperationen initialisieren oder migrieren nicht. Noch kein installiertes sdm-Programm.
+Der Datenbankpfad muss absolut und kanonisch sein (keine Symlinks), mit privatem Elternverzeichnis und regulärer privater Datei im Eigentum des Bedieners, ohne Hardlinks. Vertrauenswürdige Vorfahrenverzeichnisse wählen; die CLI isoliert keine Prozesse gleicher UID und prüft keine ACLs, Mounts oder Host-Isolation. Bestehende Entwicklungsdatenbanken können durch init migriert werden; Leseoperationen initialisieren oder migrieren nicht. Für einen installierten sdm-Starter siehe [Vorschauinstallation](../../operations/PREVIEW-INSTALLATION.de.md).
 
 Eine synthetische Datei job.json mit genau diesen sieben nichtleeren Zeichenkettenfeldern erstellen (das Beispiel ist weder Freigabe noch überprüfte Git-Revision):
 
@@ -54,4 +54,4 @@ Ohne Root-Rechte aus der Repository-Wurzel ausführen:
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-Siehe [Implementierungsnachweise](FIRST-INCREMENT.de.md) für geprüften Umfang und Testergebnisse. Keine Installations-/Deinstallationsbefehle, kein Dienst, betrieblicher Dispatcher, echter Codex-Adapter oder externe Isolation in dieser Vorschau. Kein Produktivbetrieb.
+Siehe [Implementierungsnachweise](FIRST-INCREMENT.de.md) für geprüften Umfang und Testergebnisse. Ein privates Installations-/Entfernungsverfahren ist separat dokumentiert; kein Dienst, betrieblicher Dispatcher, echter Codex-Adapter oder externe Isolation in dieser Vorschau. Kein Produktivbetrieb.

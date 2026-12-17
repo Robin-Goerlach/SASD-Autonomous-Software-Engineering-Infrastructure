@@ -24,3 +24,6 @@ Quiesce or use a consistent SQLite-supported backup method (not blind copy of li
 5. Only after acceptance, uninstall old host normally or separately approved purge. Preserve records and backups according to policy; verify shared project data intact.
 
 Candidate admin commands (not implemented): install/configure/status/update/rollback/backup/restore/migrate export/import/verify/uninstall --dry-run/uninstall/purge --dry-run/purge. Native packaging, scripts or Ansible may satisfy requirements. Do not require all commands for first increment. See [Stage 1 requirements](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md) and [test catalog](../evaluation/TEST-CATALOG.md).
+
+## Implemented preview (2026-12-17)
+Private non-root management-only install/remove is implemented and developer-tested. See [preview installation](PREVIEW-INSTALLATION.md). System-wide layout and operational lifecycle acceptance remain open.
