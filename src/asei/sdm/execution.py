@@ -7,6 +7,7 @@ import subprocess
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from threading import Event
 
 
 MAX_OUTPUT_BYTES = 1024 * 1024  # Per stream, independent of child output volume.
@@ -28,19 +29,26 @@ class ProcessResult:
     stderr_discarded: int
     output_complete: bool
     start_error: str | None = None
+    stop_reason: str | None = None
+
+
+class CancellationBeforeStart(Exception):
+    """The local caller requested cancellation before Popen was invoked."""
 
 
 def _utc_now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def run_command(argv, cwd, environment, timeout, output_limit=65536):
+def run_command(argv, cwd, environment, timeout, output_limit=65536, cancel_event=None):
     """Run one trusted native command and observe its direct child.
 
     All arguments and paths must come from trusted manager configuration.
     No shell, inherited environment, credentials, agent execution or storage
     integration is provided here. Output is raw bytes in memory, not a safe
     log. A separate OS boundary must contain descendants before real use.
+    cancel_event is a local, cooperative request, not durable job cancellation.
+    The caller must not clear the event while the command is in flight.
     """
     if os.geteuid() == 0:
         raise PermissionError("Local executor must not run as root")
@@ -60,6 +68,13 @@ def run_command(argv, cwd, environment, timeout, output_limit=65536):
                and isinstance(v, str) and '\0' not in v for k, v in env.items()):
         raise ValueError("Invalid environment entry")
 
+    if cancel_event is not None and not isinstance(cancel_event, Event):
+        raise ValueError("Cancellation requires a threading.Event")
+    if cancel_event is not None and cancel_event.is_set():
+        # Do not start a child when cancellation is already known. There is
+        # still a race between this check and launch; the loop handles it.
+        raise CancellationBeforeStart("Cancellation requested before launch")
+
     try:
         process = subprocess.Popen(tuple(argv), cwd=cwd, env=env, shell=False,
                                    stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -73,7 +88,7 @@ def run_command(argv, cwd, environment, timeout, output_limit=65536):
     deadline = time.monotonic() + timeout
     buffers = {"stdout": bytearray(), "stderr": bytearray()}
     discarded = {"stdout": 0, "stderr": 0}
-    timed_out = False
+    stop_reason = None
     terminate_at = None
     kill_at = None
     drain_until = None
@@ -96,8 +111,15 @@ def run_command(argv, cwd, environment, timeout, output_limit=65536):
                     elif now >= drain_until:
                         output_complete = False
                         break
-                elif not timed_out and now >= deadline:
-                    timed_out = True
+                elif stop_reason is None and (
+                    (cancel_event is not None and cancel_event.is_set()) or now >= deadline
+                ):
+                    # If both conditions are observed together, cancellation
+                    # takes precedence. Once recorded, the reason is retained.
+                    if cancel_event is not None and cancel_event.is_set():
+                        stop_reason = "CANCEL_REQUESTED"
+                    else:
+                        stop_reason = "TIMEOUT"
                     process.terminate()
                     terminate_at = now + TERM_GRACE
                 elif terminate_at is not None and now >= terminate_at:
@@ -139,10 +161,11 @@ def run_command(argv, cwd, environment, timeout, output_limit=65536):
     returncode = process.poll()
     if returncode is None:
         outcome = "RECOVERY_REQUIRED"
-    elif timed_out:
+    elif stop_reason == "TIMEOUT":
         outcome = "TIMED_OUT"
     else:
         outcome = "EXITED"
     return ProcessResult(outcome, process.pid, returncode, started_at, _utc_now(),
                          bytes(buffers["stdout"]), bytes(buffers["stderr"]),
-                         discarded["stdout"], discarded["stderr"], output_complete)
+                         discarded["stdout"], discarded["stderr"], output_complete,
+                         stop_reason=stop_reason)

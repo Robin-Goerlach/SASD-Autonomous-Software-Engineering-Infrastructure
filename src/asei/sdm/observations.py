@@ -19,6 +19,14 @@ def _validate_result(result):
     if not isinstance(result, ProcessResult):
         raise TypeError("A ProcessResult is required")
     _check_timestamp(result.ended_at)
+    if result.stop_reason not in (None, "TIMEOUT", "CANCEL_REQUESTED"):
+        raise ValueError("Unknown stop reason")
+    if result.outcome == "TIMED_OUT" and result.stop_reason != "TIMEOUT":
+        raise ValueError("Timeout outcome requires a timeout reason")
+    if result.outcome == "EXITED" and result.stop_reason == "TIMEOUT":
+        raise ValueError("Timeout reason contradicts ordinary exit")
+    if result.outcome == "START_FAILED" and result.stop_reason is not None:
+        raise ValueError("No running process to stop")
     if type(result.output_complete) is not bool:
         raise ValueError("Invalid output completeness flag")
     for stream in (result.stdout, result.stderr):
@@ -86,12 +94,15 @@ class ObservationStore(AttemptStore):
                 # Persist only metadata. Raw stdout/stderr and start-error
                 # strings can contain credentials or private project data.
                 db.execute("""
-                    INSERT INTO process_observations VALUES
-                    (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    INSERT INTO process_observations (
+                        attempt_id, observer, recorded_at, outcome, pid, returncode,
+                        started_at, ended_at, stdout_retained, stderr_retained,
+                        stdout_discarded, stderr_discarded, output_complete, stop_reason
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, (attempt_id, observer, recorded_at, result.outcome,
                       result.pid, result.returncode, result.started_at, result.ended_at,
                       len(result.stdout), len(result.stderr), result.stdout_discarded,
-                      result.stderr_discarded, int(result.output_complete)))
+                      result.stderr_discarded, int(result.output_complete), result.stop_reason))
                 if attempt["status"] == "INTENT":
                     db.execute("""
                         UPDATE attempts SET status = 'RECOVERY_REQUIRED',
