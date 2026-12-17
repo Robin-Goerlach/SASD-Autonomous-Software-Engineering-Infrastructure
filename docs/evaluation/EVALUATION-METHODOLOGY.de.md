@@ -17,3 +17,6 @@ Pflichtkriterien sind Entscheidungstore. Erst danach weitere Faktoren bewerten: 
 ## Ergebnisdatensatz
 Kandidat/Version, Datum, Prüfer, Umgebung, Test-ID, Voraussetzungen, Schritte, erwartetes/beobachtetes Ergebnis, Artefaktprüfsumme und Logreferenz, Status/Nachweisstufe, Grenzen, Wiederholbarkeit, Bereinigung und Reviewer. Ausgaben vor Veröffentlichung redigieren. Siehe [Katalog](TEST-CATALOG.de.md) und [Ergebnisübersicht](results/README.de.md).
 
+
+## Iterative Nutzung als Evidenz
+Fokussierter Kandidatenvergleich keine erschöpfende Voraussetzung. Harmlose reale Befehle und echten Codex ab erstem Schnitt testen; Fixtures nur deterministische Fehlerinjektion. UFC als realer Pilot nach einschlägigen Toren, tatsächlichen Arbeits-/Betriebsaufwand gegenüber bisherigem manuellen Ablauf messen. Hypothesen, Gegenevidenz, Entscheidungen und Folgearbeiten erfassen; fake-time remote später. E3/E4-Nachweise für zweiten echten Adapter nötig für Portabilitätsbehauptung. Lebenszyklustests inkl. Uninstall/Migration; genaue Umgebungen/Artefakte fixieren. Siehe [Implementierungsbriefing](../strategy/IMPLEMENTATION-BRIEF.de.md).

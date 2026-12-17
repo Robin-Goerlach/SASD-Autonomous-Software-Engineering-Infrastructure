@@ -22,4 +22,6 @@ No CLI or running service exists. The name SDM is confirmed in [ADR-0001](../../
 
 
 ## Stage 1 scope
-Real Codex is the required first agent. The mock is a test milestone only. Use a single local Linux host and sequential jobs; see the [Stage 1 Lastenheft](../../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md). The component specification set covers the long-term design; do not implement Stage 2 functions ahead of the practical pilot.
+Real Codex is the required first agent. Test doubles are fixtures only; no separate mock milestone. Use a single local Linux host and sequential jobs; see the [Stage 1 Lastenheft](../../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md). The component specification set covers the long-term design; do not implement Stage 2 functions ahead of the practical pilot.
+
+Current starting point: [implementation brief](../../strategy/IMPLEMENTATION-BRIEF.md). Python 3/SQLite, real Codex from M01+M02, generic process executor, UFC first. Later fake-time remote tests. Provider independence and clean lifecycle are cross-cutting constraints.

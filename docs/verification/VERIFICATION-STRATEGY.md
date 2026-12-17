@@ -18,3 +18,6 @@ Mandatory checks must pass. Failure, missing evidence or inconclusive result blo
 
 See [acceptance criteria](ACCEPTANCE-CRITERIA.md).
 
+
+## First real use and target portability
+Applicable protected checks precede first UFC use; no real disks or privileged operations. Independent local checks are mandatory for the first candidate; later fake-time remote target profiles and CI records include host identity, toolchain, exact digest, criteria version and actual outcome, with inconclusive on unverified remote termination. A second AI review is complementary, not proof of independent deterministic verification. Installation/removal/restore and migration claims need their own evidence. Measure pilot feedback without relaxing acceptance; see [acceptance criteria](ACCEPTANCE-CRITERIA.md).

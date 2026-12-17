@@ -35,3 +35,23 @@ Evaluate local modular monolith, reuse of a workflow engine, and existing develo
 ## Failure boundaries
 Crash of worker, SDM or host is distinct. Persist intent before side effects; observe and reconcile results before retry. Protect control and verifier from both agent and candidate code. Uncertainty blocks progress rather than fabricating success.
 
+
+## Current deployment and dependency direction
+Python 3/SQLite selected for the control plane. Generic process supervision is beneath SDM and adapter; provider protocol cannot leak into scheduler/store. Development, independent verification and remote/CI targets are separately scoped identities. Use explicit manager interpreter and per-project environment. One small modular Linux application initially, not a distributed service architecture. The first slice integrates actual Codex and ordinary process execution; targeted fixtures only. UFC first, fake-time remote tests subsequently. Reuse decisions remain focused.
+
+```mermaid
+flowchart TD
+  H[Human authorization] --> M[SDM Python control]
+  M --> D[(SQLite state)]
+  M --> A[Agent contract]
+  A --> C[Codex adapter]
+  A -. later .-> Q[Other adapter]
+  M --> E[Generic executor]
+  C --> E
+  Q --> E
+  E --> W[Scoped project execution]
+  M --> V[Independent verification]
+  V --> T[Local or later remote target / CI]
+  T --> D
+```
+Arrows to state are logical evidence ingestion, not direct worker write access. Keep migration, ownership and installation data separate from project data. See [development environments](DEVELOPMENT-ENVIRONMENTS.md), [lifecycle](../operations/INSTALLATION-LIFECYCLE.md) and [implementation brief](../strategy/IMPLEMENTATION-BRIEF.md).

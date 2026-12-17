@@ -19,6 +19,11 @@ Agent, Kandidatencode, Repositorytext, Issues und externe Werkzeugergebnisse kö
 | T08 | Audit-Löschung oder Manipulation | Geschützter append-orientierter Speicher, Integritätsprüfung, Backup | EV-17 |
 | T09 | Agent ändert Kontrollschicht | Getrennte Identität und Deploymentpfad | EV-13 |
 | T10 | Unerlaubte Übertragung an anderen Anbieter | Datenklassifikation und erneute Autorisierung | EV-10 |
+| T11 | Projekt-Runtime kontaminiert Kontrollinterpreter/Prozessumgebung | Absoluter geschützter Interpreter, explizite Umgebung/Identität, Driftprüfung | EV-25 |
+| T12 | Uninstall löscht fremde Daten/folgt bösartigem Symlink | Besitzmanifest, geprüfter Dry-run, no-follow, Datenerhalt | EV-19, EV-20 |
+| T13 | Migrierte Queue auf zwei Hosts aktiv oder Backup beschädigt | Exklusiver Cutover, Integrität/Restore/Abgleich, Neuanmeldung | EV-21 |
+| T14 | Remotehost-/CI-Ergebnis passt nicht zum Kandidat | Zielauth, Digest/geschützte Kriterien, Unklarheit bei Disconnect | EV-23 |
+| T15 | Adapter vergibt zu viele Rechte/beliebigen Befehl | Vertrauenswürdige Registry, Fähigkeitsprüfung, externe Policy | EV-22, EV-26 |
 
 ## Review
 Angreiferfähigkeiten, Schutzgut, Grenze, Maßnahmen, Nachweise, Wahrscheinlichkeit/Auswirkung und Restrisiko erfassen. Nur autorisierte synthetische Umgebungen testen. Vorfallsreaktion: betroffene Jobs stoppen, redigierte Nachweise sichern, Credentials widerrufen, Umfang prüfen, verifizierte Basis wiederherstellen und Neustart autorisieren. Keine Live-Sicherheitstests impliziert.

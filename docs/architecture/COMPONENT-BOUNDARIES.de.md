@@ -19,3 +19,6 @@
 ## Grenzreview
 Für jede neue API Verantwortlichen, Ein-/Ausgaben, Fehlersemantik, Datenklassifikation und Durchsetzungsort bestimmen. Überschreiten einer Vertrauensgrenze benötigt Autorisierung und Nachweis. Zunächst direkte modulare Schnittstellen bevorzugen; Remote-Protokolle bei tatsächlichem Bedarf. Ändert Wiederverwendung Zuständigkeiten, Zuordnung erfassen und Grenzen testen statt identische interne Komponenten zu erzwingen.
 
+
+## Ergänzende Grenzregeln
+Generischer Executor: Prozessstart/-beobachtung/-stopp, Umgebung, Identität und externe Limits; keine Anbieter-Quota-Deutung. Adapter: unterstützte Anbieterereignisse, opake Sitzung, Verbrauch/Authintegration; kein Scheduler-/Policybesitz. Provisioning: System-/Paket-/Toolchain-Einrichtung und Besitzinventar; keine Jobausführung. Lebenszyklusadministration: konsistente Sicherung/Import/Entfernung, Dispatch-Fencing; keine Projektdatenlöschung. Remote-/CI-Verifikation: Zielidentität und exakte Kandidatenergebnisse; keine Releaseautorität. Siehe [Agentenvertrag](../components/sdm/AGENT-INTERFACE.de.md), [Umgebung](DEVELOPMENT-ENVIRONMENTS.de.md) und [Lebenszyklus](../operations/INSTALLATION-LIFECYCLE.de.md).

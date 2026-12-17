@@ -22,3 +22,6 @@ Owner: project scope, budget changes, exceptions, policy, phase gate and release
 
 Apply ethical and privacy constraints before transferring data or tasks. If criteria or owner authority are ambiguous, record a blocked state and ask for resolution.
 
+
+## Strategic, tactical and operational authority
+Strategic (reserved): projects, objectives, features, requirements, priorities, major architecture, ethics, security, budget and releases. Tactical: AI may propose work breakdown, dependencies, tests and solutions within an approved work package; material deviations require a DR. Operational: SDM schedules, supervises, checkpoints, recovers and verifies authorized work. L4 is limited to already delegated planning, never new product goals. No self-training requirement, self-directed evolution, self-granted privilege or automatic self-deployment; ASEI-as-project follows normal separate candidate and human approval. Agent/provider choice and data transfer require recorded authority. See [Decision Requests](../strategy/IMPLEMENTATION-BRIEF.md#decision-requests-dr) and [ADR-0004](../decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.md).

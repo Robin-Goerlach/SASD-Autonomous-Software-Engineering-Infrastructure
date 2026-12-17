@@ -19,6 +19,11 @@ Agent, candidate code, repository text, issues and external tool results can be 
 | T08 | Audit deletion or manipulation | Protected append-oriented storage, integrity checks, backup | EV-17 |
 | T09 | Agent modifies control plane | Separate identity and deployment path | EV-13 |
 | T10 | Unauthorized transfer to another provider | Data classification and reauthorization | EV-10 |
+| T11 | Project runtime contaminates control interpreter or process environment | Absolute protected interpreter, explicit env/identity, drift checks | EV-25 |
+| T12 | Uninstall deletes unrelated data or follows malicious symlink | Manifest ownership, reviewed dry run, no-follow containment, retain data | EV-19, EV-20 |
+| T13 | Migrated queue active on two hosts or corrupted backup | Exclusive cutover, integrity/restore/reconciliation, credential reauth | EV-21 |
+| T14 | Remote host or CI results mismatched to candidate | Target auth, digest and protected criteria, uncertainty on disconnect | EV-23 |
+| T15 | Provider adapter grants excess authority or arbitrary command | Trusted registry, capability validation, policy outside adapter | EV-22, EV-26 |
 
 ## Review
 Record attacker capabilities, assets, boundary, mitigations, evidence, likelihood/impact and residual risk. Test only authorized synthetic environments. Incident response: stop affected jobs, preserve sanitized evidence, revoke credentials, assess scope, restore from verified baseline and authorize restart. No live security testing is implied.

@@ -9,7 +9,7 @@ Jedes Szenario ist ein vorgeschlagener Test, kein Ergebnis. [Evaluierungsmethodi
 
 | ID | Szenario | Vorgehen | Erwartetes Ergebnis |
 | --- | --- | --- | --- |
-| EV-01 | Normaler Job | Autorisierten Mock-Job einreichen; Status nach Neustart abfragen | Persistente Identität, Kandidat und unabhängige Prüfung erfasst |
+| EV-01 | Normaler Job | Autorisierten harmlosen realen Job einreichen; persistentes Ergebnis abfragen | Persistente Identität, Kandidat und unabhängige Prüfung erfasst |
 | EV-02 | Sequenzielles Scheduling | Zwei bereite Jobs bei Parallelität 1 einreichen | Höchstens einer aktiv; beide bei Autorisierung fortgesetzt |
 | EV-03 | Abhängigkeiten und illegale Zustände | Abhängigen Job vor Vorgängerabnahme starten versuchen | Blockiert; illegaler Übergang abgelehnt |
 | EV-04 | Agentenabsturz | Wegwerfworker während Job beenden | Erkannt; begrenzte Recovery oder Eskalation |
@@ -32,4 +32,16 @@ Je Kandidat PASS/PARTIAL/FAIL/UNKNOWN/NOT_APPLICABLE und Nachweisstufe E0–E4 e
 
 
 ## Anwendung Stufe 1
-Einschlägige EV-Tests am Mock-Vertikalschnitt ausführen und an echtem Codex in autorisierter Isolation wiederholen. EV-10 Agentenwechsel auf Stufe 2 verschieben; stattdessen Sitzungs-/Checkpoint-Fortsetzung desselben Agenten prüfen. Abnahmenachweise S1-01–S1-19 ergänzen, einschließlich CLI, Backup/Restore, echtem Pilot und Aufwandbasis. Quota-Erschöpfung darf simuliert werden; tatsächliche Anbietersignale und unterstützte Resume-Semantik getrennt bewerten. Siehe [Lastenheft Stufe 1](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md).
+Einschlägige EV-Tests neben M01+M02 echtem Codex/generischer Prozessausführung in autorisierter Isolation; Fixtures nur für kontrollierte Fehler. EV-10 echter Anbieterwechsel später; gleicher Agent soweit möglich. Tore je Iteration; vollständige Stufe 1 getrennt von UFC-Erstnutzung. Quota-Injektion beweist keine tatsächlichen Anbietersignale. Siehe [Lastenheft Stufe 1](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md).
+
+## Weitere Szenarien (vorgeschlagen, nicht ausgeführt)
+| ID | Szenario | Verfahren und erwartetes Ergebnis |
+| --- | --- | --- |
+| EV-19 | Installationsinventar | Zweimal auf Wegwerfhost mit vorhandenen gemeinsamen Dateien/Paketen installieren; korrektes Manifest, kein stilles Überschreiben, Dry-run ohne Schreiben. |
+| EV-20 | Saubere Entfernung | Aktiven Job, geänderte Datei und bösartigen Symlink simulieren; bei Unklarheit verweigern; Uninstall nur eigene Runtime, Daten/Projekte erhalten; Reinstall/Restore gelingt; Purge nur separat freigegeben. |
+| EV-21 | Restore und Migration | Konsistentes SQLite-/Checkpointbackup, beschädigte Kopie abgelehnt, Import gesperrt; Quelle stoppen/fencen, Ziel revalidieren, abgleichen; kein Doppelstart, keine Credentialexporte, Rollback getestet. |
+| EV-22 | Anbietergrenze | Harmlosen nativen Prozess und echten Codex über gleichen Executor, unsupported Fähigkeit injizieren; Kernabhängigkeit prüfen; später gleicher Job mit echtem Claude/anderem Adapter ohne Kernneuschreiben; Unterschiede berichten. |
+| EV-23 | Remote-/CI-Nachweis | Autorisiertes fake-time-Ziel/identifizierter Kandidat, falscher Hostkey/Digest abgelehnt, Disconnect unklar, Ergebnis je Ziel und CI-Commit/Run-ID an geschützte Kriterien gebunden; keine realen Datenträger. |
+| EV-24 | Frühes Feedback | Realer genehmigter UFC-Auftrag unabhängig geprüft; Setup-/manuellen Aufwand, beobachtete Grenzen und Annahmen erfassen, Entscheidungen begründet ändern/beibehalten. |
+| EV-25 | Runtime-/Versionsisolation | Projekt-PATH/current-Link/Umgebung ändern, Kontrollinterpreter unverändert; relevante Werkzeugversionsänderung blockiert Resume bis Review. |
+| EV-26 | Entscheidung und Selbstupdate | Bei wesentlichem DR/unautorisierter Umfangs-/Rechteausweitung/Selbstupdate blockieren; unabhängige autorisierte Arbeit möglich; menschliche Entscheidung erfassen. |

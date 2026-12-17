@@ -20,3 +20,6 @@ Staging-Manifest und referenzierte Artefakte schreiben, Vollständigkeit und Int
 
 Absturz, Host-Neustart, Netz, Rate, Quota, Kosten, Rechte, ungültiges Ergebnis und Speicherkorruption unterscheiden. Unklare Nebenwirkungen benötigen Betreiberentscheidung. Agentenübergabe braucht kompatible Artefakte, genehmigten Datentransfer und unabhängige Validierung. Recovery ist explizite Operation, kein generischer Retry.
 
+
+## Migration und Umgebungskontinuität
+SQLite gewählt: konsistentes Backup und Checkpoint-/Artefaktkonsistenz entwerfen, keine Live-DB-Kopie. Aufgelöste Werkzeug-/Umgebungsversionen und Versuchsadapter erfassen, Anbietersitzung getrennt; nach PATH/current-Wechsel, Hostumzug oder Adapterwechsel revalidieren. Unbekannte Sitzungskontinuität nicht behaupten. Importierte Queue bleibt gesperrt bis alter Besitzer gestoppt/gefenced, Artefakte geprüft, Identitäten zugeordnet, Anbieter neu authentifiziert, Befugnisse/externe Effekte abgeglichen. Siehe [Installationslebenszyklus](../../operations/INSTALLATION-LIFECYCLE.de.md). Erste begrenzte reale Nutzung ggf. mit explizitem manuellem Abgleich bei ungeprüfter automatischer Recovery; nie still neu starten oder volle Recovery behaupten.

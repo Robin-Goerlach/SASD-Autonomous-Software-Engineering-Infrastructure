@@ -17,3 +17,6 @@ Mandatory criteria are gates. Rank non-mandatory factors only after checking gat
 ## Result record
 Candidate/version, date, tester, environment, test ID, prerequisite, steps, expected result, observed result, artifact digest and log reference, outcome/evidence level, limitations, repeatability, cleanup and reviewer. Sanitize all output before publishing. See [catalog](TEST-CATALOG.md) and [results index](results/README.md).
 
+
+## Incremental use as evidence
+Focused candidate comparison is not an exhaustive prerequisite. Test harmless real commands and actual Codex from the first vertical slice; fixtures for deterministic fault injection only. Use UFC as real pilot after applicable gates, measure actual work and operational burden against prior manual process. Record hypotheses, counterevidence, decisions and follow-up; fake-time remote later. E3/E4 evidence for a second real adapter is needed to claim provider portability. Lifecycle tests include uninstall and migration; exact environments and artifacts pinned. See [implementation brief](../strategy/IMPLEMENTATION-BRIEF.md).

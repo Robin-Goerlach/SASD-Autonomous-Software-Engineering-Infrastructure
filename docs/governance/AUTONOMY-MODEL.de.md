@@ -22,3 +22,6 @@ Eigentümer: Projektumfang, Budgetänderung, Ausnahmen, Policy, Phasenübergang 
 
 Ethik- und Datenschutzgrenzen vor Daten- oder Auftragsübertragung anwenden. Unklare Kriterien oder Befugnisse blockieren und zur Entscheidung vorlegen.
 
+
+## Strategische, taktische und operative Befugnis
+Strategisch vorbehalten: Projekte, Ziele, Features, Anforderungen, Prioritäten, wesentliche Architektur, Ethik, Sicherheit, Budget und Releases. Taktisch: KI darf Zerlegung, Abhängigkeiten, Tests und Lösungen innerhalb genehmigter Arbeitspakete vorschlagen; wesentliche Abweichungen brauchen DR. Operativ: SDM plant Ausführung, überwacht, checkpointet, stellt wieder her und verifiziert genehmigte Arbeit. L4 nur delegierte Planung, nie neue Produktziele. Kein Selbsttraining als Anforderung, keine selbstbestimmte Evolution/Rechteausweitung/automatische Selbstinstallation; ASEI als Projekt nach normalen Regeln mit getrenntem Kandidaten/menschlicher Freigabe. Agent-/Anbieterwahl und Datentransfer brauchen dokumentierte Befugnis. Siehe [Decision Requests](../strategy/IMPLEMENTATION-BRIEF.de.md#decision-requests-dr) und [ADR-0004](../decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.de.md).

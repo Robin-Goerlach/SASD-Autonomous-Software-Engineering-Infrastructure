@@ -2,7 +2,7 @@
 
 [Deutsch](ADR-0003-TWO-STAGE-STRATEGY.de.md)
 
-**Status:** Accepted by owner on 2026-12-16; individual requirements and implementation decision remain open.
+**Status:** Accepted on 2026-12-16; refined on 2026-12-17 by [ADR-0004](ADR-0004-INCREMENTAL-IMPLEMENTATION.md), which supersedes the independent mock milestone. Historical rationale retained below; work orders still require approval.
 
 ## Context and decision
 A full ASEI platform before operational use delays learning and risks consuming scarce development capacity. The owner confirmed two product stages and the principle: **ASEI shall multiply our engineering capacity rather than become its largest consumer.**

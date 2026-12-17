@@ -28,3 +28,16 @@ Use these principles as review questions on requirements, ADRs and evaluation pl
 
 Five maxims: Autonomy is delegated, not assumed. Trust is earned through evidence. Execution is not verification. Interruption must not mean loss of progress. Completion must be demonstrated, not claimed.
 
+
+## Five strategic maxims (confirmed 2026-12-17)
+These MOTO-01–05 identifiers supplement rather than renumber the P01–P10 principles above.
+
+| ID | Maxim | Practical review |
+| --- | --- | --- |
+| MOTO-01 | Expand autonomy without sacrificing control, accountability or traceability. | Are authority and evidence enforced outside the agent? |
+| MOTO-02 | ASEI shall multiply our engineering capacity rather than become its largest consumer. | Does benefit justify development, operation and maintenance burden? |
+| MOTO-03 | Autonomy of execution, not autonomy of purpose. | Is each action derived from a human-approved goal; are strategy/features/requirements reserved? |
+| MOTO-04 | Build incrementally, not provisionally. | Is this small real increment a maintainable foundation, with tests and bilingual docs, rather than a disposable product? |
+| MOTO-05 | Validate architectural assumptions through early practical use. | Which assumption is tested by UFC/fake-time, what did evidence show, and what should change? |
+
+Provider independence (P07): isolate provider/model/agent protocol, authentication, sessions, events and quota semantics behind replaceable documented interfaces. Do not equate portability with equal capabilities. First Codex, later another real adapter to demonstrate the boundary; no upfront multi-provider platform. Lifecycle (P04/P05/P10): install, operate, update, back up, migrate and remove cleanly; protect shared resources. Feedback: record expected benefit and actual manual effort, interruptions, failed assumptions and accepted jobs; revise requirements/ADRs with owner rather than defend sunk costs. Early use is not permission to weaken safeguards. See [ADR-0004](../decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.md).

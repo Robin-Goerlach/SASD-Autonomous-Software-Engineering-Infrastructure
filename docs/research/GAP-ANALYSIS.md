@@ -25,3 +25,6 @@ See [system requirements](../requirements/SYSTEM-REQUIREMENTS.md) and [evaluatio
 
 ## Stage 1 decision boundary
 The owner confirmed a two-stage delivery. Prioritize real Codex, local durable queue, quota pause/resume, safe restart and protected independent testing. Compare C01/C03/C02/C16 first; a limited build/reuse decision may proceed when these relevant gaps are documented. Multi-agent handover, broad workflow capability and platform expansion are Stage 2 research. See [Stage 1 requirements](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md).
+
+## First-use focus (2026-12-17)
+Do not wait for all Stage 1 gaps to be evaluated before the first work order. Compare only the immediate generic process/real Codex/durable state/isolation/verification path with existing components, record licenses/revisions and limitations. Python 3/SQLite selected. Later quota, restore, remote and second-adapter evidence follows real UFC feedback. No claim that all gaps are solved or that a new platform is necessary. See [implementation brief](../strategy/IMPLEMENTATION-BRIEF.md).

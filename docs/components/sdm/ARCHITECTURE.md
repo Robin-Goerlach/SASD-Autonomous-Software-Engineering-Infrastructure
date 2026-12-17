@@ -13,5 +13,8 @@ Validate specification and policy; persist intent and attempt ID; acquire worksp
 ## Consistency
 Use transactional state changes with expected versions. Serialize ownership of a job attempt, distinguish worker identity from recycled OS PID, and track leases or fencing if multiple managers are later introduced. An external side effect cannot be rolled back by a database transaction; record intent, observe outcome and reconcile. No exactly-once assumption.
 
-Potential implementations: local modular program, workflow engine integration, extension of existing orchestrator. Compare through Phase 0; do not choose database or language here.
+Potential implementations: local modular program, workflow engine integration, extension of existing orchestrator. Use a focused reuse decision. Python 3 and SQLite selected; exact packaging, schema and executor mechanism remain open.
 
+
+## First real slice
+Python 3 control modules and SQLite state. Keep generic process request/result, actual process identity and timeout/cancel separate from adapter events. Process execution must not invoke a shell from untrusted input; use explicit executable/argv, cwd, environment, identity, limits and logging. Persist intent before launch, reconcile actual worker on crash; refuse duplicates. Real Codex from M01+M02, protected independent check, no standalone mock. Control runtime independent from project paths. No daemon-per-module requirement. See [implementation brief](../../strategy/IMPLEMENTATION-BRIEF.md) and [environment design](../../architecture/DEVELOPMENT-ENVIRONMENTS.md).

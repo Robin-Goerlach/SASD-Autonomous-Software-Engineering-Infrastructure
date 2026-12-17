@@ -18,6 +18,23 @@
 
 Keine Methode impliziert Anbieterunterstützung. Adapterfehler stabilen Klassen zuordnen, Originaldiagnosen sicher erhalten und beliebigen Text nicht als Befugnis parsen. Echte Integration nutzt unterstützte strukturierte Schnittstellen und beachtet Anbieterbedingungen. Codex CLI/SDK/App-Server sind Untersuchungsziele, keine festgelegten Abhängigkeiten.
 
-## Mock
+## Testfixtures (kein Produktmeilenstein)
 Deterministisch konfigurierbare Ergebnisse: normales Artefakt, fehlgeschlagene Prüfung, Absturz, Hänger, Quota-Erschöpfung, verzögerte Verfügbarkeit, ungültiger Status und Abbruch. Mock verbraucht keine Modellnutzung und ermöglicht isolierte Fehlereinbringung. Portable Übergabe nutzt Jobspezifikation und Checkpoint, keine privaten Gedankengänge oder vermeintlich übertragbare Sitzung. Datenklassifikation und Autorisierung für anderen Anbieter neu prüfen.
 
+
+## Anbieterunabhängigkeit und Erstimplementierung (17.12.2026)
+Kern ist kein Codex-Wrapper. SDM besitzt Jobidentität, Befugnis, Scheduling, persistenten Zustand, Ressourcenpolicy, Checkpoint und Nachweise. Generischer Executor besitzt OS-Ausführung, nicht Anbietersemantik. Adapter bildet unterstützte Anbieterschnittstelle auf obigen Vertrag ab; vergibt keine Befugnis. Erster echter Adapter Codex gemeinsam mit generischem Executor. Claude Code Kandidat als zweiter echter Adapter; kein Code oder nachgewiesenes Verhalten. Test-Doubles nur für konkrete Fehlerpfade.
+
+Adapteridentität (Anbieter, Implementierungsversion, Executable/Version, unterstütztes Protokoll und Modell soweit bekannt), Fähigkeits-Snapshot, Authreferenz (kein Geheimnis), anbieterspezifische opake Sitzungsref und Rohereignisherkunft gehören zum Versuch. Normalisierte Ereignisse mit Schema/Version, Zeit, Versuch, Quelle, Typ, Payload speichern; redigierte Originaldiagnose zur Fehlersuche erhalten. Prozessstatus, Anbietermeldung, Rate/Quota/Kosten und Verifikation getrennt normalisieren. SUPPORTED, UNSUPPORTED, UNKNOWN und TEMPORARILY_UNAVAILABLE unterscheiden; fehlende Fähigkeit erfüllt keine Pflichtanforderung. Bezahlte API, Abonnement, Anfragerate und lokale Limits nicht gleichsetzen. Unbekannter Reset bleibt unbekannt. Unterstütztes Sitzungsresume nur für kompatiblen Anbieter/Sitzung/Konto/Workspace. Angeforderter Abbruch ist kein beobachtetes Ende; tatsächlichen Prozess generisch abgleichen.
+
+Vertragsklarstellung: submit_job erhält unveränderlichen genehmigten Job/Versuch, effektive Projektidentität/-umgebung, expliziten Workspace/Limits und aufgelöste Adapterparameter. validate_job prüft Fähigkeiten, keine Befugnis. Adapter darf Repositoryanweisungen/genehmigtes Promptformat übersetzen, nie Auftragsumfang neu definieren. collect_artifacts liefert Digests/Herkunft; unabhängiger Prüfer entscheidet Korrektheit. Neuer Adapter soll für gewöhnlichen Anbieterersatz keine Änderungen an Job/Zustandsmaschine, SQLite-Schemasemantik, Scheduler, Prozesssupervisor, Prüfer, Berichten oder Policy brauchen; Erweiterungen versionierter Fähigkeitsverträge brauchen geprüft rückwärtskompatible Änderung oder Migration. Adapter explizit/vertrauenswürdig laden; kein beliebiges Executable aus untrusted Repo-Konfig.
+
+Illustrative Nutzerkonfiguration (kein verbindliches Schema):
+```toml
+[agent]
+provider = "codex"
+executable = "/path/to/codex"
+```
+Für spätere unterstützte Claude-Code-Installation provider = "claude-code" und executable = "/path/to/claude"; unterstützte Anmeldung separat. Optionale projektspezifische Auswahl späterer Entwurf. Anbieterwechsel ändert nicht implizit Umfang, Netz, Budget oder Credentials. Bestehende Jobs behalten dokumentierten Adapter; Wechsel erzeugt neuen Versuch nach Freigabe, Datenklassifikation und Checkpoint-Kompatibilitätsprüfung. Keine portable Anbietersitzung versprechen. Genehmigten externen Kontext übertragen: Jobspezifikation, Repo/Basis, gesicherte Änderungen inkl. relevanter ungetrackter Artefakte, offene Entscheidungen, Tests, Kriterien/Limits; keine privaten Denkprozesse/Credentials. Übergabe ist keine Quota-Umgehung.
+
+Verifikation: normaler Befehl und Codex über gemeinsamen Executor; Vertrags-/Negativfähigkeitstests mit Fixtures, dann zweiter echter Adapter mit gleicher begrenzter Aufgabe und geschützten Abnahmechecks; Kernänderungen messen und Grenzen dokumentieren. Keine Anbieterportabilität behaupten ohne zweiten echten Adapternachweis. Anbieteranmeldung, Abrechnung, Freigaben, Events und Sitzungen an installierten Versionen/offizieller Doku prüfen; keine Gleichwertigkeit Claude/Codex behaupten. Siehe [Lastenheft Stufe 1](../../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) und [Implementierungsbriefing](../../strategy/IMPLEMENTATION-BRIEF.de.md).

@@ -35,3 +35,23 @@ Lokalen modularen Monolithen, Wiederverwendung einer Workflow Engine und Integra
 ## Fehlergrenzen
 Absturz von Worker, SDM oder Host unterscheiden. Absicht vor Nebenwirkungen speichern; Ergebnisse vor Wiederholung beobachten und abgleichen. Kontrolle und Verifier vor Agent und Kandidatencode schützen. Unklarheit blockiert Fortschritt statt Erfolg zu erfinden.
 
+
+## Aktuelle Bereitstellung und Abhängigkeitsrichtung
+Python 3/SQLite für Kontrollschicht gewählt. Generische Prozessüberwachung unter SDM/Adapter; Anbieterprotokoll darf nicht in Scheduler/Store durchsickern. Entwicklung, unabhängige Verifikation und Remote-/CI-Ziele getrennt begrenzte Identitäten. Expliziter Managerinterpreter und Projektumgebung. Zunächst kleine modulare Linux-Anwendung, keine verteilte Dienstarchitektur. Erster Schnitt integriert echten Codex und normale Prozesse; nur gezielte Fixtures. UFC zuerst, fake-time-Remote-Tests danach. Reuse-Entscheidungen fokussiert.
+
+```mermaid
+flowchart TD
+  H[Menschliche Freigabe] --> M[SDM Python Kontrolle]
+  M --> D[(SQLite Zustand)]
+  M --> A[Agentenvertrag]
+  A --> C[Codex Adapter]
+  A -. spaeter .-> Q[Weiterer Adapter]
+  M --> E[Generischer Executor]
+  C --> E
+  Q --> E
+  E --> W[Begrenzte Projektausfuehrung]
+  M --> V[Unabhaengige Verifikation]
+  V --> T[Lokal oder spaeter Remote Ziel / CI]
+  T --> D
+```
+Pfeile zum Zustand sind logische Nachweisaufnahme, kein direktes Workerschreibrecht. Migration, Besitz und Installationsdaten von Projektdaten trennen. Siehe [Entwicklungsumgebungen](DEVELOPMENT-ENVIRONMENTS.de.md), [Lebenszyklus](../operations/INSTALLATION-LIFECYCLE.de.md) und [Implementierungsbriefing](../strategy/IMPLEMENTATION-BRIEF.de.md).

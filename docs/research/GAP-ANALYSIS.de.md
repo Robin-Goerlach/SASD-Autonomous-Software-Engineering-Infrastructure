@@ -25,3 +25,6 @@ Siehe [Systemanforderungen](../requirements/SYSTEM-REQUIREMENTS.de.md) und [Eval
 
 ## Entscheidungsgrenze Stufe 1
 Eigentümer bestätigte Zweistufenlieferung. Echter Codex, lokale persistente Queue, Quota-Pause/Resume, sicherer Neustart und geschützte unabhängige Tests priorisieren. C01/C03/C02/C16 zuerst vergleichen; begrenzte Build/Reuse-Entscheidung bei dokumentierten einschlägigen Lücken. Multi-Agenten-Übergabe, breite Workflowfähigkeit und Plattformausbau sind Forschung Stufe 2. Siehe [Lastenheft Stufe 1](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md).
+
+## Erstnutzungsfokus (17.12.2026)
+Nicht alle Stufe-1-Lücken vor Erstauftrag evaluieren. Nur unmittelbar benötigten Pfad generischer Prozess/echter Codex/dauerhafter Zustand/Isolation/Prüfung mit vorhandenen Bausteinen vergleichen, Lizenzen/Revisionen/Grenzen erfassen. Python 3/SQLite gewählt. Spätere Quota-/Restore-/Remote-/Zweitadapternachweise folgen UFC-Feedback. Keine Behauptung gelöster Lücken oder notwendiger Neuentwicklung. Siehe [Implementierungsbriefing](../strategy/IMPLEMENTATION-BRIEF.de.md).

@@ -24,4 +24,7 @@ Keine beliebige Shell als öffentliche Schnittstelle, autonome Rechteausweitung,
 
 
 ## Erstlieferumfang
-Das [Lastenheft Stufe 1](../../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) konkretisiert die langfristige Komponentenbasis. SDM-08 verlangt zunächst nur echten Codex plus deterministischen Mock, nicht mehrere echte Anbieter. SDM-05 enthält Quota-Warten und konservative Fortsetzung bei unbekannter Zulässigkeit. Pilot benötigt unabhängige Prüfungen und menschliches Review. Spätere Funktionen nur bei ausdrücklicher Freigabe vorziehen.
+Das [Lastenheft Stufe 1](../../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) konkretisiert die langfristige Komponentenbasis. SDM-08 verlangt zunächst nur echten Codex über generische Prozesssteuerung, Test-Doubles nur Fixtures, nicht mehrere echte Anbieter. SDM-05 enthält Quota-Warten und konservative Fortsetzung bei unbekannter Zulässigkeit. Pilot benötigt unabhängige Prüfungen und menschliches Review. Spätere Funktionen nur bei ausdrücklicher Freigabe vorziehen.
+
+## Ergänzender Umfang
+SDM-13 (SYS-16): generische Prozess-API anbieterunabhängig; Adapterfähigkeiten und Eventnormalisierung. SDM-14 (SYS-17): explizite Runtime/Umgebung; Versionsdrift erkennen. SDM-15 (SYS-20): blockierenden DR persistent anzeigen, keine unautorisierte Fortsetzung. SDM-16 (SYS-19): Dispatch bei Import/unklarer Recovery gesperrt; exklusiver Besitz. Erste reale UFC-Nutzung nach begrenzten Toren, nicht vollständiger Stufe 1. Siehe [Implementierungsbriefing](../../strategy/IMPLEMENTATION-BRIEF.de.md).

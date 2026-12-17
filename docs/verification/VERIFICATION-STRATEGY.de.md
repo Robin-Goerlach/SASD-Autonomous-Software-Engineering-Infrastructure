@@ -18,3 +18,6 @@ Pflichtprüfungen müssen bestehen. Fehlschlag, fehlender oder nicht schlüssige
 
 Siehe [Abnahmekriterien](ACCEPTANCE-CRITERIA.de.md).
 
+
+## Erste reale Nutzung und Zielportabilität
+Einschlägige geschützte Checks vor UFC-Erstnutzung; keine realen Datenträger/privilegierten Operationen. Unabhängige lokale Checks Pflicht für ersten Kandidaten; spätere fake-time-Remote-Zielprofile und CI-Nachweise enthalten Hostidentität, Toolchain, exakten Digest, Kriterienversion und tatsächliches Ergebnis, unklar bei ungeprüftem Remote-Ende. Zweites KI-Review ergänzend, kein Nachweis unabhängiger deterministischer Prüfung. Install/Uninstall/Restore/Migrationsbehauptungen brauchen eigene Evidenz. Pilotfeedback messen ohne Abnahmeabschwächung; siehe [Abnahmekriterien](ACCEPTANCE-CRITERIA.de.md).

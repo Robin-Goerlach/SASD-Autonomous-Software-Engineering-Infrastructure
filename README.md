@@ -4,12 +4,12 @@
 
 **A controlled, persistent and resource-aware infrastructure for autonomous AI-assisted software engineering, providing agent orchestration, development supervision, quota management, checkpoint recovery, automated testing, independent verification and human governance.**
 
-![Status](https://img.shields.io/badge/status-research%20and%20concept-blue)
+![Status](https://img.shields.io/badge/status-implementation%20preparation-blue)
 ![Platform](https://img.shields.io/badge/initial%20platform-Linux-lightgrey)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 
-> **Project status — Phase 0: Research, Evaluation and Gap Analysis (December 2026).**
-> ASEI is a newly initiated research and development project. This README describes its intended capabilities, proposed architecture and evaluation strategy, not an implemented or production-ready system. No executable supervisor, supported agent integration, independently validated security boundary or release is provided by this initial documentation. Technology choices and component boundaries remain subject to evaluation.
+> **Project status — strategy clarified, implementation preparation (17 December 2026).**
+> ASEI is a newly initiated research and development project. This README describes its intended capabilities, proposed architecture and evaluation strategy, not an implemented or production-ready system. No executable supervisor, supported agent integration, independently validated security boundary or release is provided by this initial documentation. Python 3 and SQLite are selected; remaining implementation choices require targeted evaluation.
 
 ## Table of contents
 
@@ -65,11 +65,11 @@ The intended scope includes:
 
 ASEI is not intended to train its own language model, replace every existing development tool, become a general-purpose project management suite, or grant unrestricted authority to agents. It must not bypass provider limits, autonomously expand its permissions or publish releases without the applicable authorization.
 
-The project is deliberately **research-first**: existing solutions may satisfy individual requirements or even provide the foundation of the infrastructure. Developing everything from scratch is not a project objective.
+The project uses **focused reuse research**: existing solutions may satisfy individual requirements or even provide the foundation of the infrastructure. Developing everything from scratch is not a project objective.
 
 > **ASEI shall multiply our engineering capacity rather than become its largest consumer.**
 
-The owner confirmed a two-stage strategy on 2026-12-16: Stage 1 is a small genuinely usable Linux SDM with real Codex, a persistent queue, quota handling, recovery, CLI and independent testing. The mock agent is an intermediate milestone, not Stage 1 acceptance. Stage 2 expands ASEI based on practical experience. Focused reuse research precedes a bounded owner implementation decision; an exhaustive audit of every candidate is not required. Security, human control and independent verification remain prerequisites for operational use. [Stage 1 requirements](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md).
+Python 3 and SQLite selected; Linux first (Rocky/Alma, openSUSE, Debian/Ubuntu, not yet tested). Generic process supervision and provider-specific adapters remain separate; real Codex from the first vertical slice, no standalone mock milestone. UFC is the first development pilot; fake-time is the later remote-test reference. Stage 1 is delivered in usable increments; do not wait for all Stage 1 features before safe first use. Human authority retains strategy, features, requirements and release. Early real use validates architecture; maintainable code, bilingual documentation, tests, installation and clean removal are required from the first applicable increment. [Current implementation brief](docs/strategy/IMPLEMENTATION-BRIEF.md) · [ADR-0004](docs/decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.md).
 
 ## 3. Engineering principles
 
@@ -210,7 +210,7 @@ An illustrative successful path is:
 CREATED -> READY -> RUNNING -> VERIFYING -> AWAITING_APPROVAL -> COMPLETED
 ```
 
-Approval may be required at several points, including before execution. If no separate final approval is required by policy, the verified job may progress directly to completion. Additional states may include WAITING, PAUSED, RECOVERY_REQUIRED, BLOCKED, FAILED and CANCELLED.
+Approval may be required at several points, including before execution. In the first practical increments, a development candidate requires human review and acceptance; merge/release remain separately controlled. Later routine acceptance may be delegated only by explicit policy, never assumed. Additional states may include WAITING, PAUSED, RECOVERY_REQUIRED, BLOCKED, FAILED and CANCELLED.
 
 The formal state machine must define legal transitions, prerequisites, terminal states, interruption semantics and atomic state updates. A cancelled job must not be restarted merely because a worker becomes available. A failed verification must not become a successful job through an unchecked retry or a changed status label.
 
@@ -248,7 +248,7 @@ Agents differ in their supported features. A provider may expose structured even
 
 Candidate integration targets include Codex and other compatible local or hosted coding agents. No provider integration is currently implemented or guaranteed.
 
-A deterministic mock agent should be used for early lifecycle, failure and resource tests. It can simulate success, failure, hangs, malformed results, quota exhaustion and interrupted execution without consuming model usage.
+Targeted deterministic test doubles may be used alongside real integration for lifecycle, failure and resource tests. It can simulate success, failure, hangs, malformed results, quota exhaustion and interrupted execution without consuming model usage.
 
 Cross-agent continuation is a research goal. It should rely on externally stored work products and a portable handover record, not on access to hidden model reasoning. An alternative agent may be selected only if it is authorized, compatible with the job's requirements and data-handling constraints, and operating within applicable provider terms.
 
@@ -332,11 +332,11 @@ ASEI may eventually participate in developing its own future versions. A running
 
 ## 13. Platform and deployment strategy
 
-The initial implementation and evaluation target is **Linux only**. Debian is a proposed reference environment, not yet a binding distribution requirement.
+The initial implementation and evaluation target is **Linux only**. The intended families are Rocky/AlmaLinux, openSUSE and Debian/Ubuntu; test the available reference host first.
 
 The platform abstraction should accommodate future Windows and macOS support, including selected older macOS versions where feasible and safe. Supporting those platforms is not a requirement for the initial milestone. Supervisor host, agent execution host and target build/test platform are separate concerns; a Linux supervisor could later delegate to an authorized remote platform worker.
 
-A local CLI-first deployment with modest infrastructure requirements is preferred for early research. Potential building blocks include Git, SQLite, systemd, Linux cgroups, separate operating-system identities, containers and KVM. Python is one possible implementation language; neither it nor the proposed storage and isolation technologies have been selected as final dependencies.
+A local CLI-first deployment with modest infrastructure requirements is preferred for early research. Potential building blocks include Git, SQLite, systemd, Linux cgroups, separate operating-system identities, containers and KVM. Python 3 and SQLite are selected. The interpreter is explicit and independent of project configuration; systemd is a service proposal, exact containment remains open.
 
 A graphical dashboard, distributed scheduler, Kubernetes deployment and multi-host high availability are deferred until their value is demonstrated. No specific hardware minimum or performance guarantee has yet been established.
 
@@ -406,7 +406,7 @@ Security and failure tests must use authorized, isolated laboratory environments
 
 Results should identify the candidate revision, configuration, test environment, expected behavior, observed behavior, evidence, limitations and reproducibility instructions. Untested capabilities must remain explicitly unverified.
 
-The Phase 0 outcome is a documented gap analysis and a reasoned build-versus-reuse decision. A complete new supervisor is justified only if available solutions cannot satisfy the important requirements proportionately, or if a clearly defined research objective warrants a prototype.
+For the first work order, record a focused build/reuse decision for immediately relevant gaps, with evidence and license notes. Do not require exhaustive tests of all leads before implementation; subsequent research follows demand. Develop the real product rather than a disposable mock milestone.
 
 ## 17. Roadmap and first practical milestone
 
@@ -415,12 +415,12 @@ The confirmed two-stage roadmap is described in [ROADMAP.md](ROADMAP.md).
 | Stage | Milestone | Outcome |
 | --- | --- | --- |
 | 1 | A — Focused research | Select smallest suitable solution and interface; targeted gap analysis |
-| 1 | B — Mock vertical slice | Persistent job, CLI, safe execution, recovery and independent check |
-| 1 | C — Real Codex | Structured events, quota pause/resume and verified containment |
-| 1 | D — Practical pilot | Real SASD job, test report, human review and measured effort |
+| 1 | M01+M02 — Real vertical slice | Generic process management, real Codex, durable intent/outcome, protected checks and safe install/remove |
+| 1 | First UFC use | Bounded authorized UFC task after applicable safety and acceptance gates |
+| 1 | M03–M09 | Queue/recovery/quotas, local and remote checks; fake-time target tests without delaying UFC |
 | 2 | Demand-driven expansion | Further agents, workflows, platforms and integrations |
 
-Mock is not Stage 1 acceptance. No GUI, cluster, complex workflow graph or automatic release is required. See [Stage 1 requirements](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md).
+Test doubles are fixtures only; no standalone mock milestone. Early practical use is not full Stage 1 acceptance. No GUI, cluster, complex workflow graph or automatic release is required. See [Stage 1 requirements](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md).
 
 ## 18. Documentation and project governance
 
@@ -436,7 +436,7 @@ Changes should be proportionate, reviewable and traceable. [AGENTS.md](AGENTS.md
 
 ## 19. Getting involved
 
-At this stage, useful contributions are primarily research and specification work: identifying existing solutions, verifying technical claims, proposing reproducible evaluation scenarios, reviewing component boundaries and identifying risks or simpler alternatives.
+The next step is bounded implementation, guided by focused research and approved work orders; see the implementation brief.
 
 Before proposing a new component, explain which requirement it addresses, whether an existing tool can meet it, what evidence supports the decision and what maintenance burden it introduces.
 
@@ -453,3 +453,7 @@ The repository is licensed under the [MIT License](LICENSE). Third-party softwar
 **SASD Autonomous Software Engineering Infrastructure (ASEI)**
 
 *Controlled autonomy. Persistent engineering. Independent evidence. Human responsibility.*
+
+
+### Operational and architectural follow-up
+[Development environments](docs/architecture/DEVELOPMENT-ENVIRONMENTS.md) · [Installation lifecycle](docs/operations/INSTALLATION-LIFECYCLE.md) · [Agent contract](docs/components/sdm/AGENT-INTERFACE.md). Provider-independent core is a design constraint; real portability awaits a second adapter. First use is UFC; fake-time remote later. The [five strategic maxims](docs/strategy/ENGINEERING-PHILOSOPHY.md#five-strategic-maxims-confirmed-2026-12-17) guide all increments.

@@ -2,7 +2,7 @@
 
 [English](PROJECT-STATUS.md)
 
-**Basisstand:** 16. Dezember 2026 · Phase 0 · Forschung und Konzeption.
+**Basisstand:** 17. Dezember 2026 · Strategie geklärt; bereit für begrenzte Implementierungsvorbereitung. Kein ausführbarer Code verifiziert.
 
 | Bereich | Zustand | Nachweis / nächster Schritt |
 | --- | --- | --- |
@@ -18,4 +18,6 @@
 | Sicherheit/Verifikation | Strategieentwürfe | Keine validierte Grenze oder operative Abnahme |
 | Releases | Keine behauptet | Kein Release autorisiert |
 
-Nächste Prioritäten: [Lastenheft Stufe 1](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) prüfen, fokussierte Kandidaten-/Codex-Prüfung, kleines Pflichtenheft, begrenzte Entwicklungsentscheidung, Laborprototyp. Keine Betriebsbereitstellung. Siehe [Roadmap](ROADMAP.de.md).
+Nächste Schritte: [Implementierungsbriefing](docs/strategy/IMPLEMENTATION-BRIEF.de.md) prüfen, tatsächlichen Host/Codex-Schnittstelle untersuchen, unmittelbare DRs klären, M01+M02-Auftrag freigeben, realen Schnitt implementieren und vor UFC verifizieren. Keine Betriebsbereitschaft behauptet. Python 3/SQLite gewählt; konkrete Isolation, Paket/Dienst und Anbieterfähigkeiten offen.
+
+Python 3 und SQLite gewählt; Linux zuerst (Rocky/Alma, openSUSE, Debian/Ubuntu, noch nicht getestet). Generische Prozessüberwachung und Anbieteradapter getrennt; echter Codex ab erstem Vertikalschnitt, kein eigenständiger Mock-Meilenstein. UFC erster Entwicklungspilot; fake-time spätere Remote-Testreferenz. Stufe 1 in nutzbaren Iterationen liefern; vor sicherer Erstnutzung nicht alle Stufe-1-Funktionen abwarten. Strategie, Features, Anforderungen und Release bleiben menschlich. Frühe reale Nutzung überprüft Architektur; wartbarer Code, zweisprachige Doku, Tests, Installation und saubere Entfernung ab einschlägiger Erstiteration. [ADR-0004](docs/decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.de.md).

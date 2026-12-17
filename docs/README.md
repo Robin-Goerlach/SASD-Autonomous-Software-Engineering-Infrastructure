@@ -2,7 +2,7 @@
 
 [Deutsch](README.de.md)
 
-Phase 0 working baseline. Start with the [main README](../README.md), [project status](../PROJECT-STATUS.md), [roadmap](../ROADMAP.md) and [repository instructions](../AGENTS.md). Documents below are paired in English and German. Drafts are not ratified requirements or evidence of implemented functionality.
+Updated implementation baseline, 2026-12-17. Start with the [main README](../README.md), [project status](../PROJECT-STATUS.md), [roadmap](../ROADMAP.md) and [repository instructions](../AGENTS.md). Documents below are paired in English and German. Drafts are not ratified requirements or evidence of implemented functionality.
 
 | Area | Document |
 | --- | --- |
@@ -30,3 +30,9 @@ Phase 0 working baseline. Start with the [main README](../README.md), [project s
 | components | [SDM component specifications](components/sdm/README.md) |
 
 Read strategy and requirements before architecture or candidate evaluation. Use the decision register for open choices. Add concrete revision-pinned sources and test reports before claiming capability or recommending adoption.
+
+## Current implementation documents
+- [Implementation brief](strategy/IMPLEMENTATION-BRIEF.md) — start here for the first work order.
+- [Development environments](architecture/DEVELOPMENT-ENVIRONMENTS.md).
+- [Installation lifecycle](operations/INSTALLATION-LIFECYCLE.md).
+- [ADR-0004](decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.md) — latest accepted strategic direction.

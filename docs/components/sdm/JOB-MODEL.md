@@ -21,3 +21,6 @@ State and state version; attempt ID; adapter identity/capabilities; workspace an
 
 Validate required references and dependency cycles; reject unknown mandatory capabilities. Persist intent before launch. Updates to requirements/policy create new immutable revisions; re-evaluate existing authorization. No passwords, tokens or hidden model reasoning. JSON/YAML schemas are deferred until interface evaluation; fields are semantic requirements not a fixed wire format.
 
+
+## Environment and provider provenance
+Persist effective project account/UID mapping, runtime/tool paths and exact resolved versions, environment fingerprint (no secrets), host/target identity, adapter/protocol/executable version and capabilities per attempt. Provider session reference opaque and separate from portable job; provider/account scope and usage source. On provider switch create new attempt after authorized data policy and compatible checkpoint. On material environment change require approved rebaseline; do not silently reuse approval. Remote/CI evidence records target, candidate digest, criteria and run identity. Decision request refs and blocking status persist. Migration preserves IDs, remaps host-local paths and never dispatches on import.

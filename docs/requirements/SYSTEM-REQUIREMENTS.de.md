@@ -5,7 +5,7 @@
 > Arbeitsentwurf Phase 0 · 16.12.2026 · Keine freigegebene Implementierungsspezifikation.
 
 ## Kandidatenanforderungen
-Beobachtbares Systemverhalten ohne Technologiefestlegung. IDs bleiben stabil; Prüfverweise sind anfängliche Zuordnungen zum [Testkatalog](../evaluation/TEST-CATALOG.de.md).
+Beobachtbares Systemverhalten. Python 3 und SQLite gewählt; konkrete Mechanismen bleiben Auftragsreview vorbehalten. IDs bleiben stabil; Prüfverweise sind anfängliche Zuordnungen zum [Testkatalog](../evaluation/TEST-CATALOG.de.md).
 
 | ID | Bezug | Vorgeschlagene Systemanforderung | Test |
 | --- | --- | --- | --- |
@@ -33,4 +33,17 @@ Jeder Implementierungsvorschlag referenziert SYS-/ST-IDs, Komponente, Policy und
 
 
 ## Konkretisierung Stufe 1
-SYS-Anforderungen umfassen das Gesamtsystem. Das [Lastenheft Stufe 1](STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) definiert den vorgeschlagenen Erstlieferumfang. Ein eigenes Pflichtenheft Stufe 1 ordnet jeder S1-Anforderung technologieunabhängiges Verhalten und Test zu. SYS-08 verlangt zunächst nur fähigkeitsbezogenen echten Codex plus Mock; anbieterübergreifende Übergabe später. SYS-12 verlangt fokussierte Wiederverwendungsnachweise vor begrenzter Implementierungsentscheidung, kein erschöpfendes Audit. Prioritätskonflikte im Eigentümerreview klären.
+SYS-Anforderungen umfassen das Gesamtsystem. Das [Lastenheft Stufe 1](STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md) definiert den vorgeschlagenen Erstlieferumfang. Ein eigenes Pflichtenheft Stufe 1 ordnet jeder S1-Anforderung technologieunabhängiges Verhalten und Test zu. SYS-08 verlangt zunächst echten Codex über fähigkeitsbezogenen Vertrag; Test-Doubles nur Fixtures; anbieterübergreifende Übergabe später. SYS-12 verlangt fokussierte Wiederverwendungsnachweise vor begrenzter Implementierungsentscheidung, kein erschöpfendes Audit. Prioritätskonflikte im Eigentümerreview klären.
+
+## Ergänzende Systemanforderungen und Zuordnung
+| ID | Bezug | Anforderung | Test |
+| --- | --- | --- | --- |
+| SYS-16 | ST-07, S1-20 | Generische Prozess-API anbieterunabhängig; Adapterregistry, normalisierte Ereignisse/Verbrauch, explizit unsupported/unknown; anbieterspezifische Sitzungsrefs getrennt. | EV-22 |
+| SYS-17 | ST-08, S1-21 | Expliziter Kontrollinterpreter, erlaubnislistenbasierte Projektumgebung/Identität; aufgelöste Werkzeugversionen fixieren und relevante Drift erkennen. | EV-18, EV-25 |
+| SYS-18 | ST-14, S1-22 | Inventar eigener/vorhandener/gemeinsamer Ressourcen; nebenwirkungsfreier Entfernungsplan, standardmäßig Nutzerdaten erhalten, keine gemeinsamen Abhängigkeiten löschen. | EV-19, EV-20 |
+| SYS-19 | ST-14, S1-23 | Versioniertes konsistentes Backup/Restore, exklusiver Migrationscutover und erneute Autorisierung vor Dispatch. | EV-21 |
+| SYS-20 | ST-09, S1-24 | Blockierende Decision Requests/Befugnis persistent; strategische Ausweitung oder Selbstdeployment ablehnen. | EV-16, EV-26 |
+| SYS-21 | ST-12, S1-25 | Zielidentität, Artefaktdigest und geschützte Prüfnachweisherkunft für lokal/remote/CI; explizite Unklarheit bei Disconnect. | EV-23 |
+| SYS-22 | ST-11, S1-26 | Reale Pilotresultate messen, Feedback/Entscheidungen erfassen statt Codezeilen. | EV-24 |
+
+Siehe [Implementierungsbriefing](../strategy/IMPLEMENTATION-BRIEF.de.md) für Erstnutzungsumfang und [ADR-0004](../decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.de.md). Vollständige Stufe 1 keine Voraussetzung für verifizierten begrenzten UFC-Job. Kein bestandener Test behauptet.

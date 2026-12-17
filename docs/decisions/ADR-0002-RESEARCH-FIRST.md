@@ -20,4 +20,6 @@ No production code or dependency is authorized by the initial documentation. A m
 
 
 ## Clarification 2026-12-16
-The confirmed [two-stage strategy](ADR-0003-TWO-STAGE-STRATEGY.md) limits the first gate to focused research for Stage 1. Broader comparison may continue later. The mock is an intermediate milestone; real Codex use is the target. Build/reuse decision remains pending.
+The confirmed [two-stage strategy](ADR-0003-TWO-STAGE-STRATEGY.md) limits the first gate to focused research for Stage 1. Broader comparison may continue later. Superseded on 2026-12-17: real Codex from the first slice, no separate mock milestone. Focused research remains, not an exhaustive prerequisite. Build/reuse decision remains pending.
+
+See [ADR-0004](ADR-0004-INCREMENTAL-IMPLEMENTATION.md) for updated implementation direction. Preserve this decision's reuse rationale; the old mock-only milestone is superseded.

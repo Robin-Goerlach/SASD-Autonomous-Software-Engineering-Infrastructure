@@ -20,5 +20,8 @@ Distinguish local CPU/memory/storage/process/runtime constraints, provider reque
 Before scheduling reserve authorized allowance; account for observed consumption and release unused reservation after reconciliation. Do not claim hard cost enforcement where provider reports are delayed. Verify actual external enforcement for local limits. Never switch providers solely to evade usage rules; handover requires authorized compatible provider and data policy.
 
 ## Research
-Investigate supported Codex quota and structured event interfaces; distinguish subscription vs API. Simulate exhaustion with mock first. Measure idle and active footprint on Linux; establish thresholds after evidence. No quota reset prediction, cost estimate or provider policy guarantee is claimed.
+Investigate supported Codex quota and structured event interfaces; distinguish subscription vs API. Simulate exhaustion with targeted fixtures alongside real integration; verify actual provider signals separately. Measure idle and active footprint on Linux; establish thresholds after evidence. No quota reset prediction, cost estimate or provider policy guarantee is claimed.
 
+
+## Adapter boundary and early use
+Generic local limits are enforced by the executor; provider-specific usage/eligibility observations come from adapters with units, freshness, scope and evidence. No global equivalent quota assumed. Record missing/unsupported capability; conservative blocked/manual resume if unknown. For first bounded real UFC use, unsupported automatic quota handling is not a license to retry; stop and report, no new paid calls without approval. Use real feedback to set budgets and reduce operational overhead.

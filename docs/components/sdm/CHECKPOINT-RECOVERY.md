@@ -20,3 +20,6 @@ Write a staging manifest and referenced artifacts, validate completeness and int
 
 Classify crash, host restart, network, rate, quota, cost, permission, invalid result and storage corruption distinctly. Unknown side effects require operator decision. A handover to another adapter needs compatible artifacts, approved data transfer and independent validation. Recovery is an explicit operation, not a generic retry.
 
+
+## Migration and environment continuity
+SQLite selected: design consistent backup and checkpoint/artifact consistency, not live DB copy. Capture resolved environment/tool versions and attempt adapter identity, provider session separately; revalidate after PATH/current changes, host move or adapter change. Unknown session continuity cannot be claimed. Imported queue stays disabled until old owner stopped/fenced, artifacts verified, identities mapped, provider reauthenticated, authorization and external effects reconciled. Use [installation lifecycle](../../operations/INSTALLATION-LIFECYCLE.md). First bounded real use can rely on explicit manual reconciliation if automatic recovery not verified; never silently relaunch or claim full recovery.

@@ -18,6 +18,23 @@
 
 No method implies every provider supports it. Adapter exceptions map to stable failure classes, retain original diagnostics safely and avoid parsing arbitrary prose as authority. A real integration must use supported structured interfaces and respect provider terms. Codex CLI/SDK/app-server are investigation targets, not committed dependencies.
 
-## Mock
+## Test fixtures (not a product milestone)
 Deterministic configurable outcomes: normal artifact, failed check, crash, hang, quota exhaustion, delayed availability, malformed status and cancellation. The mock consumes no model usage and enables fault injection in isolated tests. Portable handover uses job spec and checkpoint, not private reasoning or a presumed transferable session. Recheck data classification and authority for another provider.
 
+
+## Provider independence and first implementation (2026-12-17)
+The core is not a Codex wrapper. SDM owns job identity, authority, scheduling, persisted state, resource policy, checkpoint and evidence. A generic process executor owns OS-level execution, not provider semantics. The adapter maps a provider's supported interface into the contract above; never grants permission. First real adapter is Codex, together with the generic executor. Claude Code is a candidate second real adapter; no code or supported behavior yet. Test doubles are used only for concrete failure paths.
+
+Adapter identity (provider, implementation version, executable/version, supported protocol and model where known), capability snapshot, auth reference (not secret), provider-specific opaque session ref and raw event provenance belong to an attempt. Store normalized events with schema/version, time, attempt, source, type and payload; preserve sanitized original diagnostics for troubleshooting. Normalize process status, provider-reported status, rate/quota/cost and verification independently. Distinguish SUPPORTED, UNSUPPORTED, UNKNOWN and TEMPORARILY_UNAVAILABLE; missing capability cannot satisfy a mandatory job requirement. Do not equate paid API, subscription, request rate and local limits. Unknown reset time remains unknown. Supported session resume can refer only to compatible provider/session/account/workspace. Cancellation requested is not observed termination; reconciling actual process is generic.
+
+Interface clarification: submit_job takes immutable approved job/attempt, effective project identity/environment, explicit workspace and limits, resolved adapter parameters. validate_job checks capability compatibility, not permission. The adapter may translate repository instructions or approved prompt format, never redefine task scope. collect_artifacts returns digests and provenance; independent verifier determines correctness. A new adapter should need no edits to job/state machine, SQLite schema semantics, scheduler, process supervisor, verifier, reports or policy for ordinary provider replacement; extensions to a versioned capability contract need reviewed backward-compatible change or migration. Keep adapter loading explicit/trusted; no arbitrary executable from untrusted repo config.
+
+Illustrative user config (not a committed schema):
+```toml
+[agent]
+provider = "codex"
+executable = "/path/to/codex"
+```
+For a later supported Claude Code installation, provider = "claude-code" and executable = "/path/to/claude"; use supported auth setup separately. Optional project-level selection is future design. Changing provider must not implicitly change scope, network, budget or credentials. Existing jobs retain their recorded adapter; switching a job creates a new attempt after approval, data classification and checkpoint compatibility validation. No portable provider session promise. Transfer approved external context: job spec, repo/base, captured changes including untracked relevant artifacts, outstanding decisions, tests, criteria and limits; never private reasoning/credentials. Handover is not quota evasion.
+
+Verification: ordinary command and Codex through common executor; contract/negative-capability tests using fixtures, then a second real adapter with the same bounded task and protected acceptance checks, measuring core changes and documenting limitations. No claim of provider portability until actual second-adapter evidence. Provider-specific authentication, billing, approval, events and session behaviors must be checked against installed versions and official docs; no claim that Claude and Codex are equivalent. See [Stage 1 requirements](../../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md) and [implementation brief](../../strategy/IMPLEMENTATION-BRIEF.md).

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Arbeitsgrundlage Phase 0. Beginne mit [README](../README.de.md), [Projektstatus](../PROJECT-STATUS.de.md), [Roadmap](../ROADMAP.de.md) und [Repository-Arbeitsregeln](../AGENTS.de.md). Dokumente liegen paarweise Englisch/Deutsch vor. Entwürfe sind keine ratifizierten Anforderungen oder Nachweise implementierter Funktionalität.
+Aktualisierte Implementierungsbasis, 17.12.2026. Beginne mit [README](../README.de.md), [Projektstatus](../PROJECT-STATUS.de.md), [Roadmap](../ROADMAP.de.md) und [Repository-Arbeitsregeln](../AGENTS.de.md). Dokumente liegen paarweise Englisch/Deutsch vor. Entwürfe sind keine ratifizierten Anforderungen oder Nachweise implementierter Funktionalität.
 
 | Bereich | Dokument |
 | --- | --- |
@@ -30,3 +30,9 @@ Arbeitsgrundlage Phase 0. Beginne mit [README](../README.de.md), [Projektstatus]
 | components | [SDM-Komponentenspezifikationen](components/sdm/README.de.md) |
 
 Strategie und Anforderungen vor Architektur oder Kandidatenevaluierung lesen. Entscheidungsregister für offene Fragen nutzen. Konkrete revisionsgebundene Quellen und Testberichte ergänzen, bevor Fähigkeiten behauptet oder Übernahmen empfohlen werden.
+
+## Aktuelle Implementierungsdokumente
+- [Implementierungsbriefing](strategy/IMPLEMENTATION-BRIEF.de.md) — Ausgangspunkt für Erstauftrag.
+- [Entwicklungsumgebungen](architecture/DEVELOPMENT-ENVIRONMENTS.de.md).
+- [Installationslebenszyklus](operations/INSTALLATION-LIFECYCLE.de.md).
+- [ADR-0004](decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.de.md) — jüngste bestätigte strategische Richtung.

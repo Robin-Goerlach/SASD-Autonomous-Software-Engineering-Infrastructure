@@ -6,7 +6,7 @@
 
 **Eine kontrollierte, persistente und ressourcenbewusste Infrastruktur für autonome KI-gestützte Softwareentwicklung mit Agentenorchestrierung, Entwicklungsüberwachung, Kontingentverwaltung, Checkpoint-Wiederherstellung, automatisierten Tests, unabhängiger Verifikation und menschlicher Entscheidungsgewalt.**
 
-> **Projektstatus – Phase 0: Forschung, Evaluierung und Lückenanalyse (Dezember 2026).** ASEI ist ein neu initiiertes Forschungs- und Entwicklungsprojekt. Diese README beschreibt beabsichtigte Fähigkeiten, vorgeschlagene Architektur und Evaluierungsstrategie, kein implementiertes oder produktionsreifes System. Es gibt noch keinen ausführbaren Manager, keine unterstützte Agentenintegration, keine unabhängig validierte Sicherheitsgrenze und kein Release. Technologieentscheidungen und Komponentengrenzen bleiben Gegenstand der Evaluierung.
+> **Projektstatus – Strategie geklärt, Implementierungsvorbereitung (17. Dezember 2026).** ASEI ist ein neu initiiertes Forschungs- und Entwicklungsprojekt. Diese README beschreibt beabsichtigte Fähigkeiten, vorgeschlagene Architektur und Evaluierungsstrategie, kein implementiertes oder produktionsreifes System. Es gibt noch keinen ausführbaren Manager, keine unterstützte Agentenintegration, keine unabhängig validierte Sicherheitsgrenze und kein Release. Python 3 und SQLite sind gewählt; übrige Implementierungsentscheidungen gezielt prüfen.
 
 ## Inhaltsverzeichnis
 
@@ -60,11 +60,11 @@ Der angestrebte Umfang beinhaltet:
 
 ASEI soll kein eigenes Sprachmodell trainieren, nicht jedes bestehende Entwicklungswerkzeug ersetzen, keine allgemeine Projektmanagementsuite werden und Agenten keine unbegrenzte Autorität erteilen. Anbieterlimits dürfen nicht umgangen, Rechte nicht eigenmächtig erweitert und Releases nicht ohne erforderliche Freigaben veröffentlicht werden.
 
-Das Projekt verfolgt einen **Research-first-Ansatz**: Bestehende Lösungen können einzelne Anforderungen erfüllen oder die Infrastrukturgrundlage bilden. Eine vollständige Neuentwicklung ist kein Selbstzweck.
+Das Projekt nutzt **fokussierte Wiederverwendungsforschung**: Bestehende Lösungen können einzelne Anforderungen erfüllen oder die Infrastrukturgrundlage bilden. Eine vollständige Neuentwicklung ist kein Selbstzweck.
 
 > **ASEI soll unsere Entwicklungskapazität vervielfachen, nicht selbst zu ihrem größten Verbraucher werden.**
 
-Der Eigentümer bestätigte am 16.12.2026 die Zweistufenstrategie: Stufe 1 ist ein kleiner tatsächlich nutzbarer Linux-SDM mit echtem Codex, persistenter Queue, Quota-Behandlung, Recovery, CLI und unabhängigen Tests. Mock-Agent ist Zwischenmeilenstein, keine Stufe-1-Abnahme. Stufe 2 erweitert ASEI aus praktischen Erfahrungen. Fokussierte Wiederverwendungsforschung geht einer begrenzten Eigentümerentscheidung zur Implementierung voraus; kein vollständiges Audit aller Kandidaten erforderlich. Sicherheit, menschliche Kontrolle und unabhängige Verifikation bleiben Betriebsvoraussetzungen. [Lastenheft Stufe 1](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md).
+Python 3 und SQLite gewählt; Linux zuerst (Rocky/Alma, openSUSE, Debian/Ubuntu, noch nicht getestet). Generische Prozessüberwachung und Anbieteradapter getrennt; echter Codex ab erstem Vertikalschnitt, kein eigenständiger Mock-Meilenstein. UFC erster Entwicklungspilot; fake-time spätere Remote-Testreferenz. Stufe 1 in nutzbaren Iterationen liefern; vor sicherer Erstnutzung nicht alle Stufe-1-Funktionen abwarten. Strategie, Features, Anforderungen und Release bleiben menschlich. Frühe reale Nutzung überprüft Architektur; wartbarer Code, zweisprachige Doku, Tests, Installation und saubere Entfernung ab einschlägiger Erstiteration. [Aktuelles Implementierungsbriefing](docs/strategy/IMPLEMENTATION-BRIEF.de.md) · [ADR-0004](docs/decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.de.md).
 
 ## 3. Entwicklungsprinzipien
 
@@ -196,7 +196,7 @@ Beispiel für einen erfolgreichen Pfad:
 CREATED -> READY -> RUNNING -> VERIFYING -> AWAITING_APPROVAL -> COMPLETED
 ```
 
-Freigaben können an mehreren Stellen, auch vor der Ausführung, erforderlich sein. Ohne separate Endfreigabe kann der verifizierte Auftrag direkt abgeschlossen werden. Weitere Zustände sind WAITING, PAUSED, RECOVERY_REQUIRED, BLOCKED, FAILED und CANCELLED.
+Freigaben können an mehreren Stellen, auch vor der Ausführung, erforderlich sein. In ersten Praxisiterationen braucht der Entwicklungskandidat menschliches Review und Abnahme; Merge/Release bleiben getrennt kontrolliert. Spätere Routineabnahme nur explizit per Policy delegieren, nie voraussetzen. Weitere Zustände sind WAITING, PAUSED, RECOVERY_REQUIRED, BLOCKED, FAILED und CANCELLED.
 
 Die formale Zustandsmaschine muss zulässige Übergänge, Voraussetzungen, Endzustände, Unterbrechungssemantik und atomare Zustandsänderungen definieren. Abgebrochene Aufträge dürfen nicht allein durch einen verfügbaren Worker neu starten. Fehlgeschlagene Prüfungen dürfen nicht durch unkontrollierte Wiederholungen oder geänderte Statusbezeichnungen zu Erfolg werden. Exit-Code null ist Ausführungs-, kein Abnahmenachweis.
 
@@ -230,7 +230,7 @@ Agenten unterscheiden sich: Ein Anbieter liefert strukturierte Ereignisse, aber 
 
 Codex und weitere kompatible lokale oder gehostete Coding-Agenten sind mögliche Integrationsziele. Es ist keine Integration implementiert oder garantiert.
 
-Ein deterministischer Mock-Agent soll Lebenszyklus-, Fehler- und Ressourcentests ohne Modellverbrauch ermöglichen: Erfolg, Fehlschlag, Hänger, ungültige Ergebnisse, Kontingenterschöpfung und Unterbrechungen.
+Gezielte deterministische Test-Doubles können neben realer Integration Lebenszyklus-, Fehler- und Ressourcentests ohne Modellverbrauch ermöglichen: Erfolg, Fehlschlag, Hänger, ungültige Ergebnisse, Kontingenterschöpfung und Unterbrechungen.
 
 Agentenübergreifende Fortsetzung ist ein Forschungsziel. Sie basiert auf externen Arbeitsergebnissen und einem portablen Übergabedatensatz, nicht auf verborgenen Modellgedanken. Ein Ersatzagent muss autorisiert, kompatibel mit Anforderungen und Datenregeln sein und unter den geltenden Anbieterbedingungen arbeiten.
 
@@ -301,11 +301,11 @@ ASEI kann später eigene Folgeversionen mitentwickeln. Eine laufende Kontrollsch
 
 ## 13. Plattform- und Bereitstellungsstrategie
 
-Erstes Implementierungs- und Evaluierungsziel ist **ausschließlich Linux**. Debian ist eine vorgeschlagene Referenzumgebung, keine verbindliche Distribution.
+Erstes Implementierungs- und Evaluierungsziel ist **ausschließlich Linux**. Vorgesehene Familien sind Rocky/AlmaLinux, openSUSE und Debian/Ubuntu; zuerst verfügbaren Referenzhost testen.
 
 Die Plattformabstraktion soll Windows und macOS einschließlich ausgewählter älterer Versionen soweit machbar und sicher ermöglichen. Dies ist keine Anforderung des ersten Meilensteins. Manager-Host, Ausführungs-Host und Build-/Test-Zielplattform sind getrennte Belange; ein Linux-Manager könnte später autorisierte Remote-Worker beauftragen.
 
-Eine lokale CLI-orientierte Bereitstellung mit moderaten Anforderungen wird zunächst bevorzugt. Mögliche Bausteine sind Git, SQLite, systemd, Linux-cgroups, separate Identitäten, Container und KVM. Python ist eine mögliche Sprache; weder Sprache noch Speicher- und Isolationstechnologien sind endgültig ausgewählt.
+Eine lokale CLI-orientierte Bereitstellung mit moderaten Anforderungen wird zunächst bevorzugt. Mögliche Bausteine sind Git, SQLite, systemd, Linux-cgroups, separate Identitäten, Container und KVM. Python 3 und SQLite sind gewählt. Expliziter Interpreter unabhängig von Projektkonfiguration; systemd Dienstvorschlag, konkrete Isolation offen.
 
 Dashboard, verteilter Scheduler, Kubernetes und Hochverfügbarkeit werden zurückgestellt, bis ihr Nutzen nachgewiesen ist. Es gibt noch keine Hardware-Mindestanforderungen oder Leistungsgarantien.
 
@@ -371,7 +371,7 @@ Kandidaten sollen mit einem gemeinsamen kleinen Testrepository, identischen Auft
 
 Sicherheits- und Fehlertests erfolgen in autorisierten isolierten Laborumgebungen mit synthetischen Daten statt Produktionscredentials oder -systemen. Ergebnisse nennen Revision, Konfiguration, Umgebung, erwartetes und beobachtetes Verhalten, Nachweise, Grenzen und Reproduktionsanleitung. Ungetestete Fähigkeiten bleiben ausdrücklich unbestätigt.
 
-Phase 0 endet mit dokumentierter Lückenanalyse und begründeter Build-versus-Reuse-Entscheidung. Eine vollständige Neuentwicklung ist nur gerechtfertigt, wenn wichtige Anforderungen nicht verhältnismäßig erfüllbar sind oder ein klar definiertes Forschungsziel einen Prototyp begründet.
+Für den Erstauftrag fokussierte Build/Reuse-Entscheidung zu unmittelbar relevanten Lücken mit Nachweisen/Lizenzhinweisen erfassen. Keine erschöpfenden Tests aller Kandidaten vor Implementierung verlangen; weitere Forschung nach Bedarf. Reales Produkt statt eigenständigem Wegwerf-Mock entwickeln.
 
 ## 17. Roadmap und erster praktischer Meilenstein
 
@@ -380,12 +380,12 @@ Die bestätigte Zweistufenroadmap steht in [ROADMAP.de.md](ROADMAP.de.md).
 | Stufe | Meilenstein | Ergebnis |
 | --- | --- | --- |
 | 1 | A – Fokussierte Forschung | Kleinste passende Lösung und Schnittstelle; gezielte Lückenanalyse |
-| 1 | B – Mock-Vertikalschnitt | Persistenter Job, CLI, sichere Ausführung, Recovery und unabhängige Prüfung |
-| 1 | C – Echter Codex | Strukturierte Ereignisse, Quota-Pause/Resume und geprüfte Isolation |
-| 1 | D – Praxispilot | Realer SASD-Job, Prüfbericht, menschliches Review und Aufwandmessung |
+| 1 | M01+M02 – Realer Vertikalschnitt | Generische Prozesssteuerung, echter Codex, dauerhafte Absicht/Ergebnis, geschützte Checks und sichere Installation/Entfernung |
+| 1 | Erste UFC-Nutzung | Begrenzter genehmigter UFC-Auftrag nach einschlägigen Sicherheits-/Abnahmetoren |
+| 1 | M03–M09 | Queue/Recovery/Quota, lokale und entfernte Checks; fake-time-Zieltests ohne UFC-Verzögerung |
 | 2 | Bedarfsorientierter Ausbau | Weitere Agenten, Workflows, Plattformen und Integrationen |
 
-Mock ist keine Stufe-1-Abnahme. Kein GUI, Cluster, komplexer Workflowgraph oder automatische Veröffentlichung erforderlich. Siehe [Lastenheft Stufe 1](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md).
+Test-Doubles nur Fixtures; kein eigenständiger Mock-Meilenstein. Frühe Praxisnutzung ist keine vollständige Stufe-1-Abnahme. Kein GUI, Cluster, komplexer Workflowgraph oder automatische Veröffentlichung erforderlich. Siehe [Lastenheft Stufe 1](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.de.md).
 
 ## 18. Dokumentation und Projektsteuerung
 
@@ -401,7 +401,7 @@ Das Repository dient zunächst der öffentlichen Forschung und Dokumentation von
 
 ## 19. Mitwirkung
 
-Aktuell sind Forschung und Spezifikation besonders nützlich: vorhandene Lösungen identifizieren, technische Aussagen überprüfen, reproduzierbare Tests vorschlagen, Komponentengrenzen hinterfragen und Risiken oder einfachere Alternativen erkennen.
+Nächster Schritt ist begrenzte Implementierung mit fokussierter Forschung und genehmigten Aufträgen; siehe Implementierungsbriefing.
 
 Vor dem Vorschlag neuer Komponenten erläutern, welche Anforderung erfüllt werden soll, ob vorhandene Werkzeuge genügen, welche Nachweise die Entscheidung stützen und welcher Wartungsaufwand entsteht.
 
@@ -418,3 +418,7 @@ Das Repository steht unter der [MIT-Lizenz](LICENSE). Fremdsoftware, Dokumentati
 **SASD Autonomous Software Engineering Infrastructure (ASEI)**
 
 *Kontrollierte Autonomie. Persistente Entwicklung. Unabhängige Nachweise. Menschliche Verantwortung.*
+
+
+### Betrieb und architektonische Fortführung
+[Entwicklungsumgebungen](docs/architecture/DEVELOPMENT-ENVIRONMENTS.de.md) · [Installationslebenszyklus](docs/operations/INSTALLATION-LIFECYCLE.de.md) · [Agentenvertrag](docs/components/sdm/AGENT-INTERFACE.de.md). Anbieterunabhängiger Kern ist Architekturvorgabe; reale Portabilität erst nach zweitem Adapter. UFC-Erstnutzung, später fake-time remote. Die [fünf strategischen Leitmotive](docs/strategy/ENGINEERING-PHILOSOPHY.de.md#fünf-strategische-leitmotive-bestätigt-17122026) leiten jede Iteration.

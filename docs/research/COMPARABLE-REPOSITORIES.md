@@ -251,3 +251,6 @@ This dossier expands the [candidate inventory](STATE-OF-THE-ART.md). It covers a
 For each candidate, record license, commit, deployment model and supported interfaces first. Run the same small Git test job and critical Stage 1 scenarios: durable queue, real Codex, quota, controlled restart, no duplicate execution, external containment, independent test, report and human approval. Missing evidence stays unknown. Ideas are not code reuse; review license and provenance before copying code. Build only where a relevant gap and proportionate solution are demonstrated.
 
 See [Stage 1 requirements](../requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md), [test catalog](../evaluation/TEST-CATALOG.md) and [gap analysis](GAP-ANALYSIS.md).
+
+## Updated investigation scope (2026-12-17)
+These profiles remain documentation-level leads; no new candidate evidence is claimed. For the first work order inspect only immediate relevant reuse opportunities and Codex interface; remaining scenarios later. Python 3/SQLite selected, generic executor and actual Codex from the first vertical slice. Provider-neutral boundaries are required; Claude Code is a future real validation candidate, not an already evaluated replacement. UFC real pilot precedes full Stage 1; fake-time remote later. See [implementation brief](../strategy/IMPLEMENTATION-BRIEF.md).

@@ -2,7 +2,7 @@
 
 [Deutsch](PROJECT-STATUS.de.md)
 
-**Baseline:** 16 December 2026 · Phase 0 · Research and conception.
+**Baseline:** 17 December 2026 · strategy clarified; ready for bounded implementation preparation. No executable code verified.
 
 | Area | State | Evidence / next step |
 | --- | --- | --- |
@@ -18,4 +18,6 @@
 | Security/verification | Draft strategies | No validated boundary or operational acceptance |
 | Releases | None claimed | No release authorized |
 
-Next priorities: review [Stage 1 requirements](docs/requirements/STAGE-1-STAKEHOLDER-REQUIREMENTS.md), focused candidate/Codex evaluation, small system specification, bounded implementation decision, laboratory prototype. No operational deployment. See [roadmap](ROADMAP.md).
+Next: review [implementation brief](docs/strategy/IMPLEMENTATION-BRIEF.md), inspect actual host and Codex interface, resolve immediate DRs, approve M01+M02 work order, implement real slice and verify before UFC. No operational readiness claimed. Python 3/SQLite selected; concrete isolation, package/service and provider capabilities remain open.
+
+Python 3 and SQLite selected; Linux first (Rocky/Alma, openSUSE, Debian/Ubuntu, not yet tested). Generic process supervision and provider-specific adapters remain separate; real Codex from the first vertical slice, no standalone mock milestone. UFC is the first development pilot; fake-time is the later remote-test reference. Stage 1 is delivered in usable increments; do not wait for all Stage 1 features before safe first use. Human authority retains strategy, features, requirements and release. Early real use validates architecture; maintainable code, bilingual documentation, tests, installation and clean removal are required from the first applicable increment. [ADR-0004](docs/decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.md).

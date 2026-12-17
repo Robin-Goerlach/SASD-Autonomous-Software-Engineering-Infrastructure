@@ -1,0 +1,20 @@
+# ADR-0004: Iterative Implementierung, menschliche Entscheidungsgewalt und Anbieterunabhängigkeit
+
+[English](ADR-0004-INCREMENTAL-IMPLEMENTATION.md)
+
+**Status:** Bestätigte strategische Richtung, 17.12.2026. Dokumentiert die Entscheidungen des Eigentümers im Strategiegespräch; konkrete Mechanismen und Arbeitspaketfreigaben bleiben getrennt. Präzisiert ADR-0002 und ADR-0003, ersetzt deren eigenständigen Mock-Meilenstein.
+
+## Entscheidung
+Das eigentliche wartbare Produkt in kleinen nutzbaren Schritten entwickeln. Python 3 und SQLite sind für die anfängliche SDM-Kontrollschicht gewählt. Linux ist die erste Laufzeitplattform: Rocky/AlmaLinux, openSUSE, Debian/Ubuntu sind vorgesehene Familien, keine nachgewiesene Unterstützung. Die Kontrolllaufzeit wird unabhängig vom Projekt-PATH und den Projektlaufzeiten explizit gewählt. Generische Prozessüberwachung ist agentenunabhängig. Echter Codex ist ab dem ersten Vertikalschnitt der erste Adapter; kein eigenes Mock-Produkt oder reiner Mock-Meilenstein. Reale harmlose Prozesse und gezielte Test-Doubles für Fehler nutzen; kein Quota-Verbrauch nur für Fehlertests.
+
+UFC (Universal Filesystem Converter) ist erstes reales Entwicklungsreferenzprojekt. Nicht die gesamte Stufe 1 abwarten, bevor ein begrenzter, verifizierter UFC-Auftrag laufen darf. SASD-fake-time ist Referenz für spätere getrennte Linux-Zielsystemtests; diese dürfen UFC nicht blockieren. Remote-Tests und bestehende GitHub-/GitLab-CI ergänzen unabhängige Verifikation, ersetzen sie nicht. Kein umfassender Installations-/Toolchain-Manager oder Datenbankserverbetrieb als Voraussetzung. Projektkonten und Toolchains sind projektspezifisch; nur Benötigtes bereitstellen.
+
+Beim Menschen bleiben Projektauswahl, Zweck, Feature-Auswahl, Anforderungen, Prioritäten, ethische Grenzen, wesentliche Architektur, Ausgaben, Sicherheitspolitik und Release. Delegierte Planung genehmigter Arbeitspakete, Ausführung, Recovery und Tests innerhalb dokumentierter Befugnis sind möglich. Keine selbstbestimmte Evolution, Modelltraining, Rechteausweitung oder automatische Installation eigener Änderungen des Managers. ASEI darf ASEI in einem getrennten Kandidatenarbeitsbereich unter denselben Regeln entwickeln.
+
+Anbieter-/Modell-/Agentenunabhängigkeit ist ab dem ersten Adapter Architekturvorgabe, nicht Auftrag zur sofortigen Mehrfachintegration. Jobzustand, Nachweise, generische Prozessoperationen und Policy außerhalb der Anbietersitzung halten. Ein späterer echter Claude-Code-Adapter ist bevorzugtes Beispiel zur Portabilitätsprüfung; Auswahl und unterstützte Fähigkeiten müssen konfigurierbar sein. Anbieterwechsel braucht ausdrückliche Freigabe und Datentransferpolicy; Sitzungen nicht als portabel ansehen oder Quotas umgehen.
+
+## Begründung und Folgen
+Frühe reale Nutzung überprüft Architekturannahmen, reduziert Fehlinvestitionen und steuert spätere Funktionen. Dokumentation (Englisch/Deutsch), stabile Anforderungs-IDs, Nachvollziehbarkeit, Tests und klare Schnittstellen ab erster Iteration pflegen. Bei gegenteiliger Evidenz Lösungen ersetzen, aber nicht absichtlich ein Wegwerfprodukt implementieren. Saubere Installation, Backup, Migration und Entfernung sind Lebenszyklusanforderungen; dokumentierte reversible Entfernung ab erster installierbarer Version. Siehe [Implementierungsbriefing](../strategy/IMPLEMENTATION-BRIEF.de.md), [Lebenszyklus](../operations/INSTALLATION-LIFECYCLE.de.md), [Umgebungen](../architecture/DEVELOPMENT-ENVIRONMENTS.de.md), [Agentenvertrag](../components/sdm/AGENT-INTERFACE.de.md).
+
+## Restentscheidungen
+Konkrete Python-Mindestversion und Paketierung, SQLite-Schema/Transaktionspolicy, Codex-Schnittstelle und Anmeldung, Ausführungsgrenze, Dienstidentität und Überwachung, Hardware-/Ressourcenlimits, konkreter UFC-Auftrag, Remote-Transport und zweiter Adapter müssen je nach Bedarf geprüft/freigegeben werden. Allein durch diesen Eintrag keine Implementierung, kein Release, keine Ausgaben, kein Fremdhostzugriff und keine destruktiven Operationen freigegeben. Anhand gemessener Erfahrungen überprüfen; wesentliche Änderungen in Folge-ADRs festhalten.

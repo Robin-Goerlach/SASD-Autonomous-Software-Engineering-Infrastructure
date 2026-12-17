@@ -28,5 +28,12 @@
 | Reconciliation | Abgleich aufgezeichneter und beobachteter Zustände einschließlich externer Nebenwirkungen |
 | L2 | Überwachte Ausführung; erstes praktisches Autonomieziel |
 | Phase 0 | Forschung und Evaluierung vor der Build-versus-Reuse-Entscheidung |
-| Stufe 1 | Praktisch nutzbarer Linux-SDM mit echtem Codex; Mock nur Zwischenmeilenstein |
+| Stufe 1 | Praktisch nutzbarer Linux-SDM mit echtem Codex; Test-Doubles nur als Fixtures, echter Codex zuerst |
 | Stufe 2 | Erfahrungsbasierter Ausbau |
+
+## Weitere Begriffe
+- Decision Request (DR): blockierender/nichtblockierender menschlicher Entscheidungsvorschlag; wesentliche angenommene Entscheidungen werden ADRs.
+- Erste nutzbare Iteration: reale begrenzte Betriebsfunktion, nicht vollständige Stufe 1.
+- Anbieteradapter: austauschbare fähigkeitsbezogene Protokollimplementierung; keine Policy-Autorität.
+- Uninstall: eigene Runtime entfernen, Daten erhalten. Purge: separat autorisierte Löschung eigener Daten.
+- Kontrolllaufzeit: explizites ASEI-Python unabhängig von Projektumgebung.

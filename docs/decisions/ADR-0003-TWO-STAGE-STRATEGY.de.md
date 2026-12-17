@@ -2,7 +2,7 @@
 
 [English](ADR-0003-TWO-STAGE-STRATEGY.md)
 
-**Status:** Am 16.12.2026 vom Eigentümer bestätigt; Einzelanforderungen und Implementierungsentscheidung offen.
+**Status:** Am 16.12.2026 bestätigt; am 17.12.2026 präzisiert durch [ADR-0004](ADR-0004-INCREMENTAL-IMPLEMENTATION.de.md), ersetzt eigenständigen Mock-Meilenstein. Historische Begründung unten erhalten; Aufträge weiterhin freigabepflichtig.
 
 ## Kontext und Entscheidung
 Eine vollständige ASEI-Plattform vor operativer Nutzung verzögert Lernen und droht knappe Entwicklungskapazität zu verbrauchen. Eigentümer bestätigte zwei Produktstufen und den Grundsatz: **ASEI soll unsere Entwicklungskapazität vervielfachen, nicht selbst zu ihrem größten Verbraucher werden.**

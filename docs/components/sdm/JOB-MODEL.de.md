@@ -21,3 +21,6 @@ Zustand/Zustandsversion; Versuchs-ID; Adapteridentität/Fähigkeiten; Arbeitsber
 
 Pflichtverweise und Abhängigkeitszyklen validieren; unbekannte Pflichtfähigkeiten ablehnen. Absicht vor Start persistieren. Anforderungs-/Policyänderungen erzeugen neue unveränderliche Revisionen; bestehende Autorisierung neu bewerten. Keine Passwörter, Tokens oder verborgenen Modellgedanken. JSON-/YAML-Schemata erst nach Schnittstellenevaluierung; Felder sind semantische Anforderungen, kein festes Drahtformat.
 
+
+## Umgebungs- und Anbieterherkunft
+Effektives Projektkonto/UID-Zuordnung, Runtime-/Werkzeugpfade/exakt aufgelöste Versionen, Umgebungsfingerprint (keine Secrets), Host-/Zielidentität, Adapter-/Protokoll-/Executableversion und Fähigkeiten je Versuch speichern. Anbietersitzungsref opak getrennt vom portablen Job; Anbieter-/Kontoumfang und Verbrauchsquelle. Bei Anbieterwechsel neuer Versuch nach autorisierter Datenpolicy/kompatiblem Checkpoint. Wesentliche Umgebungsänderung braucht genehmigte neue Basis; Freigabe nicht still wiederverwenden. Remote-/CI-Nachweise erfassen Ziel, Kandidatendigest, Kriterien und Runidentität. Decision-Request-Refs/Blockade persistent. Migration erhält IDs, ordnet lokale Pfade neu zu, kein Dispatch beim Import.

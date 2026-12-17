@@ -28,3 +28,16 @@ Prinzipien als Reviewfragen zu Anforderungen, ADRs und Testplänen verwenden. Ko
 
 Fünf Merksätze: Autonomie wird delegiert, nicht vorausgesetzt. Vertrauen wird durch Nachweise erworben. Ausführung ist keine Verifikation. Unterbrechung darf nicht zwangsläufig Fortschrittsverlust bedeuten. Fertigstellung muss nachgewiesen und darf nicht bloß behauptet werden.
 
+
+## Fünf strategische Leitmotive (bestätigt 17.12.2026)
+MOTO-01–05 ergänzen die bisherigen P01–P10, ohne deren IDs umzunummerieren.
+
+| ID | Leitmotiv | Praktische Prüffrage |
+| --- | --- | --- |
+| MOTO-01 | Autonomie erweitern, ohne Kontrolle, Verantwortung und Nachvollziehbarkeit aufzugeben. | Befugnis und Nachweise außerhalb des Agenten durchgesetzt? |
+| MOTO-02 | ASEI soll unsere Entwicklungskapazität vervielfachen, nicht selbst zu ihrem größten Verbraucher werden. | Rechtfertigt Nutzen Entwicklungs-, Betriebs-, Wartungsaufwand? |
+| MOTO-03 | Autonomie der Ausführung, nicht Autonomie der Zielsetzung. | Jede Aktion aus menschlich genehmigtem Ziel; Strategie/Features/Anforderungen vorbehalten? |
+| MOTO-04 | Schrittweise entwickeln, nicht provisorisch. | Kleine reale Iteration als wartbare Grundlage mit Tests und zweisprachiger Doku statt Wegwerfprodukt? |
+| MOTO-05 | Architekturannahmen durch frühzeitige praktische Nutzung überprüfen. | Welche Annahme prüfen UFC/fake-time, was zeigt Evidenz, was ändern? |
+
+Anbieterunabhängigkeit (P07): Anbieter-/Modell-/Agentenprotokoll, Anmeldung, Sitzungen, Ereignisse und Quota-Semantik hinter austauschbaren dokumentierten Schnittstellen kapseln. Portabilität nicht mit gleichen Fähigkeiten verwechseln. Zuerst Codex, später zweiter echter Adapter zum Nachweis der Grenze; keine vorzeitige Multi-Provider-Plattform. Lebenszyklus (P04/P05/P10): sauber installieren, betreiben, aktualisieren, sichern, migrieren und entfernen; gemeinsame Ressourcen schützen. Feedback: erwarteten Nutzen und tatsächlichen manuellen Aufwand, Unterbrechungen, falsche Annahmen und abgenommene Jobs erfassen; Anforderungen/ADRs mit Eigentümer anpassen statt Fehlinvestitionen verteidigen. Frühe Nutzung erlaubt keine schwächeren Schutzmaßnahmen. Siehe [ADR-0004](../decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.de.md).

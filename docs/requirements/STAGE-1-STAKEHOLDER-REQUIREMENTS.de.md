@@ -2,7 +2,7 @@
 
 [English](STAGE-1-STAKEHOLDER-REQUIREMENTS.md)
 
-> Basis 16.12.2026. Zweistufenstrategie und Name SDM vom Eigentümer bestätigt; einzelne Anforderungen nachfolgend zur Prüfung vorgeschlagen, keine Implementierungsfreigabe.
+> Aktualisiert 17.12.2026. Strategische Richtung und Python 3/SQLite gewählt; Detailabnahmekriterien und Aufträge benötigen Review. Keine pauschale Ausführungsfreigabe.
 
 ## 1. Zweck und Herkunft
 
@@ -16,18 +16,18 @@ Eigentümer registriert ein Projekt, wählt ein kleines Arbeitspaket, definiert 
 
 ## 3. Grenzen
 
-Ein lokaler Linux-Kontrollhost; Codex einziger erforderlicher echter Agent; standardmäßig ein aktiver Job; lokale CLI; sequenzielle Jobs in ausdrücklich registrierten Projekten. Mock ist für Entwicklung und Fehlertests nötig, aber keine nutzbare Stufe-1-Lieferung. GUI, verteilter Cluster, autonome Anforderungszerlegung, komplexe DAG Engine, anbieterübergreifende Übergabe, automatische Merges/Releases, Windows-/macOS-Laufzeit, PIMS-Integration und eigenes Sprachmodell sind nicht erforderlich. Kernsicherheit, Recovery und unabhängige Verifikation nicht auf Stufe 2 verschieben.
+Ein lokaler Linux-Kontrollhost; Codex einziger erforderlicher echter Agent; standardmäßig ein aktiver Job; lokale CLI; sequenzielle Jobs in ausdrücklich registrierten Projekten. Test-Doubles nur für gezielte Tests; kein eigenständiger Mock-Meilenstein. Echter Codex ab erster Iteration; UFC erstes Praxisprojekt. Remote-Tests für fake-time später innerhalb Stufe 1, keine Erstnutzungsvoraussetzung. GUI, verteilter Cluster, autonome Anforderungszerlegung, komplexe DAG Engine, anbieterübergreifende Übergabe, automatische Merges/Releases, Windows-/macOS-Laufzeit, PIMS-Integration und eigenes Sprachmodell sind nicht erforderlich. Kernsicherheit, Recovery und unabhängige Verifikation nicht auf Stufe 2 verschieben.
 
 ## 4. Funktionale und betriebliche Anforderungen
 
-Alle S1-IDs sind als Pflichtanforderungen für einen Stufe-1-Pilot vorgeschlagen, sofern der Eigentümer den Umfang nicht ausdrücklich begründet ändert. ST-Verweise beziehen sich auf das Gesamtlastenheft. Nachweise sind Abnahmeentwürfe, keine Ergebnisse.
+S1-Anforderungen definieren vollständige Stufe 1, nicht ein Tor mit allen Funktionen vor Erstnutzung. Jede Iteration hat ein begrenztes Tor; einschlägige Sicherheits-/Prüfanforderungen sind vor Nutzung Pflicht. Zurückgestelltes und Restrisiken explizit erfassen. ST-Verweise beziehen sich auf das Gesamtlastenheft. Nachweise sind Abnahmeentwürfe, keine Ergebnisse.
 
 | ID | Bezug | Anforderung | Abnahmenachweis |
 | --- | --- | --- | --- |
 | S1-01 | ST-01, ST-13 | Ein ausdrücklich freigegebenes lokales Git-Projekt registrieren und einen begrenzten Job mit Ziel, Prompt/Anforderungsreferenz, Basisrevision, erlaubtem Umfang und Abnahmeprüfungen einreichen. Keine autonome Planung. | Gültigen Job annehmen; fehlendes Projekt, Kriterien oder Befugnisse ablehnen. |
 | S1-02 | ST-01, ST-02 | Queue, Jobspezifikation und jeden Versuch vor Ausführung persistent speichern; unabhängig von Terminal und Anmeldung. | CLI schließen und Dienst neu starten; Queue und Identitäten bleiben erhalten. |
 | S1-03 | ST-01, ST-10 | Auf einem Linux-Host mit standardmäßig einem aktiven Entwicklungsjob und deterministischem Scheduler arbeiten; nur bereite autorisierte Jobs auswählen. Mehrere registrierte Projekte sequenziell bedienen. | Jobs aus zwei Projekten einreihen; keine unbeabsichtigte Parallelität oder Fremdprojektänderung. |
-| S1-04 | ST-07 | Echten Codex über unterstützte nichtinteraktive Schnittstelle mit explizitem Arbeitsbereich, Rechten und Jobidentität starten; Adaptervertrag von Kontrolllogik trennen. Mock dient Entwicklung/Tests, nicht Nutzerabnahme. | Realer autorisierter Codex-Job liefert identifizierten Kandidaten; Mock prüft Fehler. |
+| S1-04 | ST-07 | Echten Codex über unterstützte nichtinteraktive Schnittstelle mit explizitem Arbeitsbereich, Rechten und Jobidentität starten; Adaptervertrag von Kontrolllogik trennen. Test-Doubles nur Fixtures; generischer Executor ohne Codex-Abhängigkeit. | Realer autorisierter Codex-Job liefert identifizierten Kandidaten; Mock prüft Fehler. |
 | S1-05 | ST-01, ST-09 | Tatsächliche Prozessidentität, Start/Ende, strukturierte Ereignisse, letzten Fortschritt und Timeout erfassen; Ausführungs- von Prüffehler unterscheiden. Hänger erkennen ohne bloßes Schweigen als Fehlerbeweis. | Exit, ungültiges Ereignis und begrenzten Hänger simulieren; richtige Zustände beobachten. |
 | S1-06 | ST-03, ST-06 | Unterstützte Rate-Limit-, Abonnementquota-, Kostenbudget-, Authentifizierungs-, Netz- und unbekannte Fehler getrennt klassifizieren; exakte Quota/Reset nicht aus undokumentierten Signalen ableiten. | Jede Fehlerart simulieren; richtige Klasse, konservatives Verhalten und klare Erklärung. |
 | S1-07 | ST-06, ST-03 | Bei Quota-Erschöpfung Arbeitsbereich/Fortschritt erhalten, betroffene neue Starts stoppen, WAITING_FOR_QUOTA oder gleichwertig blockiert. Unterstützten Reset-/Retry-Zeitpunkt mit Herkunft oder unbekannt speichern. Keine schnellen Probeaufrufe, Kontowechsel oder Umgehung. | Quota simulieren; keine weiteren betroffenen Aufrufe bis zulässiger Freigabe; unbekannter Zeitpunkt sichtbar. |
@@ -42,7 +42,7 @@ Alle S1-IDs sind als Pflichtanforderungen für einen Stufe-1-Pilot vorgeschlagen
 | S1-16 | ST-09 | Dokumentierte CLI für submit, list, status, quota, pause, resume, cancel, logs/reports und Dienststatus. Pause verhindert neue Arbeit und ermöglicht sichere Unterbrechung soweit unterstützt, keine Garantie sofortigen Einfrierens. Cancel terminal nach dokumentiertem Workerzustand. | Bediener kann ohne Datenbankedit eingreifen; abgebrochener Job startet nie automatisch. |
 | S1-17 | ST-05, ST-09 | Kurzen menschenlesbaren Bericht und strukturierte Nachweise je Job/Versuch erstellen: Zeiten, Status, Agent/Version, Revision, Unterbrechungen, Verbrauch falls bekannt, Prüfungen, offene Punkte und nächste Aktion; Geheimnisse redigieren. | Erfolgreichen und unterbrochenen Job aus gespeicherten Nachweisen rekonstruieren. |
 | S1-18 | ST-02, ST-10 | Installation, Start/Stopp, Dienstneustart, Konfiguration, Backup/Restore und sicheres Update auf einem Linux-Referenzsystem dokumentieren. Dauerzustand außerhalb Quellcheckout; Restore testen. Vorhandene Linux-Werkzeuge bevorzugen. | Neuinstallation, Neustart und Restore auf dokumentierter Referenzumgebung testen. |
-| S1-19 | ST-11, ST-10 | Praktischen Nutzen an kleinem risikoarmen SASD-Pilot nach Laborabnahme demonstrieren. Setup-/Wartungsaufwand, manuelle Eingriffe, abgenommene Jobs und bewältigte Unterbrechungen messen. Keine willkürlichen Leistungsziele vor Baseline. | Mindestens ein realer begrenzter Pilotjob unabhängig geprüft und menschlich begutachtet; manuellen Aufwand vergleichen und Erkenntnisse dokumentieren. |
+| S1-19 | ST-11, ST-10 | Praktischen Nutzen an kleinem risikoarmen UFC-Pilot nach einschlägigen begrenzten Labortoren, nicht vollständiger Stufe-1-Abnahme demonstrieren. Setup-/Wartungsaufwand, manuelle Eingriffe, abgenommene Jobs und bewältigte Unterbrechungen messen. Keine willkürlichen Leistungsziele vor Baseline. | Mindestens ein realer begrenzter Pilotjob unabhängig geprüft und menschlich begutachtet; manuellen Aufwand vergleichen und Erkenntnisse dokumentieren. |
 
 ## 5. Lebenszyklus und Nutzungsszenarien
 
@@ -52,20 +52,33 @@ Normal: einreichen → validieren/einreihen → ausführen → prüfen → Revie
 
 ## 6. Nichtfunktionale Prioritäten
 
-Zuverlässigkeit, sichtbarer Zustand, minimale Rechte und geringer Aufwand sind wichtiger als Durchsatz. Kleine Konfiguration, konservative Defaults, verwertbare Fehlermeldungen. Git, Linux-Dienstüberwachung und vorhandene Speichermechanismen bei nachgewiesener Passung nutzen. Entwurfsansätze: systemd-Dienst, SQLite-Queue und unterstützte strukturierte Codex CLI-/SDK-/App-Server-Schnittstellen; nicht verbindlich gewählt. Verfügbarkeit und Quota-Semantik an installierter Version und zulässigem Konto prüfen; keine interaktive UI auslesen oder Resetzeit voraussetzen. Kein blindes erzwungenes Prozessbeenden als normale Recovery.
+Zuverlässigkeit, sichtbarer Zustand, minimale Rechte und geringer Aufwand sind wichtiger als Durchsatz. Kleine Konfiguration, konservative Defaults, verwertbare Fehlermeldungen. Git, Linux-Dienstüberwachung und vorhandene Speichermechanismen bei nachgewiesener Passung nutzen. Python 3 und SQLite gewählt. systemd und unterstützte Codex CLI-/SDK-/App-Server-Schnittstellen Entwurfsansätze; genaue Wahl offen. Verfügbarkeit und Quota-Semantik an installierter Version und zulässigem Konto prüfen; keine interaktive UI auslesen oder Resetzeit voraussetzen. Kein blindes erzwungenes Prozessbeenden als normale Recovery.
 
 ## 7. Abnahmetore und Arbeitsfolge
 
 A. Fokussierte Wiederverwendungsprüfung: Symphony, Issue-Orchestrator und AgentFlow auf kleinsten passenden Pfad vergleichen, dazu offizielle Codex-Schnittstelle; Agentic SOP bei Restlücken. Übernahme/Konfiguration/Wiederverwendung erfassen; kein vollständiges Audit aller Kandidaten vor begrenzter Entwicklungsentscheidung erzwingen.
 
-B. Durchgängiger Mock-Prototyp: persistente Queue, deterministischer Manager, kontrollierter Executor, Lebenszyklus, Verifikation und Nachweise. Abbruch, keine Doppelstarts, Neustart und Quota-Simulation nachweisen.
+B. M01+M02 realer Vertikalschnitt: generischer Executor und echter Codex, dauerhafte Absicht/Ergebnis, begrenzter Abbruch, verifizierte Isolation, geschützte Checks, dokumentierte Installation/Entfernung. Reale harmlose Befehle und gezielte Fehlerfixtures.
 
-C. Echte Integration: unterstützter Codex-Adapter, verifizierte Isolation, Authentifizierung und Quota-Behandlung, unabhängiger Build/Test und Eigentümerreview. Autorisierte risikoarme Wegwerfaufgaben verwenden; keine exakte Quota-Überwachung behaupten, wenn Anbieter sie nicht liefert.
+C. Früher UFC-Pilot nach einschlägigen Toren: begrenzter risikoarmer genehmigter echter Auftrag, keine realen Datenträgeroperationen. Feedback sammeln und Annahmen korrigieren; nicht gesamte Stufe 1 abwarten. Kein automatisches Resume vor Unterstützung/Nachweis; ggf. manuell abgleichen.
 
-D. Praktischer Pilot: echten SASD-Job ausführen und Unterbrechung/Recovery mit kontrollierter Fehlereinbringung demonstrieren. Betriebsdokumentation und Messbasis schaffen. Eigentümer nimmt Stufe 1 ausdrücklich ab; Stufe 2 basiert auf gemessenen Erfahrungen statt Funktionszahl.
+D. Iterative Vervollständigung: dauerhafte Queue, Quota/Recovery, Backup/Restore und erweiterte lokale Verifikation; dann entfernte fake-time-Zieltests/Profile/Matrix soweit einschlägig. Vollständige Stufe 1 separat vom Eigentümer abnehmen; Stufe 2 aus gemessener Erfahrung.
 
 Pflichtnachweise bestehen oder werden vom Eigentümer formal neu spezifiziert; fehlende/ungeprüfte Sicherheitskontrollen nicht bloß zur Beschleunigung aufheben. Keine Implementierungsfreigabe durch diesen Lastenheftentwurf. Siehe [Testkatalog](../evaluation/TEST-CATALOG.de.md), [Sicherheitskonzept](../security/SECURITY-CONCEPT.de.md), [SDM-Spezifikationen](../components/sdm/README.de.md).
 
 ## 8. Offene Entwurfsfragen für das Pflichtenheft
 
-Welche unterstützte Codex-Schnittstelle bietet verlässliche Ereignisse, Sitzungsfortsetzung und Quota-Informationen? Welche lokale Isolation ermöglicht erforderliche Authentifizierung ohne übermäßige Rechte? Welche Persistenz genügt für Neustartkonsistenz und Backup? Wie werden sichere Pause, abgebrochene aber laufende Prozesse und unklare externe Nebenwirkungen dargestellt? Welches risikoarme SASD-Projekt und welche Abnahmefixture dienen als Pilot? Welche harten Ressourcenlimits passen zum tatsächlichen Linux-Host? Vor einschlägiger Implementierung klären; Stufe 1 nicht um sachfremde Stufe-2-Fragen erweitern.
+Welche unterstützte Codex-Schnittstelle bietet verlässliche Ereignisse, Sitzungsfortsetzung und Quota-Informationen? Welche lokale Isolation ermöglicht erforderliche Authentifizierung ohne übermäßige Rechte? Welche SQLite-Schema-, Transaktions- und Backupstrategie sichert Neustartkonsistenz? Wie werden sichere Pause, abgebrochene aber laufende Prozesse und unklare externe Nebenwirkungen dargestellt? Welches konkrete UFC-Repository/Revision, risikoarme Aufgabe und Abnahmefixture dienen als Pilot? Welche harten Ressourcenlimits passen zum tatsächlichen Linux-Host? Vor einschlägiger Implementierung klären; Stufe 1 nicht um sachfremde Stufe-2-Fragen erweitern.
+
+## 9. Ergänzende Anforderungen (stabile IDs)
+| ID | Bezug | Anforderung | Abnahmenachweis |
+| --- | --- | --- | --- |
+| S1-20 | ST-07 | Generische Prozesssteuerung und austauschbarer fähigkeitsbezogener Agentenvertrag; keine Anbieterlogik im Kern. | Normalen Befehl und echten Codex über gemeinsamen Executor ausführen; Abhängigkeiten prüfen. Zweiter echter Adapter späterer Portabilitätsnachweis, keine Stufe-1-Voraussetzung. |
+| S1-21 | ST-08, ST-10 | Unabhängige Python-Kontrolllaufzeit; explizite Projektidentität/-umgebung und effektive Versionen. | Projekt-PATH/Linkwechsel ändert Kontrolllaufzeit nicht; Drift vor Resume erkannt. |
+| S1-22 | ST-14 | Erste installierbare Iteration mit Besitzinventar, reversibler Installation und dokumentierter Entfernung, standardmäßig Projekte/gemeinsame Pakete/Daten erhalten. | EV-19/20 Wegwerf-Install/Uninstall/Reinstall; keine gemeinsame Ressource verloren. |
+| S1-23 | ST-14, ST-02 | Konsistentes Backup/Restore und dokumentierte Migration mit Nachweisen ohne Doppelstarts; Automation später. | EV-21 Restoretest; dokumentierter manueller Cutover, Übung vor Migrationssupportbehauptung; Automation zurückgestellt. |
+| S1-24 | ST-09, ST-13 | DR und menschliche Hoheit über Ziele/Features/wesentliche Änderungen; kein Selbstupdate. | Blockierender DR stoppt betroffene Arbeit; unabhängige genehmigte Arbeit möglich. |
+| S1-25 | ST-12, ST-04 | Spätere Stufe-1-Remote-Tests auf getrennten konfigurierten Linux-Zielen und CI-Nachweise, kein UFC-Erstnutzungstor. | EV-23 fake-time-Ziel, Digest-/Ziel-/Ergebnisbindung, Verbindungsabbruch konservativ behandelt. |
+| S1-26 | ST-11, ST-10 | Frühes reales UFC-Feedback prüft Architektur und steuert Umfang; kein Wegwerfprodukt. | EV-24 Erstnutzungsbericht mit erwartetem/tatsächlichem Aufwand, Erkenntnissen, ADR-/Anforderungsänderungen. |
+
+Siehe [Implementierungsbriefing](../strategy/IMPLEMENTATION-BRIEF.de.md), [Entwicklungsumgebungen](../architecture/DEVELOPMENT-ENVIRONMENTS.de.md), [Installationslebenszyklus](../operations/INSTALLATION-LIFECYCLE.de.md), [ADR-0004](../decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.de.md).

@@ -20,4 +20,6 @@ Initialdokumentation autorisiert weder Produktionscode noch Abhängigkeiten. Moc
 
 
 ## Klarstellung 16.12.2026
-Die bestätigte [Zweistufenstrategie](ADR-0003-TWO-STAGE-STRATEGY.de.md) beschränkt das erste Tor auf fokussierte Forschung für Stufe 1. Breiterer Vergleich kann später erfolgen. Mock ist Zwischenmeilenstein; echter Codex ist Ziel. Build/Reuse-Entscheidung bleibt offen.
+Die bestätigte [Zweistufenstrategie](ADR-0003-TWO-STAGE-STRATEGY.de.md) beschränkt das erste Tor auf fokussierte Forschung für Stufe 1. Breiterer Vergleich kann später erfolgen. Ersetzt am 17.12.2026: echter Codex ab erstem Schnitt, kein separater Mock-Meilenstein. Fokussierte Forschung bleibt, keine erschöpfende Voraussetzung. Build/Reuse-Entscheidung bleibt offen.
+
+Siehe [ADR-0004](ADR-0004-INCREMENTAL-IMPLEMENTATION.de.md) für aktualisierte Implementierungsrichtung. Reuse-Begründung bleibt; alter Mock-Meilenstein ersetzt.

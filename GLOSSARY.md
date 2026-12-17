@@ -28,5 +28,12 @@
 | Reconciliation | Compare recorded and observed state, including external side effects |
 | L2 | Supervised execution; first practical autonomy target |
 | Phase 0 | Research and evaluation preceding a build-versus-reuse decision |
-| Stage 1 | Practical Linux SDM with real Codex; mock intermediate only |
+| Stage 1 | Practical Linux SDM with real Codex; test doubles only, real Codex first |
 | Stage 2 | Experience-driven expansion |
+
+## Additional terminology
+- Decision Request (DR): blocking/nonblocking human decision proposal; accepted material decisions become ADRs.
+- First usable increment: real bounded operational capability, not complete Stage 1.
+- Provider adapter: replaceable capability-aware protocol implementation; not policy authority.
+- Uninstall: remove owned runtime, retain data. Purge: separately authorized deletion of owned data.
+- Control runtime: explicit ASEI Python independent of project environment.
