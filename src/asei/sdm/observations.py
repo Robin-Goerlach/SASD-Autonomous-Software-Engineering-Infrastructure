@@ -3,7 +3,7 @@
 from datetime import datetime
 
 from .attempts import AttemptStore, utc_now
-from .execution import MAX_OUTPUT_BYTES, ProcessResult
+from .execution import MAX_INPUT_BYTES, MAX_OUTPUT_BYTES, ProcessResult
 from .store import StoreError
 
 
@@ -14,11 +14,42 @@ def _check_timestamp(value):
         raise ValueError("An offset-aware timestamp is required")
 
 
+def _validate_input_transport(result):
+    """Check transport evidence, not whether the recipient understood input."""
+    requested = result.stdin_requested
+    written = result.stdin_written
+    status = result.stdin_status
+    if type(written) is not int or written < 0:
+        raise ValueError("Invalid written input count")
+    if requested is None:
+        if written != 0 or status != "NOT_REQUESTED":
+            raise ValueError("Unexpected input transport evidence")
+        return
+    if type(requested) is not int or not 0 <= written <= requested <= MAX_INPUT_BYTES:
+        raise ValueError("Invalid requested input count")
+    if result.outcome == "START_FAILED":
+        if written != 0 or status != "NOT_STARTED":
+            raise ValueError("Input cannot be delivered before launch")
+    elif status == "ALL_BYTES_WRITTEN":
+        if written != requested:
+            raise ValueError("Incomplete input cannot be reported as complete")
+    elif status in ("CLOSED_EARLY", "CHILD_EXITED", "STOP_REQUESTED"):
+        if written >= requested:
+            raise ValueError("Incomplete transport requires unwritten bytes")
+        if status == "CHILD_EXITED" and result.returncode is None:
+            raise ValueError("Child exit was not observed")
+        if status == "STOP_REQUESTED" and result.stop_reason is None:
+            raise ValueError("Transport stop requires a stop reason")
+    else:
+        raise ValueError("Invalid final input transport status")
+
+
 def _validate_result(result):
     """Reject contradictory observations before touching persistent state."""
     if not isinstance(result, ProcessResult):
         raise TypeError("A ProcessResult is required")
     _check_timestamp(result.ended_at)
+    _validate_input_transport(result)
     if result.stop_reason not in (None, "TIMEOUT", "CANCEL_REQUESTED"):
         raise ValueError("Unknown stop reason")
     if result.outcome == "TIMED_OUT" and result.stop_reason != "TIMEOUT":
@@ -97,12 +128,14 @@ class ObservationStore(AttemptStore):
                     INSERT INTO process_observations (
                         attempt_id, observer, recorded_at, outcome, pid, returncode,
                         started_at, ended_at, stdout_retained, stderr_retained,
-                        stdout_discarded, stderr_discarded, output_complete, stop_reason
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        stdout_discarded, stderr_discarded, output_complete, stop_reason,
+                        stdin_requested, stdin_written, stdin_status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, (attempt_id, observer, recorded_at, result.outcome,
                       result.pid, result.returncode, result.started_at, result.ended_at,
                       len(result.stdout), len(result.stderr), result.stdout_discarded,
-                      result.stderr_discarded, int(result.output_complete), result.stop_reason))
+                      result.stderr_discarded, int(result.output_complete), result.stop_reason,
+                      result.stdin_requested, result.stdin_written, result.stdin_status))
                 if attempt["status"] == "INTENT":
                     db.execute("""
                         UPDATE attempts SET status = 'RECOVERY_REQUIRED',

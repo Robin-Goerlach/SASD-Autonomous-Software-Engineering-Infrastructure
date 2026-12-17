@@ -46,3 +46,5 @@ The offline codex_events module summarizes bounded stdout JSONL for one fresh tu
 ## Provider-neutral stdin transport (2026-12-17)
 
 The generic executor can now feed bounded immutable bytes via nonblocking stdin while draining stdout and stderr. It reports requested/written byte counts and a transport status in memory. All bytes written is not proof of receipt or task acceptance. Neither prompts in argv/environment nor new raw input persistence are introduced; a child may still echo or transfer input. The future Codex adapter must verify the installed CLI's stdin contract and bind the actual approved input and invocation to the attempt. No real adapter launch, credential handling, containment or durable stdin metadata is established. See [developer evidence](FIRST-INCREMENT.md).
+
+Schema 6 now persists the three input transport metadata fields alongside process observations and exposes them in reports. Historical NULL means unavailable evidence, distinct from NOT_REQUESTED. No prompt content is persisted by this change; no receipt or job acceptance is established. See [developer evidence](FIRST-INCREMENT.md).

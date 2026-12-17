@@ -46,7 +46,7 @@ class CliTests(unittest.TestCase):
     def test_init_submit_list_status_and_report(self):
         job = self.submit()
         self.assertEqual(self.db.stat().st_mode & 0o777, 0o600)
-        self.assertEqual(self.success("init")["schema_version"], 5)
+        self.assertEqual(self.success("init")["schema_version"], 6)
         overview = self.success("list")
         self.assertFalse(overview["dispatch_enabled"])
         self.assertEqual(overview["jobs"][0]["job_id"], job)
@@ -122,6 +122,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(report["unresolved_attempts"], 1)
         self.assertEqual(report["job"]["state"], "RECOVERY_REQUIRED")
         self.assertEqual(report["attempts"][0]["observation"]["returncode"], 0)
+        self.assertEqual(report["attempts"][0]["observation"]["stdin_status"], "NOT_REQUESTED")
         self.assertNotIn("private-marker", json.dumps(report))
         self.assertNotIn("private-reason", json.dumps(report))
         self.assertFalse(report["dispatch_enabled"])

@@ -83,7 +83,9 @@ class StopObservationTests(unittest.TestCase):
     def test_v4_migration_preserves_existing_observation(self):
         self.record(self.run_child('pass'))
         with closing(sqlite3.connect(self.path)) as db, db:
-            db.execute('ALTER TABLE process_observations DROP COLUMN stop_reason')
+            # Remove newer columns before reconstructing the v4 table.
+            for column in ('stdin_requested', 'stdin_written', 'stdin_status', 'stop_reason'):
+                db.execute('ALTER TABLE process_observations DROP COLUMN ' + column)
             db.execute('PRAGMA user_version = 4')
         self.store.initialize()
         row = self.store.get_result(self.attempt)

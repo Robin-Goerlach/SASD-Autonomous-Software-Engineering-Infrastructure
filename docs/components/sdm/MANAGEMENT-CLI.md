@@ -55,3 +55,5 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -
 ```
 
 See [increment evidence](FIRST-INCREMENT.md) for verified scope and test results. A private install/remove procedure is documented separately; no service, operational dispatcher, real Codex adapter or external containment is available in this preview. No production use.
+
+Current source schema 6 adds stdin_requested, stdin_written and stdin_status to report observations; all NULL for historical rows without transport evidence. The report still does not expose prompt content or establish receipt. The original pinned installation uses schema 5; keep databases compatible with the program revision, and do not migrate operational data.

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 APPLICATION_ID = 0x41534549  # ASCII ASEI; distinguish our database from other SQLite files.
 REQUIRED_FIELDS = (
     "project_id", "objective", "base_commit", "allowed_scope",
@@ -96,6 +96,11 @@ class JobStore:
                     if db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID:
                         raise StoreError("Not an ASEI database")
                     self._migrate_v4(db)
+                    version = 5
+                if version == 5:
+                    if db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID:
+                        raise StoreError("Not an ASEI database")
+                    self._migrate_v5(db)
                 else:
                     self._check_version(db)
                 db.commit()
@@ -197,6 +202,14 @@ class JobStore:
             ALTER TABLE process_observations ADD COLUMN stop_reason TEXT
             CHECK (stop_reason IN ('TIMEOUT', 'CANCEL_REQUESTED'))
         """)
+        db.execute("PRAGMA user_version = 5")
+
+    @staticmethod
+    def _migrate_v5(db):
+        """Preserve old observations: NULL means no historical transport evidence."""
+        db.execute("ALTER TABLE process_observations ADD COLUMN stdin_requested INTEGER")
+        db.execute("ALTER TABLE process_observations ADD COLUMN stdin_written INTEGER")
+        db.execute("ALTER TABLE process_observations ADD COLUMN stdin_status TEXT")
         db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
     def register(self, specification):

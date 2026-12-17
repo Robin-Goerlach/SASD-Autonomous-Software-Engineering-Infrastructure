@@ -39,7 +39,7 @@ class ReportStore(JobStore):
 
     @staticmethod
     def _context(db):
-        # Every currently representable attempt is unresolved (schema 5).
+        # Every currently representable attempt is unresolved (schema 6).
         # Report this independently of a specific job's stored READY state.
         count = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
         return {"dispatch_enabled": False, "unresolved_attempts": count}
@@ -84,7 +84,8 @@ class ReportStore(JobStore):
                         SELECT outcome, pid, returncode, started_at, ended_at,
                                recorded_at, stdout_retained, stderr_retained,
                                stdout_discarded, stderr_discarded, output_complete,
-                               stop_reason FROM process_observations WHERE attempt_id = ?
+                               stop_reason, stdin_requested, stdin_written, stdin_status
+                        FROM process_observations WHERE attempt_id = ?
                     """, (attempt["attempt_id"],)).fetchone()
                     item["observation"] = None if observation is None else dict(observation)
                     result["attempts"].append(item)
