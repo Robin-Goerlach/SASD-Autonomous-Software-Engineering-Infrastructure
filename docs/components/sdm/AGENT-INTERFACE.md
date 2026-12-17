@@ -42,3 +42,7 @@ Verification: ordinary command and Codex through common executor; contract/negat
 ## Partial Codex protocol implementation (2026-12-17)
 
 The offline codex_events module summarizes bounded stdout JSONL for one fresh turn. It recognizes the documented lifecycle/item/error envelopes, refuses to report positive terminal evidence from incomplete or ambiguous captures, and exports only status/counters. Reference: https://learn.chatgpt.com/docs/non-interactive-mode (observed 2026-12-17). It does not execute Codex, validate all payload fields, determine provider quota, persist sessions or grant authority. It is not yet a full adapter or proof of portability. See [developer evidence](FIRST-INCREMENT.md) for scope and tests.
+
+## Provider-neutral stdin transport (2026-12-17)
+
+The generic executor can now feed bounded immutable bytes via nonblocking stdin while draining stdout and stderr. It reports requested/written byte counts and a transport status in memory. All bytes written is not proof of receipt or task acceptance. Neither prompts in argv/environment nor new raw input persistence are introduced; a child may still echo or transfer input. The future Codex adapter must verify the installed CLI's stdin contract and bind the actual approved input and invocation to the attempt. No real adapter launch, credential handling, containment or durable stdin metadata is established. See [developer evidence](FIRST-INCREMENT.md).
