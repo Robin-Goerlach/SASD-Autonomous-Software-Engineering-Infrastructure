@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 APPLICATION_ID = 0x41534549  # ASCII ASEI; distinguish our database from other SQLite files.
 REQUIRED_FIELDS = (
     "project_id", "objective", "base_commit", "allowed_scope",
@@ -86,6 +86,11 @@ class JobStore:
                     if db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID:
                         raise StoreError("Not an ASEI database")
                     self._migrate_v2(db)
+                    version = 3
+                if version == 3:
+                    if db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID:
+                        raise StoreError("Not an ASEI database")
+                    self._migrate_v3(db)
                 else:
                     self._check_version(db)
                 db.commit()
@@ -153,6 +158,29 @@ class JobStore:
                 revoked_at TEXT,
                 revoked_by TEXT,
                 revocation_reason TEXT
+            )
+        """)
+        db.execute("PRAGMA user_version = 3")
+
+    @staticmethod
+    def _migrate_v3(db):
+        """Add observations without declaring any old attempt settled."""
+        db.execute("""
+            CREATE TABLE process_observations (
+                attempt_id TEXT PRIMARY KEY NOT NULL REFERENCES attempts(attempt_id),
+                observer TEXT NOT NULL,
+                recorded_at TEXT NOT NULL,
+                outcome TEXT NOT NULL CHECK (outcome IN
+                    ('START_FAILED', 'EXITED', 'TIMED_OUT', 'RECOVERY_REQUIRED')),
+                pid INTEGER,
+                returncode INTEGER,
+                started_at TEXT,
+                ended_at TEXT NOT NULL,
+                stdout_retained INTEGER NOT NULL CHECK (stdout_retained >= 0),
+                stderr_retained INTEGER NOT NULL CHECK (stderr_retained >= 0),
+                stdout_discarded INTEGER NOT NULL CHECK (stdout_discarded >= 0),
+                stderr_discarded INTEGER NOT NULL CHECK (stderr_discarded >= 0),
+                output_complete INTEGER NOT NULL CHECK (output_complete IN (0, 1))
             )
         """)
         db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
