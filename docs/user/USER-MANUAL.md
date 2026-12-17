@@ -62,6 +62,8 @@ command -v realpath
 
 ## 4. Install ASEI
 
+See [Install project development tools on Linux](DEVELOPMENT-TOOLS.md) for the developer workstation script, distribution packages and versioned SDKs under `/opt/sasd`. The steps below install the ASEI management preview in a private directory.
+
 ### 4.1 Obtain source
 
 Open a shell in a directory that does not contain a checkout of the same name:

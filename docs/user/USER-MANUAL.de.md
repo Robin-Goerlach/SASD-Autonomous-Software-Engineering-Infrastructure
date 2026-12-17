@@ -62,6 +62,8 @@ command -v realpath
 
 ## 4. ASEI installieren
 
+Unter [Projekt-Entwicklungswerkzeuge unter Linux installieren](DEVELOPMENT-TOOLS.de.md) findest du das Skript für den Entwicklungsrechner, die Distributionspakete und die versionierten SDKs unter `/opt/sasd`. Die folgenden Schritte installieren die ASEI-Verwaltungsvorschau in einem privaten Verzeichnis.
+
 ### 4.1 Quellcode beschaffen
 
 Öffne eine Shell in einem Verzeichnis, in dem noch kein gleichnamiger Checkout existiert:
