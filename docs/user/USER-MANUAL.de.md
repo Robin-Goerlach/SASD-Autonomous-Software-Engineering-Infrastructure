@@ -293,6 +293,16 @@ command -v codex
 
 Falls Codex auf dem vertrauenswürdigen Referenzrechner bereits installiert ist, können `codex --version` und `codex exec --help` zur Schnittstellenprüfung ausgeführt werden. Keine Anmeldung oder Ausführung eines Entwicklungsauftrags im Rahmen dieses Handbuchs. Fehlende Programme bzw. lesend eingehängte cgroups sind zu dokumentieren, nicht durch ungeprüfte Root-Befehle zu umgehen. Verfügbarkeit eines Programms ist kein Nachweis funktionierender Isolation. Vor echtem Betrieb sind insbesondere getrennte Identitäten, geschützte Daten, externe Ressourcen-/Netzwerkgrenzen, vollständige Prozessbaumbeendigung, aktuelle Freigaben und unabhängige Verifikation nachzuweisen.
 
+### Automatisierte lesende Bestandsaufnahme (neuerer Quellstand)
+
+Aus einem vertrauenswürdigen aktuellen Checkout, der tools/check_reference_host.py enthält, als normaler Benutzer ohne Root-Rechte ausführen:
+
+```bash
+python3 -I -B tools/check_reference_host.py
+```
+
+Dieses separate Entwickler-/Administratorwerkzeug ist nicht im Starter der fixierten Verwaltungsvorschau enthalten. Es liefert JSON mit Python-/SQLite-Version, Voraussetzungen des möglichen systemd-/cgroup-v2-Backends, Mountmodus, sichtbaren Ressourcen-Controllern und PATH-Suche nach Codex und systemd-run. Es startet keines der Programme, kontaktiert keinen Anbieter und ändert keine Host-Einstellungen. Der tatsächliche Cgroup-Mitgliedschaftspfad und die Programmpfade werden nicht ausgegeben. Exit 0 bedeutet, dass der Bericht erzeugt wurde, nicht Betriebsbereitschaft. Eine leere Liste candidate_backend_blockers beweist weder Delegation, Isolation, Zugangsdaten, Bedienerautorisierung noch Codex-Kompatibilität. containment_verified, codex_interface_verified und dispatch_enabled bleiben false. Bericht vor Weitergabe prüfen. Fehlende oder unbekannte Voraussetzungen untersuchen, ohne Schutzvorkehrungen zu umgehen. Die oben fixierte Installationsbasis bleibt unverändert.
+
 ## 9. Wo finde ich weitere Informationen?
 
 - [Projektstatus](../../PROJECT-STATUS.de.md) – tatsächlicher Entwicklungsstand.

@@ -293,6 +293,16 @@ command -v codex
 
 If Codex is already installed on the trusted reference host, `codex --version` and `codex exec --help` can inspect the interface. Do not log in or launch a development job under this manual. Record missing programs or read-only cgroups; do not bypass them with unreviewed root commands. Program availability is not proof of isolation. Before real operation, demonstrate separate identities, protected data, external resource/network boundaries, full process-tree termination, current approval and independent verification.
 
+### Automated read-only assessment (newer source revision)
+
+From a trusted current checkout containing tools/check_reference_host.py, use a normal non-root account:
+
+```bash
+python3 -I -B tools/check_reference_host.py
+```
+
+This separate developer/administrator tool is not included in the pinned preview launcher. It reports JSON with Python and SQLite versions, candidate systemd/cgroup-v2 prerequisites, mount mode, visible resource controllers and PATH lookup for Codex and systemd-run. It starts neither program, contacts no provider and changes no host settings. It omits the actual cgroup membership path and executable paths. Exit 0 means the report was generated, not that the host is ready. An empty candidate_backend_blockers list does not prove delegation, isolation, credentials, operator authorization or Codex compatibility. containment_verified, codex_interface_verified and dispatch_enabled remain false. Review the report before sharing. Missing or unknown prerequisites must be investigated without bypassing restrictions. The original installation baseline above remains unchanged.
+
 ## 9. Further information
 
 - [Project status](../../PROJECT-STATUS.md) – actual implementation progress.
