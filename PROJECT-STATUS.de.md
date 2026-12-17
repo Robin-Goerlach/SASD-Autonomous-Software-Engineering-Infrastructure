@@ -2,7 +2,7 @@
 
 [English](PROJECT-STATUS.md)
 
-**Basisstand:** 17. Dezember 2026 · Strategie geklärt; begrenzte Implementierung begonnen. Erste SQLite-Auftragsregistrierung mit Entwicklertestnachweisen; keine Betriebsverifikation.
+**Basisstand:** 17. Dezember 2026 · Strategie geklärt; begrenzte Implementierung begonnen. SQLite-Auftragsregistrierung und dauerhafte Versuchsabsicht mit Entwicklertestnachweisen; keine Betriebsverifikation.
 
 | Bereich | Zustand | Nachweis / nächster Schritt |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 | Evaluierung | Testentwurf | Keine Kandidatenausführungen erfasst |
 | Anforderungen | Entwurf | Prioritäten und Abnahmekriterien prüfen |
 | Architektur | Konzeptionell | Alternativen vergleichen; keine Implementierung ausgewählt |
-| Implementierung | Begonnen (Teil M01) | JobStore und neun Entwicklertests; kein Dispatch oder echter Agent |
+| Implementierung | Begonnen (Teil M01) | JobStore, dauerhafte Versuchsabsicht, Recovery-Sperre und 16 Entwicklertests; kein Dispatch oder echter Agent |
 | Sicherheit/Verifikation | Strategieentwürfe | Keine validierte Grenze oder operative Abnahme |
 | Releases | Keine behauptet | Kein Release autorisiert |
 

@@ -2,7 +2,7 @@
 
 [Deutsch](PROJECT-STATUS.de.md)
 
-**Baseline:** 17 December 2026 · strategy clarified; bounded implementation started. Initial SQLite job registration has developer test evidence; no operational verification.
+**Baseline:** 17 December 2026 · strategy clarified; bounded implementation started. SQLite job registration and durable attempt intent have developer test evidence; no operational verification.
 
 | Area | State | Evidence / next step |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 | Evaluation | Test design | No candidate executions recorded |
 | Requirements | Draft | Validate priorities and acceptance criteria |
 | Architecture | Conceptual | Compare alternatives; no implementation selected |
-| Implementation | Started (partial M01) | JobStore and nine developer tests; no dispatch or real agent |
+| Implementation | Started (partial M01) | JobStore, durable attempt intent, recovery barrier and 16 developer tests; no dispatch or real agent |
 | Security/verification | Draft strategies | No validated boundary or operational acceptance |
 | Releases | None claimed | No release authorized |
 

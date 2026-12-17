@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 APPLICATION_ID = 0x41534549  # ASCII ASEI; distinguish our database from other SQLite files.
 REQUIRED_FIELDS = (
     "project_id", "objective", "base_commit", "allowed_scope",
@@ -75,13 +75,62 @@ class JobStore:
                         )
                     """)
                     db.execute(f"PRAGMA application_id = {APPLICATION_ID}")
-                    db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+                    db.execute("PRAGMA user_version = 1")
+                    version = 1
+                if version == 1:
+                    if db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID:
+                        raise StoreError("Not an ASEI database")
+                    self._migrate_v1(db)
                 else:
                     self._check_version(db)
                 db.commit()
             except BaseException:
                 db.rollback()
                 raise
+
+    @staticmethod
+    def _migrate_v1(db):
+        """Preserve v1 jobs while introducing versions and durable intent.
+
+        The caller owns a write transaction. A failure rolls back both the
+        schema and data changes; the previous database remains readable.
+        """
+        # The old CHECK constraint only allows CREATED, so extending it
+        # requires a table rebuild rather than a simple ADD COLUMN.
+        db.execute("ALTER TABLE jobs RENAME TO jobs_v1")
+        db.execute("""
+            CREATE TABLE jobs (
+                job_id TEXT PRIMARY KEY NOT NULL,
+                spec_revision INTEGER NOT NULL CHECK (spec_revision = 1),
+                specification TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                state TEXT NOT NULL CHECK (state IN ('CREATED', 'READY', 'RECOVERY_REQUIRED')),
+                state_version INTEGER NOT NULL DEFAULT 0 CHECK (state_version >= 0)
+            )
+        """)
+        db.execute("""
+            INSERT INTO jobs (job_id, spec_revision, specification, created_at, state)
+            SELECT job_id, spec_revision, specification, created_at, state FROM jobs_v1
+        """)
+        db.execute("DROP TABLE jobs_v1")
+        db.execute("""
+            CREATE TABLE attempts (
+                attempt_id TEXT PRIMARY KEY NOT NULL,
+                job_id TEXT NOT NULL REFERENCES jobs(job_id),
+                spec_revision INTEGER NOT NULL CHECK (spec_revision = 1),
+                adapter TEXT NOT NULL,
+                actor TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                status TEXT NOT NULL CHECK (status IN ('INTENT', 'RECOVERY_REQUIRED')),
+                recovery_actor TEXT,
+                recovery_reason TEXT,
+                recovery_at TEXT
+            )
+        """)
+        # Every currently representable attempt is unresolved. A future
+        # migration will add settled outcomes and narrow this uniqueness rule.
+        db.execute("CREATE UNIQUE INDEX one_unresolved_attempt ON attempts ((1))")
+        db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
     def register(self, specification):
         """Persist a new job in CREATED; never infer or grant authorization."""
@@ -101,7 +150,7 @@ class JobStore:
             db.execute("BEGIN IMMEDIATE")
             try:
                 db.execute(
-                    "INSERT INTO jobs VALUES (?, 1, ?, ?, 'CREATED')",
+                    "INSERT INTO jobs (job_id, spec_revision, specification, created_at, state) VALUES (?, 1, ?, ?, 'CREATED')",
                     (job_id, snapshot, created_at),
                 )
                 db.commit()
