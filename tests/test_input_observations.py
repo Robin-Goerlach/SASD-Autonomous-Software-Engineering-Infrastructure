@@ -93,6 +93,8 @@ class InputObservationTests(unittest.TestCase):
         with closing(sqlite3.connect(self.path)) as db, db:
             for column in ('stdin_requested', 'stdin_written', 'stdin_status'):
                 db.execute('ALTER TABLE process_observations DROP COLUMN ' + column)
+            db.execute('ALTER TABLE approvals DROP COLUMN invocation_digest')
+            db.execute('ALTER TABLE attempts DROP COLUMN invocation_digest')
             db.execute('PRAGMA user_version = 5')
         self.store.initialize()
         after = self.store.get_result(self.attempt)

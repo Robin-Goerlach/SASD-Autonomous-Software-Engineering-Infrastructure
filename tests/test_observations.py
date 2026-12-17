@@ -114,9 +114,11 @@ class ObservationTests(unittest.TestCase):
         self.assertEqual(len(self.store.unresolved()), 1)
 
     def test_v3_migration_preserves_existing_intent(self):
-        # Reconstruct the preceding schema by removing only the v4 table.
+        # Reconstruct the preceding schema without later tables/columns.
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute('DROP TABLE process_observations')
+            db.execute('ALTER TABLE approvals DROP COLUMN invocation_digest')
+            db.execute('ALTER TABLE attempts DROP COLUMN invocation_digest')
             db.execute('PRAGMA user_version = 3')
         self.store.initialize()
         self.assertEqual(self.store.unresolved()[0]['attempt_id'], self.attempt)

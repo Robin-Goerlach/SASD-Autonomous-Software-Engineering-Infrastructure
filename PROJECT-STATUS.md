@@ -14,7 +14,7 @@
 | Evaluation | Test design | No candidate executions recorded |
 | Requirements | Draft | Validate priorities and acceptance criteria |
 | Architecture | Conceptual | Compare alternatives; no implementation selected |
-| Implementation | Started (partial M01) | JobStore, durable intent, recovery barrier, scoped approvals, direct-child execution, durable process observations, local cancellation, management CLI, tested private preview installation/removal and 68 previously reported developer tests; read-only reference-host assessment with seven focused tests, offline Codex JSONL observation parser, and bounded nonblocking stdin transport; persistent stdin metadata (schema 6); 103 test cases, 64 passed in the latest focused run; no integrated dispatch or real agent |
+| Implementation | Started (partial M01) | JobStore, durable intent, recovery barrier, scoped approvals, direct-child execution, durable process observations, local cancellation, management CLI, tested private preview installation/removal and 68 previously reported developer tests; read-only reference-host assessment with seven focused tests, offline Codex JSONL observation parser, and bounded nonblocking stdin transport; persistent stdin metadata, offline Codex invocation planning/assessment and durable invocation binding (schema 7); 117 tests, 104 passed in the latest regression run; no integrated dispatch or real agent |
 | Security/verification | Draft strategies | No validated boundary or operational acceptance |
 | Releases | None claimed | No release authorized |
 

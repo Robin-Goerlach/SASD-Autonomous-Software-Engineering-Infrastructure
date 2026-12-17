@@ -2,7 +2,7 @@
 
 [Deutsch](AGENT-INTERFACE.de.md)
 
-> Phase 0 working draft · 2026-12-16 · No implementation or test result claimed.
+> Contract working draft · updated 2026-12-17 · Partial implementation evidence below; no operational acceptance claimed.
 
 ## Candidate operations
 | Operation | Contract |
@@ -48,3 +48,7 @@ The offline codex_events module summarizes bounded stdout JSONL for one fresh tu
 The generic executor can now feed bounded immutable bytes via nonblocking stdin while draining stdout and stderr. It reports requested/written byte counts and a transport status in memory. All bytes written is not proof of receipt or task acceptance. Neither prompts in argv/environment nor new raw input persistence are introduced; a child may still echo or transfer input. The future Codex adapter must verify the installed CLI's stdin contract and bind the actual approved input and invocation to the attempt. No real adapter launch, credential handling, containment or durable stdin metadata is established. See [developer evidence](FIRST-INCREMENT.md).
 
 Schema 6 now persists the three input transport metadata fields alongside process observations and exposes them in reports. Historical NULL means unavailable evidence, distinct from NOT_REQUESTED. No prompt content is persisted by this change; no receipt or job acceptance is established. See [developer evidence](FIRST-INCREMENT.md).
+
+## Offline invocation plan and binding (2026-12-17)
+
+The partial Codex adapter prepares a frozen invocation, with fixed documented arguments, bounded UTF-8 prompt bytes for stdin, expected executable/version, workspace, runtime-profile digest and resource limits. The provider-neutral InvocationBinding associates the versioned invocation digest with the exact job, adapter and specification. Schema 7 stores the digest in approval and attempt records; bound approvals reject missing or changed bindings at reservation. Legacy unbound records remain storage evidence only. A future real dispatcher must require a binding, recompute it and revalidate actual identity, approval, profile and isolation at launch. No executable, environment, provider authentication, workspace or profile is verified by offline planning. The prompt is not persisted by this binding; a digest alone cannot reconstruct an invocation. The combined assessment keeps provider and process observations distinct and does not establish receipt, provenance or acceptance. No launch or result-summary persistence is implemented. See [developer evidence](FIRST-INCREMENT.md). Documentation basis: https://learn.chatgpt.com/docs/cli/reference and https://learn.chatgpt.com/docs/non-interactive-mode (observed 2026-12-17).

@@ -14,7 +14,7 @@
 | Evaluierung | Testentwurf | Keine Kandidatenausführungen erfasst |
 | Anforderungen | Entwurf | Prioritäten und Abnahmekriterien prüfen |
 | Architektur | Konzeptionell | Alternativen vergleichen; keine Implementierung ausgewählt |
-| Implementierung | Begonnen (Teil M01) | JobStore, dauerhafte Versuchsabsicht, Recovery-Sperre, begrenzte Freigaben, Kindprozessausführung, dauerhafte Prozessbeobachtungen, lokaler Abbruch, Verwaltungs-CLI, getestete private Vorschauinstallation/-entfernung und 68 zuvor dokumentierte Entwicklertests; lesende Referenzhost-Prüfung mit sieben gezielten Tests Offline-Parser für Codex-JSONL-Beobachtungen sowie begrenzter nichtblockierender stdin-Transport; persistente stdin-Metadaten (Schema 6); 103 Testfälle, 64 im jüngsten gezielten Lauf bestanden; kein integrierter Dispatch oder echter Agent |
+| Implementierung | Begonnen (Teil M01) | JobStore, dauerhafte Versuchsabsicht, Recovery-Sperre, begrenzte Freigaben, Kindprozessausführung, dauerhafte Prozessbeobachtungen, lokaler Abbruch, Verwaltungs-CLI, getestete private Vorschauinstallation/-entfernung und 68 zuvor dokumentierte Entwicklertests; lesende Referenzhost-Prüfung mit sieben gezielten Tests, Offline-Parser für Codex-JSONL-Beobachtungen sowie begrenzter nichtblockierender stdin-Transport; persistente stdin-Metadaten, Offline-Codex-Aufrufplanung/-Bewertung und dauerhafte Aufrufbindung (Schema 7); 117 Testfälle, 104 im jüngsten Regressionstest bestanden; kein integrierter Dispatch oder echter Agent |
 | Sicherheit/Verifikation | Strategieentwürfe | Keine validierte Grenze oder operative Abnahme |
 | Releases | Keine behauptet | Kein Release autorisiert |
 

@@ -46,7 +46,7 @@ class CliTests(unittest.TestCase):
     def test_init_submit_list_status_and_report(self):
         job = self.submit()
         self.assertEqual(self.db.stat().st_mode & 0o777, 0o600)
-        self.assertEqual(self.success("init")["schema_version"], 6)
+        self.assertEqual(self.success("init")["schema_version"], 7)
         overview = self.success("list")
         self.assertFalse(overview["dispatch_enabled"])
         self.assertEqual(overview["jobs"][0]["job_id"], job)

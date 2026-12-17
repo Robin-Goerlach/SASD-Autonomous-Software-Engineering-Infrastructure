@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 APPLICATION_ID = 0x41534549  # ASCII ASEI; distinguish our database from other SQLite files.
 REQUIRED_FIELDS = (
     "project_id", "objective", "base_commit", "allowed_scope",
@@ -101,6 +101,11 @@ class JobStore:
                     if db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID:
                         raise StoreError("Not an ASEI database")
                     self._migrate_v5(db)
+                    version = 6
+                if version == 6:
+                    if db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID:
+                        raise StoreError("Not an ASEI database")
+                    self._migrate_v6(db)
                 else:
                     self._check_version(db)
                 db.commit()
@@ -210,6 +215,13 @@ class JobStore:
         db.execute("ALTER TABLE process_observations ADD COLUMN stdin_requested INTEGER")
         db.execute("ALTER TABLE process_observations ADD COLUMN stdin_written INTEGER")
         db.execute("ALTER TABLE process_observations ADD COLUMN stdin_status TEXT")
+        db.execute("PRAGMA user_version = 6")
+
+    @staticmethod
+    def _migrate_v6(db):
+        """Old approvals and attempts remain unbound, never launch tokens."""
+        db.execute("ALTER TABLE approvals ADD COLUMN invocation_digest TEXT")
+        db.execute("ALTER TABLE attempts ADD COLUMN invocation_digest TEXT")
         db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
     def register(self, specification):

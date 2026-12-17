@@ -4,6 +4,7 @@ import hashlib
 import json
 from datetime import datetime, timezone
 
+from .invocation import binding_digest
 from .store import JobStore, StoreError
 
 
@@ -17,7 +18,7 @@ def _utc_now():
     return datetime.now(timezone.utc)
 
 
-def require_approval(db, job_id, snapshot, adapter, actor):
+def require_approval(db, job_id, snapshot, adapter, actor, invocation=None):
     """Check eligibility inside the same transaction as attempt reservation."""
     approval = db.execute(
         "SELECT * FROM approvals WHERE job_id = ?", (job_id,)
@@ -30,6 +31,10 @@ def require_approval(db, job_id, snapshot, adapter, actor):
         raise StoreError("Adapter or executor is outside approved scope")
     if datetime.fromisoformat(approval["expires_at"]) <= _utc_now():
         raise StoreError("Approval expired")
+    digest = binding_digest(invocation, job_id, adapter, snapshot)
+    if approval["invocation_digest"] != digest:
+        raise StoreError("Invocation differs from approved plan")
+    return digest
 
 
 class AuthorizationStore(JobStore):
@@ -42,7 +47,7 @@ class AuthorizationStore(JobStore):
     """
 
     def approve(self, job_id, expected_version, approval_ref, adapter,
-                executor_actor, approver, expires_at):
+                executor_actor, approver, expires_at, *, invocation=None):
         """Persist a single approval and advance CREATED to READY atomically."""
         fields = (approval_ref, adapter, executor_actor, approver)
         if not all(isinstance(value, str) and value.strip() for value in fields):
@@ -65,12 +70,13 @@ class AuthorizationStore(JobStore):
                 spec = json.loads(job["specification"])
                 if spec.get("approval_ref") != approval_ref:
                     raise StoreError("Approval reference differs from specification")
+                digest = binding_digest(invocation, job_id, adapter, job["specification"])
                 db.execute(
                     """INSERT INTO approvals (job_id, spec_digest, approval_ref, adapter,
-                    executor_actor, approver, approved_at, expires_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                    executor_actor, approver, approved_at, expires_at, invocation_digest)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (job_id, _digest(job["specification"]), approval_ref, adapter,
-                     executor_actor, approver, now.isoformat(), expires_at.isoformat()),
+                     executor_actor, approver, now.isoformat(), expires_at.isoformat(), digest),
                 )
                 db.execute("UPDATE jobs SET state = 'READY', state_version = state_version + 1 WHERE job_id = ?", (job_id,))
                 db.commit()

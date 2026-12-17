@@ -2,7 +2,7 @@
 
 [English](AGENT-INTERFACE.md)
 
-> Arbeitsentwurf Phase 0 · 16.12.2026 · Keine Implementierung oder Testergebnisse behauptet.
+> Arbeitsentwurf des Vertrags · aktualisiert 17.12.2026 · Teilimplementierungsnachweise unten; keine Betriebsabnahme behauptet.
 
 ## Kandidatenoperationen
 | Operation | Vertrag |
@@ -48,3 +48,7 @@ Das Offline-Modul codex_events fasst begrenztes stdout-JSONL für einen neuen ei
 Der generische Executor kann jetzt begrenzte unveränderliche Bytes über nichtblockierendes stdin zuführen und gleichzeitig stdout und stderr auslesen. Er meldet angeforderte/geschriebene Byteanzahl und Transportstatus im Speicher. Vollständig geschriebene Bytes sind kein Empfangs- oder Abnahmenachweis. Weder Prompts in argv/Umgebung noch neue Roheingabepersistenz werden eingeführt; ein Kind kann Eingaben weiterhin ausgeben oder übertragen. Der spätere Codex-Adapter muss den stdin-Vertrag der installierten CLI prüfen und tatsächliche freigegebene Eingabe und Aufruf an den Versuch binden. Kein echter Adapterstart, keine Zugangsdatenverarbeitung, Isolation oder dauerhafte stdin-Metadaten etabliert. Siehe [Entwicklernachweis](FIRST-INCREMENT.de.md).
 
 Schema 6 speichert nun die drei Eingabetransport-Metadatenfelder gemeinsam mit Prozessbeobachtungen und zeigt sie in Berichten. Historisches NULL bedeutet fehlenden Nachweis, im Unterschied zu NOT_REQUESTED. Keine Speicherung von Prompt-Inhalten durch diese Änderung, kein Empfangs- oder Auftragsabnahmenachweis. Siehe [Entwicklernachweis](FIRST-INCREMENT.de.md).
+
+## Offline-Aufrufplan und -bindung (17.12.2026)
+
+Der teilweise implementierte Codex-Adapter bereitet einen unveränderlichen Aufruf vor, mit festen dokumentierten Argumenten, begrenzten UTF-8-Prompt-Bytes für stdin, erwartetem Programm/-version, Arbeitsbereich, Laufzeitprofildigest und Ressourcengrenzen. Die anbieterneutrale InvocationBinding verbindet den versionierten Aufrufdigest mit exaktem Auftrag, Adapter und Spezifikation. Schema 7 speichert den Digest in Freigaben und Versuchen; gebundene Freigaben weisen fehlende/geänderte Bindungen bei Reservierung ab. Ungebundene Altzeilen bleiben reine Speichernachweise. Ein späterer realer Dispatcher muss eine Bindung verlangen, neu berechnen und tatsächliche Identität, Freigabe, Profil und Isolation beim Start erneut prüfen. Offline-Planung verifiziert weder Programm, Umgebung, Anbieteranmeldung, Arbeitsbereich noch Profil. Prompt wird durch diese Bindung nicht persistiert; ein Digest allein kann den Aufruf nicht rekonstruieren. Kombinierte Bewertung hält Anbieter- und Prozessbeobachtungen getrennt und beweist weder Empfang, Herkunft noch Abnahme. Kein Start oder Persistieren der Ergebniszusammenfassung implementiert. Siehe [Entwicklernachweis](FIRST-INCREMENT.de.md). Dokumentationsgrundlage: https://learn.chatgpt.com/docs/cli/reference und https://learn.chatgpt.com/docs/non-interactive-mode (eingesehen 17.12.2026).

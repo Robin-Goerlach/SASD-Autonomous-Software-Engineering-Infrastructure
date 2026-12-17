@@ -20,7 +20,7 @@ class AttemptStore(JobStore):
     single-worker operating model.
     """
 
-    def record_intent(self, job_id, expected_version, adapter, actor):
+    def record_intent(self, job_id, expected_version, adapter, actor, *, invocation=None):
         """Reserve one attempt atomically, before any external side effect."""
         if not isinstance(adapter, str) or not adapter.strip():
             raise ValueError("An adapter identity is required")
@@ -43,12 +43,12 @@ class AttemptStore(JobStore):
                     raise StoreError("Job is not READY")
                 if job["state_version"] != expected_version:
                     raise StoreError("Stale job version")
-                require_approval(db, job_id, job["specification"], adapter, actor)
+                digest = require_approval(db, job_id, job["specification"], adapter, actor, invocation)
                 db.execute(
                     """INSERT INTO attempts
-                    (attempt_id, job_id, spec_revision, adapter, actor, created_at, status)
-                    VALUES (?, ?, ?, ?, ?, ?, 'INTENT')""",
-                    (attempt_id, job_id, job["spec_revision"], adapter, actor, utc_now()),
+                    (attempt_id, job_id, spec_revision, adapter, actor, created_at, status, invocation_digest)
+                    VALUES (?, ?, ?, ?, ?, ?, 'INTENT', ?)""",
+                    (attempt_id, job_id, job["spec_revision"], adapter, actor, utc_now(), digest),
                 )
                 # READY is retained until actual launch is observed. Increment
                 # the version so stale manager observations cannot be reused.

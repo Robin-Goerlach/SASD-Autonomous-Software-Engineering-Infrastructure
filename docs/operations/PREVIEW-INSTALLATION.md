@@ -24,7 +24,7 @@ db="$base/state/state.sqlite"
 "$prefix/sdm" --database "$db" list
 ```
 
-Expected init for the original tested installation baseline: schema_version 5 and dispatch_enabled false. Current development source uses schema 6; do not open schema-6 data with a schema-5 installation. No production migration or downgrade supported. List: no jobs, zero unresolved attempts. For synthetic registration see [management CLI](../components/sdm/MANAGEMENT-CLI.md); replace source invocation with "$prefix/sdm". No approve/run/cancel. No secrets or operational data.
+Expected init for the original tested installation baseline: schema_version 5 and dispatch_enabled false. Current development source uses schema 7; do not open schema-7 data with a schema-5 or schema-6 installation. No production migration or downgrade supported. List: no jobs, zero unresolved attempts. For synthetic registration see [management CLI](../components/sdm/MANAGEMENT-CLI.md); replace source invocation with "$prefix/sdm". No approve/run/cancel. No secrets or operational data.
 
 The installer creates runtime (venv without pip, shared base interpreter/stdlib), sdm.pyz, sdm launcher, LICENSE, manifest.json. No root, downloads, system files, services or global PATH changes. The manifest records entry type, mode, owner/group, regular-file SHA-256, link target, Python and operator-supplied source revision label (not independently verified). Keep source and manifest. No data under prefix.
 

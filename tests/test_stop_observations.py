@@ -86,6 +86,8 @@ class StopObservationTests(unittest.TestCase):
             # Remove newer columns before reconstructing the v4 table.
             for column in ('stdin_requested', 'stdin_written', 'stdin_status', 'stop_reason'):
                 db.execute('ALTER TABLE process_observations DROP COLUMN ' + column)
+            db.execute('ALTER TABLE approvals DROP COLUMN invocation_digest')
+            db.execute('ALTER TABLE attempts DROP COLUMN invocation_digest')
             db.execute('PRAGMA user_version = 4')
         self.store.initialize()
         row = self.store.get_result(self.attempt)
