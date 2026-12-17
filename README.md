@@ -4,12 +4,12 @@
 
 **A controlled, persistent and resource-aware infrastructure for autonomous AI-assisted software engineering, providing agent orchestration, development supervision, quota management, checkpoint recovery, automated testing, independent verification and human governance.**
 
-![Status](https://img.shields.io/badge/status-implementation%20preparation-blue)
+![Status](https://img.shields.io/badge/status-implementation%20started-blue)
 ![Platform](https://img.shields.io/badge/initial%20platform-Linux-lightgrey)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 
-> **Project status — strategy clarified, implementation preparation (17 December 2026).**
-> ASEI is a newly initiated research and development project. This README describes its intended capabilities, proposed architecture and evaluation strategy, not an implemented or production-ready system. No executable supervisor, supported agent integration, independently validated security boundary or release is provided by this initial documentation. Python 3 and SQLite are selected; remaining implementation choices require targeted evaluation.
+> **Project status — strategy clarified, implementation started (17 December 2026).**
+> ASEI is a newly initiated research and development project. This README describes its intended capabilities, proposed architecture and evaluation strategy, not an implemented or production-ready system. Initial [SQLite job registration](docs/components/sdm/FIRST-INCREMENT.md) and developer tests are present. No operational supervisor, supported agent integration, independently validated security boundary or release is available yet. Python 3 and SQLite are selected; remaining implementation choices require targeted evaluation.
 
 ## Table of contents
 
@@ -442,7 +442,7 @@ Before proposing a new component, explain which requirement it addresses, whethe
 
 Issues and pull requests should clearly distinguish observed facts from hypotheses and proposed design changes. Do not publish private data, credentials, sensitive prompts or exploitable details about real deployments. Security concerns should be handled responsibly; a dedicated disclosure process is to be established before operational use.
 
-There is currently no installation or quick-start procedure because no runnable implementation is provided. Cloning the repository retrieves research documentation only.
+There is currently no installation or quick-start procedure because no runnable implementation is provided. Cloning the repository retrieves documentation, the initial persistence module and developer tests.
 
 ## 20. License
 

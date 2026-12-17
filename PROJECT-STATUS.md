@@ -2,7 +2,7 @@
 
 [Deutsch](PROJECT-STATUS.de.md)
 
-**Baseline:** 17 December 2026 · strategy clarified; ready for bounded implementation preparation. No executable code verified.
+**Baseline:** 17 December 2026 · strategy clarified; bounded implementation started. Initial SQLite job registration has developer test evidence; no operational verification.
 
 | Area | State | Evidence / next step |
 | --- | --- | --- |
@@ -14,9 +14,11 @@
 | Evaluation | Test design | No candidate executions recorded |
 | Requirements | Draft | Validate priorities and acceptance criteria |
 | Architecture | Conceptual | Compare alternatives; no implementation selected |
-| Implementation | Not started | Phase 0 decision gate |
+| Implementation | Started (partial M01) | JobStore and nine developer tests; no dispatch or real agent |
 | Security/verification | Draft strategies | No validated boundary or operational acceptance |
 | Releases | None claimed | No release authorized |
+
+First implementation evidence: [initial job registration](docs/components/sdm/FIRST-INCREMENT.md).
 
 Next: review [implementation brief](docs/strategy/IMPLEMENTATION-BRIEF.md), inspect actual host and Codex interface, resolve immediate DRs, approve M01+M02 work order, implement real slice and verify before UFC. No operational readiness claimed. Python 3/SQLite selected; concrete isolation, package/service and provider capabilities remain open.
 

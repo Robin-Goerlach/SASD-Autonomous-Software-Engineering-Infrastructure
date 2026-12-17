@@ -1,0 +1,133 @@
+"""Persistent SDM job registration, without execution authority."""
+
+import json
+import sqlite3
+import uuid
+from contextlib import closing, contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+SCHEMA_VERSION = 1
+APPLICATION_ID = 0x41534549  # ASCII ASEI; distinguish our database from other SQLite files.
+REQUIRED_FIELDS = (
+    "project_id", "objective", "base_commit", "allowed_scope",
+    "criteria_ref", "policy_ref", "approval_ref",
+)
+
+
+class StoreError(Exception):
+    """The store cannot safely perform the requested operation."""
+
+
+class JobStore:
+    """Register and inspect immutable initial job specifications.
+
+    An approval reference is evidence to be checked by a future policy layer,
+    not permission to execute. This module has no dispatch operation.
+    The caller must supply a protected, manager-owned database location.
+    """
+
+    def __init__(self, path):
+        self.path = Path(path).absolute()
+
+    @contextmanager
+    def _connection(self, mode):
+        # URI mode 'rw' prevents a typo in a read/register command from
+        # silently creating a new empty database. Only initialize may create it.
+        uri = self.path.as_uri() + "?mode=" + mode
+        with closing(sqlite3.connect(uri, uri=True, isolation_level=None)) as db:
+            db.row_factory = sqlite3.Row
+            db.execute("PRAGMA foreign_keys = ON")
+            yield db
+
+    @staticmethod
+    def _check_version(db):
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        application_id = db.execute("PRAGMA application_id").fetchone()[0]
+        if application_id != APPLICATION_ID:
+            raise StoreError("Not an ASEI database")
+        if version != SCHEMA_VERSION:
+            raise StoreError(f"Unsupported schema version: {version}")
+
+    def initialize(self):
+        """Create the initial schema atomically; refuse unknown databases."""
+        with self._connection("rwc") as db:
+            # Acquire the write lock before inspecting the schema so concurrent
+            # initializations cannot both decide that the database is empty.
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                version = db.execute("PRAGMA user_version").fetchone()[0]
+                if version == 0:
+                    application_id = db.execute("PRAGMA application_id").fetchone()[0]
+                    objects = db.execute(
+                        "SELECT name FROM sqlite_master"
+                    ).fetchall()
+                    if objects or application_id != 0:
+                        raise StoreError("Refusing a nonempty unversioned database")
+                    db.execute("""
+                        CREATE TABLE jobs (
+                            job_id TEXT PRIMARY KEY NOT NULL,
+                            spec_revision INTEGER NOT NULL CHECK (spec_revision = 1),
+                            specification TEXT NOT NULL,
+                            created_at TEXT NOT NULL,
+                            state TEXT NOT NULL CHECK (state = 'CREATED')
+                        )
+                    """)
+                    db.execute(f"PRAGMA application_id = {APPLICATION_ID}")
+                    db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+                else:
+                    self._check_version(db)
+                db.commit()
+            except BaseException:
+                db.rollback()
+                raise
+
+    def register(self, specification):
+        """Persist a new job in CREATED; never infer or grant authorization."""
+        if not isinstance(specification, dict):
+            raise ValueError("Job specification must be a JSON object")
+        for field in REQUIRED_FIELDS:
+            value = specification.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"Missing or invalid field: {field}")
+        # Store a detached, deterministic JSON snapshot. Subsequent changes to
+        # the caller's dictionary must not change the recorded specification.
+        snapshot = json.dumps(specification, sort_keys=True, allow_nan=False)
+        job_id = str(uuid.uuid4())
+        created_at = datetime.now(timezone.utc).isoformat()
+        with self._connection("rw") as db:
+            self._check_version(db)
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                db.execute(
+                    "INSERT INTO jobs VALUES (?, 1, ?, ?, 'CREATED')",
+                    (job_id, snapshot, created_at),
+                )
+                db.commit()
+            except BaseException:
+                db.rollback()
+                raise
+        return job_id
+
+    @staticmethod
+    def _decode(row):
+        result = dict(row)
+        result["specification"] = json.loads(result["specification"])
+        return result
+
+    def get(self, job_id):
+        """Return a detached job record, or None if the ID is unknown."""
+        with self._connection("ro") as db:
+            self._check_version(db)
+            row = db.execute(
+                "SELECT * FROM jobs WHERE job_id = ?", (job_id,)
+            ).fetchone()
+            return None if row is None else self._decode(row)
+
+    def list_jobs(self):
+        """Return registered jobs in deterministic creation order."""
+        with self._connection("ro") as db:
+            self._check_version(db)
+            rows = db.execute("SELECT * FROM jobs ORDER BY created_at, job_id")
+            return [self._decode(row) for row in rows]

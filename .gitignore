@@ -1,0 +1,14 @@
+# Local Python and test artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+# Local ASEI state must not enter the repository.
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm

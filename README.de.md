@@ -6,7 +6,7 @@
 
 **Eine kontrollierte, persistente und ressourcenbewusste Infrastruktur für autonome KI-gestützte Softwareentwicklung mit Agentenorchestrierung, Entwicklungsüberwachung, Kontingentverwaltung, Checkpoint-Wiederherstellung, automatisierten Tests, unabhängiger Verifikation und menschlicher Entscheidungsgewalt.**
 
-> **Projektstatus – Strategie geklärt, Implementierungsvorbereitung (17. Dezember 2026).** ASEI ist ein neu initiiertes Forschungs- und Entwicklungsprojekt. Diese README beschreibt beabsichtigte Fähigkeiten, vorgeschlagene Architektur und Evaluierungsstrategie, kein implementiertes oder produktionsreifes System. Es gibt noch keinen ausführbaren Manager, keine unterstützte Agentenintegration, keine unabhängig validierte Sicherheitsgrenze und kein Release. Python 3 und SQLite sind gewählt; übrige Implementierungsentscheidungen gezielt prüfen.
+> **Projektstatus – Strategie geklärt, Implementierung begonnen (17. Dezember 2026).** ASEI ist ein neu initiiertes Forschungs- und Entwicklungsprojekt. Diese README beschreibt beabsichtigte Fähigkeiten, vorgeschlagene Architektur und Evaluierungsstrategie, kein implementiertes oder produktionsreifes System. Erste [SQLite-Auftragsregistrierung](docs/components/sdm/FIRST-INCREMENT.de.md) und Entwicklertests liegen vor. Es gibt noch keinen betriebsbereiten Manager, keine unterstützte Agentenintegration, keine unabhängig validierte Sicherheitsgrenze und kein Release. Python 3 und SQLite sind gewählt; übrige Implementierungsentscheidungen gezielt prüfen.
 
 ## Inhaltsverzeichnis
 
@@ -407,7 +407,7 @@ Vor dem Vorschlag neuer Komponenten erläutern, welche Anforderung erfüllt werd
 
 Issues und Pull Requests unterscheiden Fakten, Hypothesen und vorgeschlagene Entwürfe. Keine privaten Daten, Credentials, sensiblen Prompts oder ausnutzbaren Details realer Systeme veröffentlichen. Sicherheitsprobleme verantwortungsvoll behandeln; vor operativem Einsatz wird ein Offenlegungsprozess eingerichtet.
 
-Es existiert noch keine Installations- oder Schnellstartanleitung, da keine lauffähige Implementierung bereitsteht. Ein Clone liefert ausschließlich Forschungsdokumentation.
+Es existiert noch keine Installations- oder Schnellstartanleitung, da keine lauffähige Implementierung bereitsteht. Ein Clone liefert Dokumentation, das erste Persistenzmodul und Entwicklertests.
 
 ## 20. Lizenz
 

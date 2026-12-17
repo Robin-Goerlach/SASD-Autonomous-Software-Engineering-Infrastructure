@@ -2,7 +2,7 @@
 
 [English](IMPLEMENTATION-BRIEF.md)
 
-**Basis:** 17.12.2026, [ADR-0004](../decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.de.md). Aktuelle Übergabe, keine Behauptung vorhandenen Codes. Strategie ausreichend geklärt, um begrenzt zu implementieren statt die Gesamtplanung zu wiederholen.
+**Basis:** 17.12.2026, [ADR-0004](../decisions/ADR-0004-INCREMENTAL-IMPLEMENTATION.de.md). Aktuelle Übergabe; siehe [erste Auftragsregistrierung](../components/sdm/FIRST-INCREMENT.de.md) für die erste Teilimplementierung. Strategie ausreichend geklärt, um begrenzt zu implementieren statt die Gesamtplanung zu wiederholen.
 
 ## Arbeitsaufteilung
 Strategie: Eigentümer und Assistent entscheiden Ziele und Abwägungen. Entwicklungs-/Debugging-Chat: technische Prüfung, begrenzte Aufträge, Nachweisreview und Debugging. Codex: genehmigte Implementierung möglichst selbstständig innerhalb Umfang. Eigentümer genehmigt Arbeitspakete, wesentliche Entscheidungen, Merges und Releases. SDM übernimmt später operative Koordination, nicht Strategie. In getrenntem Branch/Arbeitsbereich auf aktuell verifizierter Revision starten; keine bestehende Arbeit überschreiben oder main ohne Freigabe pushen.

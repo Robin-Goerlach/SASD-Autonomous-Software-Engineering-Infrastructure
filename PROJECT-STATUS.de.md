@@ -2,7 +2,7 @@
 
 [English](PROJECT-STATUS.md)
 
-**Basisstand:** 17. Dezember 2026 · Strategie geklärt; bereit für begrenzte Implementierungsvorbereitung. Kein ausführbarer Code verifiziert.
+**Basisstand:** 17. Dezember 2026 · Strategie geklärt; begrenzte Implementierung begonnen. Erste SQLite-Auftragsregistrierung mit Entwicklertestnachweisen; keine Betriebsverifikation.
 
 | Bereich | Zustand | Nachweis / nächster Schritt |
 | --- | --- | --- |
@@ -14,9 +14,11 @@
 | Evaluierung | Testentwurf | Keine Kandidatenausführungen erfasst |
 | Anforderungen | Entwurf | Prioritäten und Abnahmekriterien prüfen |
 | Architektur | Konzeptionell | Alternativen vergleichen; keine Implementierung ausgewählt |
-| Implementierung | Nicht begonnen | Entscheidungstor Phase 0 |
+| Implementierung | Begonnen (Teil M01) | JobStore und neun Entwicklertests; kein Dispatch oder echter Agent |
 | Sicherheit/Verifikation | Strategieentwürfe | Keine validierte Grenze oder operative Abnahme |
 | Releases | Keine behauptet | Kein Release autorisiert |
+
+Erster Implementierungsnachweis: [Auftragsregistrierung](docs/components/sdm/FIRST-INCREMENT.de.md).
 
 Nächste Schritte: [Implementierungsbriefing](docs/strategy/IMPLEMENTATION-BRIEF.de.md) prüfen, tatsächlichen Host/Codex-Schnittstelle untersuchen, unmittelbare DRs klären, M01+M02-Auftrag freigeben, realen Schnitt implementieren und vor UFC verifizieren. Keine Betriebsbereitschaft behauptet. Python 3/SQLite gewählt; konkrete Isolation, Paket/Dienst und Anbieterfähigkeiten offen.
 

@@ -1,0 +1,20 @@
+# First implementation increment — job registration
+
+[Deutsch](FIRST-INCREMENT.de.md)
+
+Date: 2026-12-17. Partial M01 foundation; not M01+M02 acceptance, not installable or operational ASEI.
+
+## Scope
+The provider-independent Python JobStore initializes a versioned SQLite database and records initial job specifications in CREATED. It supplies unique UUIDs, UTC timestamps, parameterized SQL, explicit transactions, deterministic JSON snapshots and read-only inspection. SQLite application_id distinguishes ASEI data from unrelated databases; user_version identifies the schema. Initialization refuses a nonempty unversioned database or unknown application/schema version. Normal registration and reads do not create missing databases.
+
+Required string fields are project_id, objective, base_commit, allowed_scope, criteria_ref, policy_ref and approval_ref. They are syntactically checked for nonempty values, not semantically validated. An approval reference is not authorization. Initial specifications have revision 1 and no update operation; this is API-level immutability, not protection against direct database modification. No agent or process can be started by this module.
+
+## Developer tests
+From the repository root, using an explicitly selected Python interpreter:
+
+    PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+Nine tests passed in a disposable local Linux execution environment with Python 3.13.5 and SQLite 3.46.1 using actual temporary SQLite files. No third-party dependencies, provider credentials or real agent were used. This is developer testing, not independent operational verification. Other distributions/Python versions are untested. No package or installation procedure is provided yet.
+
+## Limits and next step
+Only partial SYS-01/SDM-01 and S1-02 groundwork; no requirement or acceptance gate is claimed fully passed. The database path must be trusted and manager-owned; permission enforcement, backup/restore, size limits, full job schema and authorization verification are not implemented. Do not store secrets in specifications. Do not expose this library to untrusted callers. Schema version 1 is an initial implementation detail and must be reviewed before operational data is used; future incompatible changes require explicit migration or refusal. No production data. Next: review the applicable state transitions, add durable attempt intent and fail-closed reconciliation, then implement the generic executor and actual Codex adapter after the corresponding decisions and host checks. No real execution until applicable controls pass.
