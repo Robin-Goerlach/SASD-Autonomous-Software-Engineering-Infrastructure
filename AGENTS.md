@@ -22,6 +22,7 @@ Read README, PROJECT-STATUS, ROADMAP, relevant requirements and decisions before
 - The owner authorized the initial bounded implementation directly on main on 2026-12-17. This is an explicit exception to the usual separate-branch rule for this contribution, not standing authority for later autonomous pushes or deployment. Review the candidate and preserve the current head; no force push.
 
 ## Documentation
+- Maintain the standalone English/German [user manual](docs/user/USER-MANUAL.md) in the same change as any user-facing behavior, prerequisite, installation/removal or error-handling change. Explain purpose and current scope for newcomers; include verified commands, expected outcomes, troubleshooting and limitations. Review both manuals before each installable increment. Mark planned functions, never treat developer tests as operational acceptance. If no user-visible change, record that the manual remains applicable.
 English is primary; maintain complete German companion .de.md files in the same change. Preserve identifiers, tables, caveats, links and normative meaning across languages. Use stable IDs and distinguish proposed, approved, implemented, verified and accepted. Record unresolved questions instead of inventing facts. Research claims require source URL, observed revision/date and evidence type; mark untested claims. Do not fabricate benchmark results.
 
 ## Security

@@ -34,6 +34,8 @@
 - [19. Getting involved](#19-getting-involved)
 - [20. License](#20-license)
 
+**New to ASEI?** Start with the [user manual](docs/user/USER-MANUAL.md) for the purpose, current capabilities, prerequisites, installation, first job and safe removal.
+
 **Documentation:** [Deutsch](README.de.md) · [Project status](PROJECT-STATUS.md) · [Roadmap](ROADMAP.md) · [Glossary](GLOSSARY.md) · [Project charter](docs/strategy/PROJECT-CHARTER.md) · [Documentation index](docs/README.md)
 
 ## 1. Motivation

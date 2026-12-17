@@ -22,6 +22,7 @@ README, PROJECT-STATUS, ROADMAP, relevante Anforderungen und Entscheidungen vor 
 - Der Eigentümer hat am 17.12.2026 den ersten begrenzten Implementierungsschritt direkt auf main freigegeben. Dies ist eine ausdrückliche Ausnahme von der üblichen Branch-Regel für diesen Beitrag, keine dauerhafte Erlaubnis für spätere autonome Pushes oder Bereitstellung. Kandidaten prüfen und aktuellen Head erhalten; kein Force-Push.
 
 ## Dokumentation
+- Das eigenständige englisch/deutsche [Anwenderhandbuch](docs/user/USER-MANUAL.de.md) im selben Änderungssatz wie Änderungen an Bedienfunktionen, Voraussetzungen, Installation/Entfernung oder Fehlerbehandlung pflegen. Zweck und aktuellen Umfang für Neueinsteiger erklären; geprüfte Befehle, erwartete Ergebnisse, Fehlerbehebung und Grenzen aufnehmen. Beide Fassungen vor jeder installierbaren Iteration prüfen. Geplante Funktionen kennzeichnen, Entwicklertests nie als Betriebsabnahme darstellen. Ohne anwendersichtbare Änderung festhalten, dass das Handbuch weiterhin zutrifft.
 Englisch ist Hauptsprache; vollständige deutsche .de.md-Begleitdateien im selben Änderungssatz pflegen. IDs, Tabellen, Einschränkungen, Verweise und normative Bedeutung erhalten. Vorgeschlagen, genehmigt, implementiert, verifiziert und abgenommen unterscheiden. Offene Fragen dokumentieren statt Fakten erfinden. Forschungsbehauptungen benötigen URL, beobachtete Revision/Datum und Nachweisart; ungetestete Aussagen markieren. Keine erfundenen Benchmarks.
 
 ## Sicherheit

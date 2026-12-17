@@ -31,6 +31,12 @@ Aktualisierte Implementierungsbasis, 17.12.2026. Beginne mit [README](../README.
 
 Strategie und Anforderungen vor Architektur oder Kandidatenevaluierung lesen. Entscheidungsregister für offene Fragen nutzen. Konkrete revisionsgebundene Quellen und Testberichte ergänzen, bevor Fähigkeiten behauptet oder Übernahmen empfohlen werden.
 
+## Anwenderdokumentation
+
+- [Anwenderhandbuch](user/USER-MANUAL.de.md) — Einstieg ohne ASEI-Vorkenntnisse.
+- [Vorschauinstallation](operations/PREVIEW-INSTALLATION.de.md).
+- [Verwaltungs-CLI](components/sdm/MANAGEMENT-CLI.de.md).
+
 ## Aktuelle Implementierungsdokumente
 - [Implementierungsbriefing](strategy/IMPLEMENTATION-BRIEF.de.md) — Ausgangspunkt für Erstauftrag.
 - [Entwicklungsumgebungen](architecture/DEVELOPMENT-ENVIRONMENTS.de.md).

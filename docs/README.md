@@ -31,6 +31,12 @@ Updated implementation baseline, 2026-12-17. Start with the [main README](../REA
 
 Read strategy and requirements before architecture or candidate evaluation. Use the decision register for open choices. Add concrete revision-pinned sources and test reports before claiming capability or recommending adoption.
 
+## User documentation
+
+- [User manual](user/USER-MANUAL.md) — start here if you have never used ASEI.
+- [Preview installation](operations/PREVIEW-INSTALLATION.md).
+- [Management CLI](components/sdm/MANAGEMENT-CLI.md).
+
 ## Current implementation documents
 - [Implementation brief](strategy/IMPLEMENTATION-BRIEF.md) — start here for the first work order.
 - [Development environments](architecture/DEVELOPMENT-ENVIRONMENTS.md).

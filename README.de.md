@@ -1,5 +1,7 @@
 # SASD Autonomous Software Engineering Infrastructure (ASEI)
 
+**Neu bei ASEI?** Das [Anwenderhandbuch](docs/user/USER-MANUAL.de.md) erklärt Zweck, aktuelle Funktionen, Voraussetzungen, Installation, ersten Auftrag und sichere Entfernung.
+
 [English](README.md) · [Projektstatus](PROJECT-STATUS.de.md) · [Roadmap](ROADMAP.de.md) · [Glossar](GLOSSARY.de.md) · [Projektauftrag](docs/strategy/PROJECT-CHARTER.de.md) · [Dokumentationsübersicht](docs/README.de.md)
 
 > Autonomie erweitern, ohne Kontrolle, Verantwortung und Nachvollziehbarkeit aufzugeben.
