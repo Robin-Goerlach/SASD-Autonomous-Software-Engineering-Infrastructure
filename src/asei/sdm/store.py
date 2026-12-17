@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 APPLICATION_ID = 0x41534549  # ASCII ASEI; distinguish our database from other SQLite files.
 REQUIRED_FIELDS = (
     "project_id", "objective", "base_commit", "allowed_scope",
@@ -81,6 +81,11 @@ class JobStore:
                     if db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID:
                         raise StoreError("Not an ASEI database")
                     self._migrate_v1(db)
+                    version = 2
+                if version == 2:
+                    if db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID:
+                        raise StoreError("Not an ASEI database")
+                    self._migrate_v2(db)
                 else:
                     self._check_version(db)
                 db.commit()
@@ -130,6 +135,26 @@ class JobStore:
         # Every currently representable attempt is unresolved. A future
         # migration will add settled outcomes and narrow this uniqueness rule.
         db.execute("CREATE UNIQUE INDEX one_unresolved_attempt ON attempts ((1))")
+        db.execute("PRAGMA user_version = 2")
+
+    @staticmethod
+    def _migrate_v2(db):
+        """Add protected approval evidence without granting existing jobs authority."""
+        db.execute("""
+            CREATE TABLE approvals (
+                job_id TEXT PRIMARY KEY NOT NULL REFERENCES jobs(job_id),
+                spec_digest TEXT NOT NULL,
+                approval_ref TEXT NOT NULL,
+                adapter TEXT NOT NULL,
+                executor_actor TEXT NOT NULL,
+                approver TEXT NOT NULL,
+                approved_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL,
+                revoked_at TEXT,
+                revoked_by TEXT,
+                revocation_reason TEXT
+            )
+        """)
         db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
     def register(self, specification):

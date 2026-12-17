@@ -14,7 +14,7 @@
 | Evaluierung | Testentwurf | Keine Kandidatenausführungen erfasst |
 | Anforderungen | Entwurf | Prioritäten und Abnahmekriterien prüfen |
 | Architektur | Konzeptionell | Alternativen vergleichen; keine Implementierung ausgewählt |
-| Implementierung | Begonnen (Teil M01) | JobStore, dauerhafte Versuchsabsicht, Recovery-Sperre und 16 Entwicklertests; kein Dispatch oder echter Agent |
+| Implementierung | Begonnen (Teil M01) | JobStore, dauerhafte Versuchsabsicht, Recovery-Sperre, begrenzte Freigaben und 25 Entwicklertests; kein Start oder echter Agent |
 | Sicherheit/Verifikation | Strategieentwürfe | Keine validierte Grenze oder operative Abnahme |
 | Releases | Keine behauptet | Kein Release autorisiert |
 

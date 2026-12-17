@@ -3,6 +3,7 @@
 import uuid
 from datetime import datetime, timezone
 
+from .authorization import require_approval
 from .store import JobStore, StoreError
 
 
@@ -13,8 +14,8 @@ def utc_now():
 class AttemptStore(JobStore):
     """Record intent for an already authorized job, never launch a process.
 
-    This is an internal manager interface. READY must eventually be established
-    by a separate policy layer; there is deliberately no approval API here.
+    This is an internal manager interface. READY must be established
+    by a trusted operator through the separate authorization store.
     An outstanding intent is a global dispatch barrier in the initial
     single-worker operating model.
     """
@@ -35,13 +36,14 @@ class AttemptStore(JobStore):
                 if db.execute("SELECT 1 FROM attempts LIMIT 1").fetchone():
                     raise StoreError("An unresolved attempt blocks dispatch")
                 job = db.execute(
-                    "SELECT state, state_version, spec_revision FROM jobs WHERE job_id = ?",
+                    "SELECT state, state_version, spec_revision, specification FROM jobs WHERE job_id = ?",
                     (job_id,),
                 ).fetchone()
                 if job is None or job["state"] != "READY":
                     raise StoreError("Job is not READY")
                 if job["state_version"] != expected_version:
                     raise StoreError("Stale job version")
+                require_approval(db, job_id, job["specification"], adapter, actor)
                 db.execute(
                     """INSERT INTO attempts
                     (attempt_id, job_id, spec_revision, adapter, actor, created_at, status)

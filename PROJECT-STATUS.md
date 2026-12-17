@@ -14,7 +14,7 @@
 | Evaluation | Test design | No candidate executions recorded |
 | Requirements | Draft | Validate priorities and acceptance criteria |
 | Architecture | Conceptual | Compare alternatives; no implementation selected |
-| Implementation | Started (partial M01) | JobStore, durable attempt intent, recovery barrier and 16 developer tests; no dispatch or real agent |
+| Implementation | Started (partial M01) | JobStore, durable intent, recovery barrier, scoped approval records and 25 developer tests; no launch or real agent |
 | Security/verification | Draft strategies | No validated boundary or operational acceptance |
 | Releases | None claimed | No release authorized |
 
